@@ -1,8 +1,9 @@
 # MATCH/INTEL — Esports Match Analytics Data Warehouse
 
 **Academic Edition (ADBMS Final Capstone)**  
-**Platform:** PostgreSQL 18.6 Enterprise Platform & Streamlit 1.60  
-**Status:** Certified Academic Complete (Phases 00–12 &bull; 198/198 Acceptance Criteria Passed)
+**Platform:** PostgreSQL 18.6 Enterprise Platform, FastAPI & Next.js (plus Streamlit 1.60)  
+**Live Deployment:** [https://esports-analytics-dwh.vercel.app/](https://esports-analytics-dwh.vercel.app/)  
+**Status:** Certified Academic Complete (Phases 00–12 &bull; 198/198 Acceptance Criteria Passed) &bull; Deployed on Vercel
 
 ---
 
@@ -69,3 +70,11 @@ python -m pytest tests/ -v
 python -m streamlit run app/streamlit_app.py --server.port 8501
 ```
 Open your browser to `http://localhost:8501`.
+
+---
+
+## 4. Live Deployment
+The production web application (Next.js `frontend/` and FastAPI `backend/` configured via `vercel.json`) is live on Vercel:
+
+- **Live URL:** [https://esports-analytics-dwh.vercel.app/](https://esports-analytics-dwh.vercel.app/)
+- **Deployment Guide:** See [`DEPLOY.md`](DEPLOY.md) for Vercel and Docker deployment details.
