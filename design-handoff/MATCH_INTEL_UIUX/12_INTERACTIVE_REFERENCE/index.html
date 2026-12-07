@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>MATCH/INTEL — Interactive UI Reference (Offline / Demo)</title>
+<link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="demo-banner" role="status">DESIGN REFERENCE ONLY <span>· Offline illustrative data; no database or customer connection</span></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#/players/zyrox" aria-label="MATCH INTEL home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span><b>MATCH<span class="brand-slash">/</span>INTEL</b><small>Tactical Intelligence for Esports</small></span></a>
+    <div class="rail-group"><div class="rail-label">ANALYTICS</div><nav id="main-nav" aria-label="Analytics and administration"></nav></div>
+    <div class="rail-footer"><div class="data-source"><span class="source-dot" aria-hidden="true"></span><div><strong>Illustrative dataset</strong><small>Offline UI reference</small></div></div></div>
+  </aside>
+  <div class="column">
+   <header class="topbar">
+    <button id="open-nav" class="icon-button mobile-only" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <div class="control-row">
+      <label class="sr-only" for="game">Game</label><select id="game"><option>Valorant</option><option>CS2</option><option>BGMI</option></select>
+      <label class="sr-only" for="period">Time range</label><select id="period"><option value="1Y">Past year</option><option value="90D">Past 90 days</option><option value="30D">Past 30 days</option><option value="7D">Past 7 days</option></select>
+      <label class="sr-only" for="region">Region</label><select id="region"><option>All regions</option><option>Asia</option><option>Americas</option><option>Europe</option></select>
+    </div>
+    <div class="topbar-right"><div class="search"><span aria-hidden="true">⌕</span><label class="sr-only" for="global-search">Search</label><input id="global-search" type="search" placeholder="Search players, teams, matches..." autocomplete="off" aria-describedby="search-hint" /><kbd>Ctrl K</kbd></div><span id="search-hint" class="sr-only">Search illustrative records; press Ctrl K to focus</span><div class="user-chip"><span class="user-avatar">RU</span><span class="user-name">Demo analyst</span></div></div>
+   </header>
+   <main id="main" tabindex="-1" aria-live="off"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="backdrop" id="backdrop" hidden></div>
+<dialog id="modal"><div id="modal-content"></div><form method="dialog"><button class="button btn-outline" id="close-dialog">Close</button></form></dialog>
+<script src="demo.js" defer></script>
+</body>
+</html>

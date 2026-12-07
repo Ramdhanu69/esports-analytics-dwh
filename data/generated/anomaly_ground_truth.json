@@ -1,0 +1,38 @@
+[
+  {
+    "player_key": 102,
+    "gamer_tag": "Nebula_Paul",
+    "game_key": 1,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  },
+  {
+    "player_key": 81,
+    "gamer_tag": "Crimson_Sheila",
+    "game_key": 1,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  },
+  {
+    "player_key": 121,
+    "gamer_tag": "Ironclad_Cheyenne",
+    "game_key": 2,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  },
+  {
+    "player_key": 164,
+    "gamer_tag": "Tempest_Jacob",
+    "game_key": 2,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  },
+  {
+    "player_key": 266,
+    "gamer_tag": "Dragonborn_Miranda",
+    "game_key": 3,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  },
+  {
+    "player_key": 312,
+    "gamer_tag": "Valiant_Devon",
+    "game_key": 3,
+    "anomaly_type": "HIGH_HEADSHOT_AND_EXTREME_RATING"
+  }
+]

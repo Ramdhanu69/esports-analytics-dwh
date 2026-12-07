@@ -1,0 +1,361 @@
+player_key,gamer_tag,real_name,country,age,role,join_date,is_flagged,initial_rank_points
+1,Apex_Danielle,Angel Hill,Canada,21,Duelist,2024-06-05,False,1382
+2,Apex_Jeffrey,Jill Rhodes,Canada,18,Support,2024-01-28,False,1873
+3,Apex_Patricia,Christopher Henderson,Canada,25,Sniper,2024-04-04,False,1079
+4,Apex_Anthony,Jeffery Wagner,Canada,24,IGL,2024-05-06,False,1646
+5,Apex_James,Debra Gardner,Canada,27,Duelist,2024-03-01,False,1412
+6,Apex_Bridget,Lisa Smith,Canada,29,Support,2024-02-12,False,1452
+7,Apex_Linda,Helen Peterson,Canada,18,Sniper,2024-02-16,False,1270
+8,Apex_Eric,Susan Rogers,Canada,21,IGL,2024-03-27,False,1393
+9,Apex_Christopher,Colin Abbott,Canada,25,Duelist,2024-07-18,False,1422
+10,Apex_Cassandra,Lindsay Blair,Canada,25,Support,2024-03-05,False,1409
+11,Vanguard_Amanda,Teresa Gray,South Korea,27,Duelist,2024-05-24,False,1621
+12,Vanguard_Andrea,Maria Montgomery,India,24,Support,2024-07-06,False,1611
+13,Vanguard_Michelle,Barbara Bush,Japan,19,Sniper,2024-02-03,False,1394
+14,Vanguard_Brandon,Jeremy Roberts,Japan,22,IGL,2024-05-01,False,1138
+15,Vanguard_Jesse,Craig Ramirez,Japan,22,Duelist,2024-07-11,False,1599
+16,Vanguard_Cynthia,Michael Wood,Japan,23,Support,2024-02-23,False,1824
+17,Vanguard_Jason,Joseph Zuniga,Japan,21,Sniper,2024-05-23,False,1266
+18,Vanguard_Deborah,Chelsea Jackson,South Korea,19,IGL,2024-03-30,False,1710
+19,Vanguard_Jessica,Frank Gray,India,26,Duelist,2024-03-02,False,1559
+20,Vanguard_Veronica,Danielle Hawkins,Japan,28,Support,2024-01-04,False,1367
+21,Titan_Gabrielle,Megan Parsons,Canada,27,Duelist,2024-03-02,False,1900
+22,Titan_Jeremy,Antonio Stewart,Canada,25,Support,2024-05-05,False,1544
+23,Titan_Joseph,Jason Hahn,USA,20,Sniper,2024-04-08,False,1708
+24,Titan_Nancy,Leonard Rios,Canada,19,IGL,2024-02-05,False,1340
+25,Titan_Randall,Robin Ellis,Canada,25,Duelist,2024-07-16,False,1155
+26,Titan_John,Anna Baker,Canada,24,Support,2024-02-28,False,1132
+27,Titan_Brenda,Rachael Ross,Canada,18,Sniper,2024-04-03,False,1709
+28,Titan_Whitney,William Davis,Canada,27,IGL,2024-05-14,False,1603
+29,Titan_Daniel,Courtney Conner,Canada,23,Duelist,2024-04-18,False,1566
+30,Titan_Robert,Bryan James,Canada,23,Support,2024-04-19,False,1346
+31,Shadow_Wendy,Allison Maddox,Canada,22,Duelist,2024-06-14,False,1539
+32,Shadow_Alexander,Jennifer Maldonado,USA,24,Support,2024-03-04,False,1378
+33,Shadow_Ryan,Shawn Mckay,USA,20,Sniper,2024-05-11,False,1941
+34,Shadow_Jose,Vincent White,Canada,21,IGL,2024-01-22,False,1375
+35,Shadow_Rita,Monica Evans,USA,18,Duelist,2024-01-29,False,2032
+36,Shadow_Chelsea,Eric Farmer,Canada,24,Support,2024-04-02,False,1274
+37,Shadow_Amber,Kimberly Moreno,Canada,27,Sniper,2024-05-06,False,1460
+38,Shadow_Aaron,Mario Smith,USA,29,IGL,2024-07-06,False,1611
+39,Shadow_Sarah,Natasha Decker,USA,23,Duelist,2024-07-12,False,1543
+40,Shadow_Kyle,Brian Humphrey,Canada,29,Support,2024-06-18,False,1470
+41,Solaris_Stacey,Christopher Tucker,Chile,28,Duelist,2024-04-03,False,1554
+42,Solaris_Chad,Kathleen Cannon,Chile,21,Support,2024-03-23,False,1607
+43,Solaris_David,Thomas Pierce,Chile,22,Sniper,2024-03-16,False,1193
+44,Solaris_Monique,Rodney Lewis,Brazil,18,IGL,2024-01-25,False,1930
+45,Solaris_Larry,Wanda Santos,Chile,20,Duelist,2024-03-14,False,1223
+46,Solaris_Samuel,Zachary Martinez,Chile,25,Support,2024-07-18,False,1401
+47,Solaris_Matthew,Brianna Hall,Chile,27,Sniper,2024-03-27,False,1584
+48,Solaris_Crystal,Jeremy Whitehead,Brazil,21,IGL,2024-01-27,False,1660
+49,Solaris_Michele,Chad Young,Brazil,24,Duelist,2024-07-04,False,1195
+50,Solaris_Elizabeth,Jason Anderson,Chile,28,Support,2024-06-09,False,1728
+51,Echo_Selena,Ashley Kennedy,Argentina,27,Duelist,2024-01-27,False,1378
+52,Echo_Kristen,Lindsey Lee,Argentina,19,Support,2024-04-07,False,1634
+53,Echo_Collin,Ryan Henderson,Argentina,24,Sniper,2024-02-27,False,1326
+54,Echo_Stuart,Jessica Nunez,Argentina,24,IGL,2024-01-30,False,1228
+55,Echo_Tracey,Corey Powell,Argentina,26,Duelist,2024-03-24,False,2129
+56,Echo_Shane,Robert Ramirez,Argentina,20,Support,2024-07-05,False,1428
+57,Echo_Sandra,Scott Callahan,Argentina,25,Sniper,2024-06-05,False,1578
+58,Echo_Brent,Yvette Huff,Brazil,27,IGL,2024-02-20,False,963
+59,Echo_Tanya,Sara Allison,Argentina,27,Duelist,2024-06-02,False,1367
+60,Echo_Gabriel,Todd Lewis,Argentina,25,Support,2024-07-04,False,1476
+61,Quantum_Richard,Brian Gray,Australia,23,Duelist,2024-02-24,False,2032
+62,Quantum_Tricia,Joseph Bowers,Australia,29,Support,2024-05-29,False,1959
+63,Quantum_Spencer,Rodney Bernard,New Zealand,18,Sniper,2024-04-05,False,1585
+64,Quantum_Angela,Jennifer Moore,Australia,25,IGL,2024-03-04,False,1438
+65,Quantum_Kenneth,Tanya Riley,Australia,21,Duelist,2024-04-29,False,1405
+66,Quantum_Amy,Julie Brown,Australia,23,Support,2024-01-24,False,1440
+67,Quantum_Breanna,Wesley Farrell,Australia,20,Sniper,2024-06-15,False,1617
+68,Quantum_Susan,Christopher Lopez,Australia,18,IGL,2024-06-09,False,1587
+69,Quantum_Brooke,Emma Young,Australia,22,Duelist,2024-05-27,False,1319
+70,Quantum_Pamela,John Wheeler,New Zealand,23,Support,2024-02-06,False,2203
+71,Frostbite_Christine,Robert Silva,France,24,Duelist,2024-07-08,False,1309
+72,Frostbite_Alexandra,Sarah Harris,Denmark,22,Support,2024-07-04,False,1221
+73,Frostbite_Jennifer,John Foster,Denmark,24,Sniper,2024-01-22,False,1620
+74,Frostbite_Emily,Kevin Stewart,Sweden,28,IGL,2024-06-17,False,1613
+75,Frostbite_Karen,Charles Ellis,Denmark,21,Duelist,2024-06-09,False,1565
+76,Frostbite_Yolanda,Wendy Jones,Denmark,25,Support,2024-06-04,False,1474
+77,Frostbite_Nicole,Natasha Wood,Denmark,21,Sniper,2024-04-12,False,1867
+78,Frostbite_Martha,Jade Carr,Denmark,27,IGL,2024-03-18,False,1544
+79,Frostbite_Vanessa,Destiny Smith,Sweden,19,Duelist,2024-03-27,False,1581
+80,Frostbite_Lisa,Kevin Alvarado,Germany,22,Support,2024-03-14,False,1715
+81,Crimson_Sheila,Dennis Wilson,Argentina,23,Duelist,2024-03-16,False,1236
+82,Crimson_Tracy,Rebecca Mathis,Chile,29,Support,2024-05-14,False,1933
+83,Crimson_Rodney,Joshua Smith,Argentina,28,Sniper,2024-04-02,False,1935
+84,Crimson_Kellie,Dana Green,Argentina,24,IGL,2024-02-10,False,1425
+85,Crimson_Joyce,Andrea Patterson,Argentina,27,Duelist,2024-01-15,False,1747
+86,Crimson_Alec,Charles Ware,Brazil,25,Support,2024-05-18,False,1452
+87,Crimson_Rebecca,Amy Davenport,Argentina,25,Sniper,2024-01-20,False,1955
+88,Crimson_Brandi,Earl Anderson,Argentina,29,IGL,2024-05-24,False,1206
+89,Crimson_Rachel,Laura Valencia,Argentina,19,Duelist,2024-03-22,False,1659
+90,Crimson_Curtis,Kimberly Henson,Argentina,25,Support,2024-07-05,False,1508
+91,Eclipse_Theresa,Lisa Keith,New Zealand,29,Duelist,2024-01-11,False,1578
+92,Eclipse_Angel,Jill Cook,New Zealand,19,Support,2024-01-02,False,927
+93,Eclipse_Leah,Michelle Cochran,New Zealand,24,Sniper,2024-05-25,False,1603
+94,Eclipse_Kristin,Daniel Brennan,New Zealand,27,IGL,2024-02-17,False,1352
+95,Eclipse_Steven,Kevin Pope,New Zealand,27,Duelist,2024-01-24,False,1868
+96,Eclipse_Andrew,James Murphy,New Zealand,26,Support,2024-03-24,False,1357
+97,Eclipse_Tammy,Joshua May,New Zealand,26,Sniper,2024-03-07,False,1558
+98,Eclipse_Ricardo,Tina Herrera,New Zealand,25,IGL,2024-02-24,False,1284
+99,Eclipse_Darrell,Tara White,New Zealand,21,Duelist,2024-02-01,False,1595
+100,Eclipse_Sydney,Joseph Rodriguez,New Zealand,24,Support,2024-03-28,False,1468
+101,Nebula_Lee,Catherine Dixon,South Korea,20,Duelist,2024-04-20,False,1294
+102,Nebula_Paul,Barbara Scott,South Korea,25,Support,2024-04-05,False,1502
+103,Nebula_Jeanne,Aaron Frost,South Korea,18,Sniper,2024-05-23,False,1710
+104,Nebula_Judy,Emily Diaz,Japan,28,IGL,2024-06-24,False,999
+105,Nebula_Mark,Lee Charles,South Korea,25,Duelist,2024-01-07,False,1526
+106,Nebula_Kevin,Kyle Ortiz,South Korea,26,Support,2024-05-24,False,1187
+107,Nebula_Shelby,Erica Orr,South Korea,27,Sniper,2024-03-04,False,1609
+108,Nebula_Christina,Kevin Kelley,South Korea,23,IGL,2024-05-27,False,1146
+109,Nebula_Justin,Russell Carpenter,South Korea,27,Duelist,2024-01-09,False,1382
+110,Nebula_Diana,Steven Ramos,South Korea,28,Support,2024-01-09,False,1534
+111,Cyber_Thomas,Rachel Flynn,South Korea,26,Duelist,2024-06-28,False,1632
+112,Cyber_Gene,Christopher Robertson,Japan,19,Support,2024-06-19,False,1705
+113,Cyber_Loretta,Karen Chambers,India,27,Sniper,2024-02-27,False,1433
+114,Cyber_Melissa,Charles Perry,Singapore,19,IGL,2024-01-11,False,1001
+115,Cyber_Heather,Troy Sanchez,India,29,Duelist,2024-02-17,False,916
+116,Cyber_Adam,Karen Carrillo,Singapore,27,Support,2024-07-12,False,1549
+117,Cyber_Ronald,Gregory Rubio,India,29,Sniper,2024-06-12,False,1482
+118,Cyber_April,Brent Wright,India,26,IGL,2024-04-10,False,1838
+119,Cyber_Melinda,Stephen Solis,India,19,Duelist,2024-06-19,False,1351
+120,Cyber_Caitlin,Stephanie Vance,India,18,Support,2024-02-08,False,1410
+121,Ironclad_Cheyenne,Jennifer Wagner,New Zealand,24,Duelist,2024-07-15,False,1154
+122,Ironclad_Maria,Amy Merritt,Australia,25,Support,2024-01-01,False,1467
+123,Ironclad_Julia,Thomas Green,New Zealand,18,Sniper,2024-03-23,False,1348
+124,Ironclad_Dana,Katie Boyd,Australia,22,IGL,2024-07-15,False,1336
+125,Ironclad_Courtney,Joshua Jones,New Zealand,21,Duelist,2024-05-07,False,1582
+126,Ironclad_Luis,Amber Taylor,Australia,29,Support,2024-04-18,False,1130
+127,Ironclad_Jasmine,Caleb Russell,New Zealand,21,Sniper,2024-02-21,False,1778
+128,Ironclad_Jamie,Robert Stein,New Zealand,23,IGL,2024-04-11,False,1587
+129,Ironclad_Brandy,Heather Gates,New Zealand,19,Duelist,2024-01-24,False,1517
+130,Ironclad_Kathy,Omar Smith,Australia,21,Support,2024-05-02,False,1583
+131,Obsidian_Michael,Karen Castaneda,Brazil,23,Duelist,2024-07-13,False,1291
+132,Obsidian_Stephanie,Robert Adkins,Argentina,29,Support,2024-04-27,False,1220
+133,Obsidian_Carrie,Jeffrey Robinson,Brazil,23,Sniper,2024-04-05,False,1776
+134,Obsidian_Erin,Richard Martin,Brazil,23,IGL,2024-03-11,False,1398
+135,Obsidian_Tanner,David Dean,Brazil,24,Duelist,2024-04-27,False,1654
+136,Obsidian_Phillip,Anne Johnson,Brazil,25,Support,2024-03-09,False,1214
+137,Obsidian_Dawn,Derek Murray,Brazil,24,Sniper,2024-04-15,False,1555
+138,Obsidian_Nicholas,Jason Murphy,Brazil,22,IGL,2024-04-21,False,1645
+139,Obsidian_Kathleen,Nicholas Walton,Brazil,28,Duelist,2024-05-26,False,1305
+140,Obsidian_Marie,Johnny Miller,Brazil,24,Support,2024-04-13,False,1666
+141,Hydra_Zoe,Michael Santos,Argentina,28,Duelist,2024-06-13,False,1428
+142,Hydra_Kimberly,Denise Webster,Argentina,18,Support,2024-04-07,False,1733
+143,Hydra_Stefanie,James Smith,Argentina,20,Sniper,2024-06-29,False,1002
+144,Hydra_Elijah,David Caldwell,Argentina,18,IGL,2024-03-24,False,1723
+145,Hydra_Anne,Jeffery Lyons,Argentina,22,Duelist,2024-05-13,False,900
+146,Hydra_Katie,Gary Lawson,Argentina,19,Support,2024-01-16,False,1608
+147,Hydra_Julie,Danny Weiss,Argentina,29,Sniper,2024-06-03,False,1109
+148,Hydra_Tami,Daniel Johnson,Argentina,26,IGL,2024-07-04,False,1478
+149,Hydra_Erica,Susan Sanders,Argentina,27,Duelist,2024-04-15,False,1667
+150,Hydra_Charles,Hannah Burton,Argentina,28,Support,2024-07-03,False,1257
+151,Nova_Kendra,Melissa Burke,Australia,29,Duelist,2024-06-09,False,1452
+152,Nova_Tonya,Kimberly Reed,Australia,29,Support,2024-06-17,False,1863
+153,Nova_Ross,Mitchell Hunter,Australia,22,Sniper,2024-01-09,False,1891
+154,Nova_Lynn,Daniel Yu,Australia,21,IGL,2024-02-06,False,1387
+155,Nova_Lindsey,Amanda Webb,New Zealand,20,Duelist,2024-02-08,False,1365
+156,Nova_Mariah,Christopher Keith,Australia,21,Support,2024-05-24,False,1303
+157,Nova_Cheryl,Nicholas Johnson,Australia,28,Sniper,2024-06-17,False,1561
+158,Nova_Hunter,Jason Salinas,Australia,22,IGL,2024-05-14,False,1460
+159,Nova_Jacqueline,Joshua Smith,New Zealand,22,Duelist,2024-05-28,False,1665
+160,Nova_Stacy,Christopher Cortez,Australia,24,Support,2024-03-07,False,1574
+161,Tempest_Katherine,Hannah Brewer,Chile,23,Duelist,2024-03-14,False,1423
+162,Tempest_Travis,Laura Davis,Chile,24,Support,2024-01-25,False,1188
+163,Tempest_Bonnie,Thomas Schmidt,Chile,28,Sniper,2024-06-18,False,1277
+164,Tempest_Jacob,Javier Washington,Chile,24,IGL,2024-07-18,False,1512
+165,Tempest_Jenny,Tiffany Warren,Chile,18,Duelist,2024-03-08,False,1684
+166,Tempest_Craig,James Perez,Argentina,29,Support,2024-05-18,False,1546
+167,Tempest_Harry,Alexis Ferguson,Chile,23,Sniper,2024-04-23,False,1565
+168,Tempest_Joshua,Terri Tran,Chile,18,IGL,2024-04-15,False,1136
+169,Tempest_Heidi,David Oneill,Chile,25,Duelist,2024-06-24,False,1436
+170,Tempest_Audrey,Taylor Alexander,Chile,23,Support,2024-04-13,False,1210
+171,Zenith_Jack,Brett Everett,USA,26,Duelist,2024-04-02,False,1678
+172,Zenith_Tim,Lynn Morales,USA,28,Support,2024-06-10,False,1290
+173,Zenith_Brian,Edward Hart,USA,23,Sniper,2024-03-24,False,1194
+174,Zenith_Victoria,David Duran,Canada,27,IGL,2024-05-26,False,1087
+175,Zenith_Catherine,Krystal Perez,Canada,27,Duelist,2024-07-11,False,1703
+176,Zenith_Shannon,Scott Dalton,USA,23,Support,2024-03-06,False,1628
+177,Zenith_Jody,Stacey Clark,USA,29,Sniper,2024-05-09,False,1343
+178,Zenith_Donna,Eric Thompson,USA,19,IGL,2024-02-23,False,1690
+179,Zenith_Brittney,Kelly Hall,Canada,18,Duelist,2024-03-15,False,1634
+180,Zenith_Shawn,Grace Bradshaw,Canada,26,Support,2024-06-01,False,1611
+181,Aegis_Colleen,Donna Peck,South Korea,26,Duelist,2024-05-27,False,1678
+182,Aegis_Rebekah,Margaret Jones,Singapore,28,Support,2024-02-16,False,1862
+183,Aegis_Kaitlyn,Ashley Roberts,South Korea,23,Sniper,2024-01-01,False,1567
+184,Aegis_Haley,Holly Bender,South Korea,24,IGL,2024-01-06,False,1366
+185,Aegis_Vincent,Troy Miller,South Korea,25,Duelist,2024-05-14,False,1239
+186,Aegis_Bill,Ryan Morris,South Korea,24,Support,2024-03-10,False,2137
+187,Aegis_Suzanne,Mary Johnston,Singapore,25,Sniper,2024-03-30,False,1428
+188,Aegis_Yvonne,Emily Adams,South Korea,22,IGL,2024-06-22,False,1644
+189,Aegis_Billy,Katelyn Ruiz,South Korea,20,Duelist,2024-03-30,False,1674
+190,Aegis_Denise,Sabrina White,South Korea,26,Support,2024-05-07,False,1415
+191,Starlight_Mathew,Elizabeth Hodge,USA,19,Duelist,2024-04-24,False,1067
+192,Starlight_Keith,Sierra Cervantes,Canada,23,Support,2024-07-02,False,1961
+193,Starlight_Leonard,Marcus Cordova,USA,22,Sniper,2024-01-17,False,1646
+194,Starlight_Xavier,Vanessa Sandoval,USA,21,IGL,2024-03-31,False,1544
+195,Starlight_Sara,Samuel Wolfe,Canada,23,Duelist,2024-03-25,False,1077
+196,Starlight_Teresa,Chelsea Allen,Canada,24,Support,2024-04-18,False,1414
+197,Starlight_Robin,Steven Wilson,Canada,22,Sniper,2024-02-17,False,1096
+198,Starlight_Marilyn,Tyrone Moran,Canada,21,IGL,2024-04-15,False,900
+199,Starlight_William,Joshua Davenport,Canada,25,Duelist,2024-05-10,False,1321
+200,Starlight_Tina,John Arnold,USA,21,Support,2024-02-05,False,2095
+201,Phantom_Patrick,Sandra Romero,New Zealand,19,Duelist,2024-02-20,False,1458
+202,Phantom_Natasha,Michelle Hill,New Zealand,27,Support,2024-06-21,False,1812
+203,Phantom_Kristy,Robert Villa,New Zealand,23,Sniper,2024-02-21,False,1374
+204,Phantom_Lori,Justin Evans,New Zealand,27,IGL,2024-04-04,False,1697
+205,Phantom_Edgar,Amanda Reed,Australia,23,Duelist,2024-05-10,False,1393
+206,Phantom_Stanley,Marc Lopez,New Zealand,29,Support,2024-03-27,False,1738
+207,Phantom_Ashley,Jesus Rowe,New Zealand,26,Sniper,2024-01-21,False,1304
+208,Phantom_Bradley,Julie Thornton,New Zealand,18,IGL,2024-07-15,False,1449
+209,Phantom_Tyler,Benjamin Shaw,New Zealand,23,Duelist,2024-01-10,False,1242
+210,Phantom_Brittany,Molly Sawyer,New Zealand,18,Support,2024-06-04,False,1256
+211,Sentinel_Scott,Alicia Bryant,Australia,29,Duelist,2024-03-01,False,1444
+212,Sentinel_Terrance,Tanya Morgan,Australia,19,Support,2024-01-01,False,1675
+213,Sentinel_Debra,Melissa Phelps,Australia,19,Sniper,2024-01-01,False,1447
+214,Sentinel_Norman,Levi Higgins,Australia,18,IGL,2024-03-07,False,1671
+215,Sentinel_Barry,Casey Welch,Australia,23,Duelist,2024-06-17,False,1475
+216,Sentinel_Samantha,Wendy Francis,Australia,25,Support,2024-02-18,False,1125
+217,Sentinel_Corey,Cynthia Brennan,Australia,22,Sniper,2024-02-15,False,1570
+218,Sentinel_Laura,Kelly Brooks,Australia,23,IGL,2024-01-10,False,1220
+219,Sentinel_Dustin,Amanda Knight,Australia,20,Duelist,2024-01-31,False,1637
+220,Sentinel_George,Christian Pitts,Australia,29,Support,2024-01-18,False,1694
+221,Alpha_Roberta,Douglas Murray,Australia,19,Duelist,2024-01-23,False,938
+222,Alpha_Jonathan,Jonathan Smith,Australia,24,Support,2024-02-16,False,1035
+223,Alpha_Briana,Danielle Coleman,New Zealand,21,Sniper,2024-06-19,False,1949
+224,Alpha_Megan,James Cruz,New Zealand,27,IGL,2024-07-18,False,1502
+225,Alpha_Timothy,John Armstrong,Australia,28,Duelist,2024-04-21,False,2012
+226,Alpha_Bailey,Victoria Phillips,Australia,23,Support,2024-01-16,False,1269
+227,Alpha_Tiffany,Dominique Hill,Australia,22,Sniper,2024-04-19,False,1610
+228,Alpha_Ashlee,Gina Garner,New Zealand,24,IGL,2024-03-23,False,1685
+229,Alpha_Lauren,Catherine Gomez,New Zealand,18,Duelist,2024-05-27,False,1520
+230,Alpha_Mary,Courtney Berger,Australia,25,Support,2024-05-25,False,1920
+231,Omega_Debbie,Kyle Alexander,India,27,Duelist,2024-03-04,False,1563
+232,Omega_Bethany,Jessica Davis,India,20,Support,2024-01-26,False,1550
+233,Omega_Gregory,David Ryan,India,18,Sniper,2024-02-04,False,1515
+234,Omega_Alyssa,Robin Rivas,India,21,IGL,2024-01-01,False,1480
+235,Omega_Makayla,Timothy Drake,India,24,Duelist,2024-04-26,False,1502
+236,Omega_Darius,Sydney Taylor,India,19,Support,2024-06-25,False,1449
+237,Omega_Krystal,Alexander Herrera,India,20,Sniper,2024-02-24,False,1313
+238,Omega_Jesus,Angel Henson,India,19,IGL,2024-02-28,False,1597
+239,Omega_Anna,Rose Walker,India,20,Duelist,2024-01-04,False,1748
+240,Omega_Bryan,Madison Blankenship,India,28,Support,2024-06-16,False,1288
+241,Thunderbolt_Ricky,Donald Shah,South Korea,21,Duelist,2024-04-15,False,1594
+242,Thunderbolt_Colton,Paige Taylor,South Korea,22,Support,2024-06-01,False,1466
+243,Thunderbolt_Ellen,Julia Bautista,South Korea,24,Sniper,2024-01-30,False,1554
+244,Thunderbolt_Antonio,Mitchell Ramos,Japan,18,IGL,2024-06-08,False,1563
+245,Thunderbolt_Cory,Gina Stephens,South Korea,29,Duelist,2024-01-19,False,1577
+246,Thunderbolt_Raymond,James Martinez,South Korea,19,Support,2024-05-16,False,1568
+247,Thunderbolt_Melanie,Shawn Bates,South Korea,21,Sniper,2024-02-05,False,1859
+248,Thunderbolt_Darlene,Carla Smith,South Korea,29,IGL,2024-07-01,False,1209
+249,Thunderbolt_Casey,Kathy Clark,South Korea,28,Duelist,2024-05-26,False,1507
+250,Thunderbolt_Molly,Mark Hernandez,South Korea,22,Support,2024-04-13,False,1803
+251,Valkyrie_Duane,David King,Japan,24,Duelist,2024-06-05,False,1890
+252,Valkyrie_Greg,Donna Johnson,India,28,Support,2024-05-19,False,1276
+253,Valkyrie_Alexis,Kristy Young,India,18,Sniper,2024-02-10,False,1959
+254,Valkyrie_Mario,Grant Williams,South Korea,29,IGL,2024-07-16,False,1938
+255,Valkyrie_Alicia,Julie Alvarez,Japan,22,Duelist,2024-05-05,False,1591
+256,Valkyrie_Sonia,Bradley Logan,Japan,22,Support,2024-04-24,False,1323
+257,Valkyrie_Adrienne,Stephen Maynard,Japan,24,Sniper,2024-04-25,False,1377
+258,Valkyrie_Bruce,Timothy Morales,India,22,IGL,2024-03-16,False,1569
+259,Valkyrie_Gina,Tracy Browning,Japan,19,Duelist,2024-03-02,False,1015
+260,Valkyrie_Charlene,Cameron Hill,Japan,26,Support,2024-05-25,False,1139
+261,Dragonborn_Virginia,Alyssa Chavez,Singapore,20,Duelist,2024-04-26,False,1326
+262,Dragonborn_Kayla,Jennifer Lewis,India,29,Support,2024-02-07,False,1398
+263,Dragonborn_Cody,Ronald Ortega,Singapore,23,Sniper,2024-02-21,False,1569
+264,Dragonborn_Carlos,Marie Davis,Singapore,19,IGL,2024-07-10,False,1515
+265,Dragonborn_Colin,Joanne Cain,Singapore,28,Duelist,2024-01-23,False,1496
+266,Dragonborn_Miranda,Jennifer Schmitt,Japan,27,Support,2024-03-01,False,1556
+267,Dragonborn_Caroline,Michael Lane,Singapore,28,Sniper,2024-05-02,False,1207
+268,Dragonborn_Diane,Jeffrey Rodriguez,India,22,IGL,2024-01-28,False,1811
+269,Dragonborn_Kathryn,Audrey Aguirre,Singapore,23,Duelist,2024-01-20,False,1074
+270,Dragonborn_Terri,Loretta Austin,Singapore,22,Support,2024-04-18,False,1397
+271,Infinite_Henry,Jacqueline Parker,Japan,19,Duelist,2024-01-22,False,1330
+272,Infinite_Donald,Cynthia Johnson,South Korea,28,Support,2024-05-27,False,1116
+273,Infinite_Mitchell,Jennifer Frank,South Korea,21,Sniper,2024-01-23,False,1463
+274,Infinite_Ebony,Todd Ramos,India,25,IGL,2024-07-07,False,2015
+275,Infinite_Kari,Daniel Jordan,South Korea,26,Duelist,2024-01-21,False,1517
+276,Infinite_Erika,Tommy Estrada,South Korea,25,Support,2024-02-05,False,1599
+277,Infinite_Carol,Adrian Turner,South Korea,20,Sniper,2024-02-19,False,1746
+278,Infinite_Derrick,Jonathan Murphy,South Korea,24,IGL,2024-06-23,False,1259
+279,Infinite_Adrian,Julie Thompson,South Korea,26,Duelist,2024-02-19,False,1029
+280,Infinite_Omar,Jane Mason,South Korea,29,Support,2024-01-15,False,1357
+281,Hyperion_Bobby,Andrew Morse,Chile,28,Duelist,2024-02-26,False,1457
+282,Hyperion_Barbara,Ashley Mckinney,Chile,23,Support,2024-06-14,False,1518
+283,Hyperion_Laurie,Christine Collier,Argentina,20,Sniper,2024-07-09,False,1791
+284,Hyperion_Brianna,Alexandria Foster,Chile,19,IGL,2024-02-02,False,1647
+285,Hyperion_Mason,Gary Dixon,Brazil,21,Duelist,2024-06-23,False,1716
+286,Hyperion_Joel,Dwayne Gonzalez,Chile,18,Support,2024-01-01,False,1622
+287,Hyperion_Troy,Karen Wolf,Chile,21,Sniper,2024-07-13,False,1411
+288,Hyperion_Claudia,Michelle Burton,Argentina,28,IGL,2024-07-16,False,1595
+289,Hyperion_Edward,Carlos Ramos,Chile,22,Duelist,2024-04-03,False,1612
+290,Hyperion_Lance,Shannon Brown,Chile,26,Support,2024-03-09,False,1321
+291,Rogue_Chase,Michelle Wyatt,UK,18,Duelist,2024-06-07,False,2060
+292,Rogue_Latoya,Paula Cole,UK,25,Support,2024-06-07,False,1904
+293,Rogue_Marc,Thomas Hernandez,UK,24,Sniper,2024-03-28,False,1472
+294,Rogue_Dale,Rachel Cooper,France,29,IGL,2024-02-26,False,1314
+295,Rogue_Gerald,John Kim,UK,21,Duelist,2024-06-08,False,1429
+296,Rogue_Erik,Nathan Campbell,UK,19,Support,2024-04-09,False,1654
+297,Rogue_Riley,Matthew Harper,UK,22,Sniper,2024-03-23,False,1776
+298,Rogue_Kristina,Deborah Jones,UK,26,IGL,2024-05-11,False,1610
+299,Rogue_Morgan,Mathew Aguilar,UK,25,Duelist,2024-04-15,False,1557
+300,Rogue_Holly,Philip Larson,UK,22,Support,2024-07-16,False,1657
+301,Specter_Sharon,Kyle Bennett,India,28,Duelist,2024-02-27,False,1424
+302,Specter_Latasha,Lisa Santiago,India,28,Support,2024-02-04,False,1869
+303,Specter_Joanne,Gina Fox,India,21,Sniper,2024-05-26,False,1472
+304,Specter_Tom,Jeremy Taylor,India,26,IGL,2024-01-30,False,1530
+305,Specter_Chris,Megan Garcia,India,26,Duelist,2024-03-07,False,1485
+306,Specter_Kelli,Mary Stephenson,India,23,Support,2024-05-19,False,1658
+307,Specter_Benjamin,Matthew Miranda,Japan,27,Sniper,2024-01-19,False,1667
+308,Specter_Francis,Marie Wise,India,26,IGL,2024-05-12,False,1594
+309,Specter_Sean,Justin Goodman,India,27,Duelist,2024-02-09,False,1374
+310,Specter_Taylor,Mary Richardson,India,27,Support,2024-02-19,False,1244
+311,Valiant_Juan,Patrick Rose,Poland,21,Duelist,2024-06-02,False,1654
+312,Valiant_Devon,John Davidson,Poland,19,Support,2024-07-01,False,1602
+313,Valiant_Meghan,Melissa Mitchell,Poland,28,Sniper,2024-04-19,False,1408
+314,Valiant_Dylan,Samuel Potts,Poland,26,IGL,2024-05-29,False,1498
+315,Valiant_Wayne,Joe Vang,Poland,21,Duelist,2024-05-23,False,1550
+316,Valiant_Lacey,Devin Mitchell,Poland,29,Support,2024-04-18,False,1368
+317,Valiant_Dominic,Janice West,Poland,18,Sniper,2024-07-11,False,1360
+318,Valiant_Christian,Jonathan Conley,Poland,25,IGL,2024-06-18,False,1261
+319,Valiant_Ana,Jessica Rose,Poland,28,Duelist,2024-05-20,False,1525
+320,Valiant_Stephen,Daniel Stein,Poland,23,Support,2024-06-10,False,1365
+321,Overclocked_Candice,Allen Robertson,UK,20,Duelist,2024-03-04,False,1609
+322,Overclocked_Douglas,Ruben Mendez,UK,28,Support,2024-07-18,False,1527
+323,Overclocked_Peter,Theodore Reid,UK,27,Sniper,2024-05-05,False,1868
+324,Overclocked_Jon,Allen Kramer,UK,23,IGL,2024-05-06,False,1529
+325,Overclocked_Kelsey,Jill Cook,UK,21,Duelist,2024-03-13,False,1863
+326,Overclocked_Kelly,Bradley Gonzalez,UK,22,Support,2024-02-28,False,1338
+327,Overclocked_Zachary,Veronica Daniels,Poland,18,Sniper,2024-03-08,False,1613
+328,Overclocked_Martin,David Richardson,UK,20,IGL,2024-01-28,False,1450
+329,Overclocked_Manuel,Christopher Guerrero,Sweden,22,Duelist,2024-03-31,False,1271
+330,Overclocked_Kirk,Carrie Simmons,Poland,18,Support,2024-03-25,False,2202
+331,Horizon_Hannah,Michael Williams,Canada,21,Duelist,2024-07-15,False,1560
+332,Horizon_Cathy,Kimberly Johnson,Canada,27,Support,2024-02-19,False,1527
+333,Horizon_Cassie,Erika Rush,Canada,21,Sniper,2024-03-31,False,1114
+334,Horizon_Nathan,Kathryn Berry,USA,19,IGL,2024-03-25,False,1350
+335,Horizon_Jill,Victor Hughes,Canada,21,Duelist,2024-05-17,False,1545
+336,Horizon_Jorge,Sean Davies,Canada,18,Support,2024-07-18,False,1483
+337,Horizon_Sabrina,Travis Martinez,Canada,26,Sniper,2024-01-24,False,1810
+338,Horizon_Evelyn,Megan Flores,Canada,29,IGL,2024-02-05,False,1649
+339,Horizon_Calvin,Amber Vance,Canada,23,Duelist,2024-06-01,False,1675
+340,Horizon_Miguel,Linda Arnold,Canada,22,Support,2024-06-30,False,1825
+341,Apex_Madeline,Charles Compton,Australia,27,Duelist,2024-02-17,False,1432
+342,Apex_Melvin,Natalie Deleon,Australia,26,Support,2024-02-14,False,1525
+343,Apex_Renee,Brian Martinez,Australia,28,Sniper,2024-07-02,False,1409
+344,Apex_Fred,Marcus Fletcher,Australia,19,IGL,2024-02-26,False,1612
+345,Apex_Shelley,Patty Singleton,Australia,19,Duelist,2024-03-28,False,1441
+346,Apex_Gary,Shelly Moore,Australia,25,Support,2024-05-29,False,1475
+347,Apex_Marcia,Anthony Williams,New Zealand,18,Sniper,2024-06-21,False,1276
+348,Apex_Sue,Timothy Ballard,Australia,23,IGL,2024-06-12,False,1845
+349,Apex_Gail,Kenneth Jones,Australia,24,Duelist,2024-05-27,False,1515
+350,Apex_Todd,James Lawson,Australia,20,Support,2024-04-10,False,1500
+351,Vortex_Becky,Larry Hines,Chile,21,Duelist,2024-03-14,False,999
+352,Vortex_Tyrone,Xavier Jimenez,Argentina,27,Support,2024-07-11,False,1618
+353,Vortex_Sierra,William Levy,Brazil,19,Sniper,2024-02-05,False,1757
+354,Vortex_Destiny,Thomas Herrera,Chile,26,IGL,2024-07-17,False,1568
+355,Vortex_Christie,Francisco Ewing,Chile,20,Duelist,2024-03-30,False,1527
+356,Vortex_Jodi,Kevin Rogers,Chile,29,Support,2024-07-14,False,900
+357,Vortex_Micheal,Emily Whitney,Argentina,20,Sniper,2024-04-04,False,1436
+358,Vortex_Hailey,Anthony Wells,Chile,25,IGL,2024-01-02,False,1284
+359,Vortex_Krista,Kimberly Lane,Chile,24,Duelist,2024-03-15,False,1397
+360,Vortex_Cristina,Christine Randall,Chile,29,Support,2024-04-30,False,1022

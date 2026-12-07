@@ -1,0 +1,758 @@
+{
+  "q1": [
+    {
+      "game_key": 1,
+      "gamer_tag": "Nebula_Paul",
+      "role": "Support",
+      "country": "South Korea",
+      "matches": 184,
+      "avg_rating": "1.52",
+      "kpr": "0.867",
+      "hs_pct": "53.48",
+      "win_pct": "39.13",
+      "rnk": 1
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Quantum_Pamela",
+      "role": "Support",
+      "country": "New Zealand",
+      "matches": 187,
+      "avg_rating": "1.42",
+      "kpr": "1.052",
+      "hs_pct": "22.25",
+      "win_pct": "81.28",
+      "rnk": 2
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Crimson_Sheila",
+      "role": "Duelist",
+      "country": "Argentina",
+      "matches": 194,
+      "avg_rating": "1.37",
+      "kpr": "0.745",
+      "hs_pct": "58.96",
+      "win_pct": "51.55",
+      "rnk": 3
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Echo_Tracey",
+      "role": "Duelist",
+      "country": "Argentina",
+      "matches": 218,
+      "avg_rating": "1.29",
+      "kpr": "1.014",
+      "hs_pct": "21.45",
+      "win_pct": "55.50",
+      "rnk": 4
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Quantum_Richard",
+      "role": "Duelist",
+      "country": "Australia",
+      "matches": 198,
+      "avg_rating": "1.21",
+      "kpr": "0.963",
+      "hs_pct": "23.20",
+      "win_pct": "72.73",
+      "rnk": 5
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Shadow_Rita",
+      "role": "Duelist",
+      "country": "USA",
+      "matches": 200,
+      "avg_rating": "1.20",
+      "kpr": "0.962",
+      "hs_pct": "21.08",
+      "win_pct": "62.50",
+      "rnk": 6
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Crimson_Tracy",
+      "role": "Support",
+      "country": "Chile",
+      "matches": 192,
+      "avg_rating": "1.19",
+      "kpr": "0.906",
+      "hs_pct": "22.92",
+      "win_pct": "63.02",
+      "rnk": 7
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Quantum_Tricia",
+      "role": "Support",
+      "country": "Australia",
+      "matches": 204,
+      "avg_rating": "1.19",
+      "kpr": "0.896",
+      "hs_pct": "23.42",
+      "win_pct": "75.00",
+      "rnk": 7
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Apex_Jeffrey",
+      "role": "Support",
+      "country": "Canada",
+      "matches": 218,
+      "avg_rating": "1.14",
+      "kpr": "0.852",
+      "hs_pct": "22.26",
+      "win_pct": "46.79",
+      "rnk": 9
+    },
+    {
+      "game_key": 1,
+      "gamer_tag": "Shadow_Ryan",
+      "role": "Sniper",
+      "country": "USA",
+      "matches": 185,
+      "avg_rating": "1.13",
+      "kpr": "0.891",
+      "hs_pct": "35.41",
+      "win_pct": "60.00",
+      "rnk": 10
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Tempest_Jacob",
+      "role": "IGL",
+      "country": "Chile",
+      "matches": 144,
+      "avg_rating": "1.46",
+      "kpr": "0.856",
+      "hs_pct": "53.45",
+      "win_pct": "44.44",
+      "rnk": 1
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Ironclad_Cheyenne",
+      "role": "Duelist",
+      "country": "New Zealand",
+      "matches": 163,
+      "avg_rating": "1.41",
+      "kpr": "0.742",
+      "hs_pct": "63.08",
+      "win_pct": "38.65",
+      "rnk": 2
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Aegis_Bill",
+      "role": "Support",
+      "country": "South Korea",
+      "matches": 142,
+      "avg_rating": "1.35",
+      "kpr": "1.014",
+      "hs_pct": "21.46",
+      "win_pct": "71.83",
+      "rnk": 3
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Starlight_Tina",
+      "role": "Support",
+      "country": "USA",
+      "matches": 157,
+      "avg_rating": "1.30",
+      "kpr": "0.984",
+      "hs_pct": "21.56",
+      "win_pct": "52.23",
+      "rnk": 4
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Starlight_Keith",
+      "role": "Support",
+      "country": "Canada",
+      "matches": 145,
+      "avg_rating": "1.22",
+      "kpr": "0.917",
+      "hs_pct": "20.92",
+      "win_pct": "44.83",
+      "rnk": 5
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Alpha_Timothy",
+      "role": "Duelist",
+      "country": "Australia",
+      "matches": 136,
+      "avg_rating": "1.18",
+      "kpr": "0.928",
+      "hs_pct": "22.33",
+      "win_pct": "56.62",
+      "rnk": 6
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Alpha_Mary",
+      "role": "Support",
+      "country": "Australia",
+      "matches": 133,
+      "avg_rating": "1.17",
+      "kpr": "0.880",
+      "hs_pct": "21.55",
+      "win_pct": "60.90",
+      "rnk": 7
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Alpha_Briana",
+      "role": "Sniper",
+      "country": "New Zealand",
+      "matches": 142,
+      "avg_rating": "1.13",
+      "kpr": "0.901",
+      "hs_pct": "36.04",
+      "win_pct": "50.00",
+      "rnk": 8
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Nova_Tonya",
+      "role": "Support",
+      "country": "Australia",
+      "matches": 146,
+      "avg_rating": "1.12",
+      "kpr": "0.836",
+      "hs_pct": "22.47",
+      "win_pct": "64.38",
+      "rnk": 9
+    },
+    {
+      "game_key": 2,
+      "gamer_tag": "Aegis_Rebekah",
+      "role": "Support",
+      "country": "Singapore",
+      "matches": 137,
+      "avg_rating": "1.11",
+      "kpr": "0.831",
+      "hs_pct": "20.96",
+      "win_pct": "72.26",
+      "rnk": 10
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Dragonborn_Miranda",
+      "role": "Support",
+      "country": "Japan",
+      "matches": 158,
+      "avg_rating": "1.52",
+      "kpr": "0.878",
+      "hs_pct": "53.71",
+      "win_pct": "41.14",
+      "rnk": 1
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Valiant_Devon",
+      "role": "Support",
+      "country": "Poland",
+      "matches": 129,
+      "avg_rating": "1.51",
+      "kpr": "0.903",
+      "hs_pct": "50.83",
+      "win_pct": "42.64",
+      "rnk": 2
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Overclocked_Kirk",
+      "role": "Support",
+      "country": "Poland",
+      "matches": 152,
+      "avg_rating": "1.41",
+      "kpr": "1.065",
+      "hs_pct": "23.07",
+      "win_pct": "63.82",
+      "rnk": 3
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Rogue_Chase",
+      "role": "Duelist",
+      "country": "UK",
+      "matches": 140,
+      "avg_rating": "1.20",
+      "kpr": "0.954",
+      "hs_pct": "23.10",
+      "win_pct": "75.00",
+      "rnk": 4
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Infinite_Ebony",
+      "role": "IGL",
+      "country": "India",
+      "matches": 149,
+      "avg_rating": "1.17",
+      "kpr": "0.930",
+      "hs_pct": "23.37",
+      "win_pct": "46.98",
+      "rnk": 5
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Rogue_Latoya",
+      "role": "Support",
+      "country": "UK",
+      "matches": 153,
+      "avg_rating": "1.17",
+      "kpr": "0.872",
+      "hs_pct": "23.96",
+      "win_pct": "67.32",
+      "rnk": 5
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Valkyrie_Alexis",
+      "role": "Sniper",
+      "country": "India",
+      "matches": 145,
+      "avg_rating": "1.13",
+      "kpr": "0.900",
+      "hs_pct": "34.34",
+      "win_pct": "57.24",
+      "rnk": 7
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Specter_Latasha",
+      "role": "Support",
+      "country": "India",
+      "matches": 178,
+      "avg_rating": "1.12",
+      "kpr": "0.841",
+      "hs_pct": "21.75",
+      "win_pct": "52.25",
+      "rnk": 8
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Valkyrie_Mario",
+      "role": "IGL",
+      "country": "South Korea",
+      "matches": 143,
+      "avg_rating": "1.11",
+      "kpr": "0.883",
+      "hs_pct": "21.51",
+      "win_pct": "48.25",
+      "rnk": 9
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Thunderbolt_Molly",
+      "role": "Support",
+      "country": "South Korea",
+      "matches": 149,
+      "avg_rating": "1.09",
+      "kpr": "0.809",
+      "hs_pct": "22.12",
+      "win_pct": "59.06",
+      "rnk": 10
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Valkyrie_Duane",
+      "role": "Duelist",
+      "country": "Japan",
+      "matches": 153,
+      "avg_rating": "1.09",
+      "kpr": "0.853",
+      "hs_pct": "20.93",
+      "win_pct": "56.86",
+      "rnk": 10
+    },
+    {
+      "game_key": 3,
+      "gamer_tag": "Horizon_Miguel",
+      "role": "Support",
+      "country": "Canada",
+      "matches": 172,
+      "avg_rating": "1.09",
+      "kpr": "0.821",
+      "hs_pct": "22.19",
+      "win_pct": "56.40",
+      "rnk": 10
+    }
+  ],
+  "q2": [
+    {
+      "game_name": "Aether Strike",
+      "role": "Support",
+      "sample_size": 7138,
+      "avg_rating": "0.92",
+      "avg_kills": "14.44"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "role": "Support",
+      "sample_size": 5374,
+      "avg_rating": "0.92",
+      "avg_kills": "14.35"
+    },
+    {
+      "game_name": "Neon Arena",
+      "role": "Support",
+      "sample_size": 5417,
+      "avg_rating": "0.90",
+      "avg_kills": "14.37"
+    }
+  ],
+  "q3": [
+    {
+      "game_name": "Aether Strike",
+      "map_name": "Ascent",
+      "team_name": "Quantum Velocity",
+      "matches": 87,
+      "wins": 61,
+      "win_pct": "70.11"
+    },
+    {
+      "game_name": "Aether Strike",
+      "map_name": "Bind",
+      "team_name": "Quantum Velocity",
+      "matches": 73,
+      "wins": 58,
+      "win_pct": "79.45"
+    },
+    {
+      "game_name": "Aether Strike",
+      "map_name": "Haven",
+      "team_name": "Quantum Velocity",
+      "matches": 74,
+      "wins": 55,
+      "win_pct": "74.32"
+    },
+    {
+      "game_name": "Aether Strike",
+      "map_name": "Lotus",
+      "team_name": "Quantum Velocity",
+      "matches": 64,
+      "wins": 45,
+      "win_pct": "70.31"
+    },
+    {
+      "game_name": "Aether Strike",
+      "map_name": "Split",
+      "team_name": "Quantum Velocity",
+      "matches": 87,
+      "wins": 59,
+      "win_pct": "67.82"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "map_name": "CitadelRuins",
+      "team_name": "Rogue Matrix",
+      "matches": 58,
+      "wins": 37,
+      "win_pct": "63.79"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "map_name": "IronKeep",
+      "team_name": "Rogue Matrix",
+      "matches": 55,
+      "wins": 41,
+      "win_pct": "74.55"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "map_name": "MysticSpire",
+      "team_name": "Rogue Matrix",
+      "matches": 73,
+      "wins": 44,
+      "win_pct": "60.27"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "map_name": "StormForge",
+      "team_name": "Overclocked eSports",
+      "matches": 50,
+      "wins": 33,
+      "win_pct": "66.00"
+    },
+    {
+      "game_name": "Citadel Clash",
+      "map_name": "VoidGate",
+      "team_name": "Rogue Matrix",
+      "matches": 56,
+      "wins": 36,
+      "win_pct": "64.29"
+    },
+    {
+      "game_name": "Neon Arena",
+      "map_name": "Cyberport",
+      "team_name": "Nova Phoenix",
+      "matches": 63,
+      "wins": 41,
+      "win_pct": "65.08"
+    },
+    {
+      "game_name": "Neon Arena",
+      "map_name": "NeonGrid",
+      "team_name": "Omega Battalion",
+      "matches": 49,
+      "wins": 31,
+      "win_pct": "63.27"
+    },
+    {
+      "game_name": "Neon Arena",
+      "map_name": "Overdrive",
+      "team_name": "Aegis Warriors",
+      "matches": 55,
+      "wins": 45,
+      "win_pct": "81.82"
+    },
+    {
+      "game_name": "Neon Arena",
+      "map_name": "PulseBay",
+      "team_name": "Aegis Warriors",
+      "matches": 51,
+      "wins": 39,
+      "win_pct": "76.47"
+    },
+    {
+      "game_name": "Neon Arena",
+      "map_name": "Skyward",
+      "team_name": "Aegis Warriors",
+      "matches": 49,
+      "wins": 31,
+      "win_pct": "63.27"
+    }
+  ],
+  "q5": [
+    {
+      "tier": "A",
+      "tournament_count": 4,
+      "total_matches": 2400,
+      "total_performances": 24000,
+      "mean_rating": "0.856",
+      "mean_kills": "14.07",
+      "hs_pct": "25.47"
+    },
+    {
+      "tier": "B",
+      "tournament_count": 1,
+      "total_matches": 600,
+      "total_performances": 6000,
+      "mean_rating": "0.872",
+      "mean_kills": "14.55",
+      "hs_pct": "25.26"
+    },
+    {
+      "tier": "S",
+      "tournament_count": 5,
+      "total_matches": 3000,
+      "total_performances": 30000,
+      "mean_rating": "0.860",
+      "mean_kills": "14.22",
+      "hs_pct": "25.41"
+    }
+  ],
+  "q6": [
+    {
+      "is_weekend": false,
+      "time_of_day": "Day/Morning (0-16)",
+      "total_matches": 1839,
+      "total_performances": 18390,
+      "avg_rating": "0.86"
+    },
+    {
+      "is_weekend": false,
+      "time_of_day": "Evening (17-23)",
+      "total_matches": 2375,
+      "total_performances": 23750,
+      "avg_rating": "0.86"
+    },
+    {
+      "is_weekend": true,
+      "time_of_day": "Day/Morning (0-16)",
+      "total_matches": 762,
+      "total_performances": 7620,
+      "avg_rating": "0.86"
+    },
+    {
+      "is_weekend": true,
+      "time_of_day": "Evening (17-23)",
+      "total_matches": 1024,
+      "total_performances": 10240,
+      "avg_rating": "0.86"
+    }
+  ],
+  "q7": [
+    {
+      "gamer_tag": "Crimson_Sheila",
+      "game_name": "Aether Strike",
+      "total_alerts": 64,
+      "open_alerts": 64,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-10-21 08:24:25",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Nebula_Paul",
+      "game_name": "Aether Strike",
+      "total_alerts": 64,
+      "open_alerts": 64,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-10-19 12:31:27",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Ironclad_Cheyenne",
+      "game_name": "Neon Arena",
+      "total_alerts": 63,
+      "open_alerts": 63,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-03-15 21:06:41",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Dragonborn_Miranda",
+      "game_name": "Citadel Clash",
+      "total_alerts": 56,
+      "open_alerts": 56,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-06-11 17:39:03",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Tempest_Jacob",
+      "game_name": "Neon Arena",
+      "total_alerts": 48,
+      "open_alerts": 48,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-03-09 22:20:05",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Valiant_Devon",
+      "game_name": "Citadel Clash",
+      "total_alerts": 40,
+      "open_alerts": 40,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-06-08 21:35:09",
+      "is_flagged": true
+    },
+    {
+      "gamer_tag": "Overclocked_Kirk",
+      "game_name": "Citadel Clash",
+      "total_alerts": 1,
+      "open_alerts": 1,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2025-03-06 18:09:43",
+      "is_flagged": false
+    },
+    {
+      "gamer_tag": "Aegis_Suzanne",
+      "game_name": "Neon Arena",
+      "total_alerts": 1,
+      "open_alerts": 1,
+      "reviewed_alerts": 0,
+      "latest_alert_ts": "2026-03-14 22:39:15",
+      "is_flagged": false
+    }
+  ],
+  "q8": [
+    {
+      "gamer_tag": "Ironclad_Cheyenne",
+      "game_name": "Neon Arena",
+      "h1_matches": 105,
+      "h1_avg_rating": "1.31",
+      "h2_matches": 58,
+      "h2_avg_rating": "1.60",
+      "rating_delta": "0.29"
+    },
+    {
+      "gamer_tag": "Valiant_Devon",
+      "game_name": "Citadel Clash",
+      "h1_matches": 90,
+      "h1_avg_rating": "1.46",
+      "h2_matches": 39,
+      "h2_avg_rating": "1.62",
+      "rating_delta": "0.16"
+    },
+    {
+      "gamer_tag": "Nebula_Paul",
+      "game_name": "Aether Strike",
+      "h1_matches": 88,
+      "h1_avg_rating": "1.45",
+      "h2_matches": 96,
+      "h2_avg_rating": "1.58",
+      "rating_delta": "0.13"
+    },
+    {
+      "gamer_tag": "Thunderbolt_Molly",
+      "game_name": "Citadel Clash",
+      "h1_matches": 102,
+      "h1_avg_rating": "1.07",
+      "h2_matches": 47,
+      "h2_avg_rating": "1.13",
+      "rating_delta": "0.06"
+    },
+    {
+      "gamer_tag": "Hyperion_Barbara",
+      "game_name": "Citadel Clash",
+      "h1_matches": 95,
+      "h1_avg_rating": "0.88",
+      "h2_matches": 55,
+      "h2_avg_rating": "0.94",
+      "rating_delta": "0.06"
+    },
+    {
+      "gamer_tag": "Aegis_Kaitlyn",
+      "game_name": "Neon Arena",
+      "h1_matches": 94,
+      "h1_avg_rating": "0.84",
+      "h2_matches": 44,
+      "h2_avg_rating": "0.89",
+      "rating_delta": "0.05"
+    },
+    {
+      "gamer_tag": "Infinite_Omar",
+      "game_name": "Citadel Clash",
+      "h1_matches": 95,
+      "h1_avg_rating": "0.76",
+      "h2_matches": 42,
+      "h2_avg_rating": "0.81",
+      "rating_delta": "0.05"
+    },
+    {
+      "gamer_tag": "Hydra_Katie",
+      "game_name": "Neon Arena",
+      "h1_matches": 108,
+      "h1_avg_rating": "0.94",
+      "h2_matches": 52,
+      "h2_avg_rating": "0.99",
+      "rating_delta": "0.05"
+    },
+    {
+      "gamer_tag": "Infinite_Donald",
+      "game_name": "Citadel Clash",
+      "h1_matches": 89,
+      "h1_avg_rating": "0.64",
+      "h2_matches": 52,
+      "h2_avg_rating": "0.69",
+      "rating_delta": "0.05"
+    },
+    {
+      "gamer_tag": "Obsidian_Stephanie",
+      "game_name": "Neon Arena",
+      "h1_matches": 108,
+      "h1_avg_rating": "0.70",
+      "h2_matches": 48,
+      "h2_avg_rating": "0.75",
+      "rating_delta": "0.05"
+    }
+  ]
+}

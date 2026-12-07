@@ -1,0 +1,36 @@
+{
+  "generator_version": "1.0.0",
+  "seed": 42,
+  "generated_at": "2026-11-20T06:49:42.737145+00:00",
+  "date_range": {
+    "start": "2024-11-01",
+    "end": "2026-10-31"
+  },
+  "counts": {
+    "dim_time": 17520,
+    "dim_game": 3,
+    "dim_map": 15,
+    "dim_team": 36,
+    "dim_player": 360,
+    "dim_tournament": 10,
+    "player_roster_history": 366,
+    "fact_match": 6000,
+    "fact_player_performance": 60000,
+    "match_events": 1000,
+    "anomalies_injected": 6,
+    "transfers_injected": 6
+  },
+  "checksums": {
+    "dim_time.csv": "4a34f02a50b4c08a0c3b85eff73a044e9777f6bcd1baa37c993310784a762a7b",
+    "dim_game.csv": "3704737587862ab56782a8793f17453a1d0ee39c67c531a6e3d76857d35c640a",
+    "dim_map.csv": "6f509c9769beda08be87072c5a18aff910c9659f20f96e11f77b0126949c414b",
+    "dim_team.csv": "c5b39638288b016c34f677b7c507e07b358e45813b8246d8543af839e297c1ae",
+    "dim_player.csv": "6dbdbe0612f231ffd40aec28449905d5049c1130ba55d7ac85a21222e538becc",
+    "dim_tournament.csv": "f49129f4561c644369dadbb5f6002336618589601a8e5b65400a1049a7236117",
+    "player_roster_history.csv": "6feef8ad923f617d8f4ed49cdc6073ff0c21d161c767dc2afb8958df35984da6",
+    "fact_match.csv": "af5f38d1763954ee1526389eb5d97bdb9abcc8ffcebe3d94c755d9847f94a15c",
+    "fact_player_performance.csv": "138f9103d4b8752a2d231897ecc900aabcbe557678fde0616e9d89290dfe5b3d",
+    "match_events.json": "4135528fa960d5018f7566d85578b1fc16f48b72b101e29136a508285ba36523",
+    "anomaly_ground_truth.json": "b23339457954863d88ccee954653e6d0ee1781ee418201ae5c4cbb0469f27c59"
+  }
+}

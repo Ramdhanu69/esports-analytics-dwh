@@ -1,0 +1,2 @@
+# Machine-readable design tokens
+Use `tokens.json` as data and `tokens.css` as reference. Import CSS variables into the existing Next.js app's global stylesheet (not indiscriminately into every component). Verify contrast and actual browser rendering; adapt font family to already installed, licensed fonts. These are design proposals, not sampled exact source values or a third-party trademark license. Components should consume semantic variables rather than repeating raw color hex values.

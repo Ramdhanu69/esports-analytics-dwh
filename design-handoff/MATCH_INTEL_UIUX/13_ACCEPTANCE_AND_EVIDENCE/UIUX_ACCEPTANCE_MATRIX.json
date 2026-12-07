@@ -1,0 +1,2526 @@
+{
+  "note": "These are specified test cases, NOT executed test results. The Antigravity agent must prove actual pass/fail evidence.",
+  "count": 252,
+  "tests": [
+    {
+      "id": "UI-001",
+      "priority": "P0",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Load a deep link to a valid route and refresh",
+      "expected_result": "Correct page renders without 404 or lost navigation state",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-002",
+      "priority": "P0",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Navigate every visible sidebar destination",
+      "expected_result": "Route resolves and selected nav state updates, title and main h1 reflect destination",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-003",
+      "priority": "P0",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use keyboard-only tab sequence across topbar then nav then content",
+      "expected_result": "Logical focus order, no hidden focus, all actions reachable",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-004",
+      "priority": "P0",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Press Ctrl+K and Cmd+K in supported environments",
+      "expected_result": "Search is focused without scrolling or interfering with text editors",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-005",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Collapse/expand desktop nav then navigate",
+      "expected_result": "Active route preserved and content reflows with no clipped labels",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-006",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open mobile drawer, press Escape",
+      "expected_result": "Drawer closes, focus returns to triggering button, scroll lock removed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-007",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open mobile drawer, click outside/backdrop",
+      "expected_result": "Drawer closes without accidental navigation",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-008",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Navigate back/forward through player and leaderboard pages",
+      "expected_result": "Browser history and selected routes remain accurate",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-009",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Switch active game while view is loaded",
+      "expected_result": "All game-scoped data update atomically and stale request is canceled",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-010",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Switch date range while network is slow",
+      "expected_result": "Busy states appear and stale result cannot overwrite new filter",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-011",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Switch region to a scope with no records",
+      "expected_result": "Accurate empty state with clear filter reset",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-012",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Sign out and use back button on protected page",
+      "expected_result": "No cached private data resurfacing; server enforces authorization",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-013",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Load with long account name or translations",
+      "expected_result": "Header truncation is graceful with accessible full label",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-014",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Search unknown tag and press Enter",
+      "expected_result": "No-match explanation and no fabricated result",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-015",
+      "priority": "P1",
+      "area": "Shell / navigation",
+      "test": "Shell / navigation contract 15",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Search input with HTML/script payload",
+      "expected_result": "Safe text handling, no injection, search error boundary operates",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-016",
+      "priority": "P0",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open valid player from search result",
+      "expected_result": "Player id, gamer tag, affiliation, role, country match backend record",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-017",
+      "priority": "P0",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open missing player identifier",
+      "expected_result": "Proper 404 state, no auto-redirect to a fake sample player",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-018",
+      "priority": "P0",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open player with missing optional identity fields",
+      "expected_result": "Neutral avatar fallback and honest N/A instead of generated details",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-019",
+      "priority": "P0",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Inspect six KPIs vs raw database fixture",
+      "expected_result": "Rating, win percentage, K/D, ADR, score per round and match count match canonical rules",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-020",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare profile after date-filter change",
+      "expected_result": "All KPI denominators and dates use same cohort",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-021",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Player with zero deaths",
+      "expected_result": "K/D handled as undefined/infinity according to documented rule, never NaN",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-022",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Player with zero rounds",
+      "expected_result": "ADR/score per round N/A with reason, never Infinity",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-023",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Player with zero eligible matches",
+      "expected_result": "No statistic fabricated; correct no-data state",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-024",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Player with transferred team after historical period",
+      "expected_result": "Current team in profile and match-time team in historical rows are distinct and correct",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-025",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Toggle persisted watchlist when API exists",
+      "expected_result": "Server persistence confirmed after reload; on failure UI rolls back",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-026",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use watchlist without API permission/endpoint",
+      "expected_result": "Control hidden or disabled with clear explanation",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-027",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Click share profile URL",
+      "expected_result": "Correct player-scoped deep link copied or fallback shown",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-028",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Attempt to display verified badge without verified source",
+      "expected_result": "Badge absent, not inferred from screenshot appearance",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-029",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Check accessibility names on all metric definitions",
+      "expected_result": "Screen reader can identify unit, definition and sample size",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-030",
+      "priority": "P1",
+      "area": "Player identity and KPIs",
+      "test": "Player identity and KPIs contract 15",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Inspect unfamiliar game with no ACS definition",
+      "expected_result": "Clearly label score/round or unavailable, not official Valorant ACS",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-031",
+      "priority": "P0",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Set range 1Y and inspect plotted points",
+      "expected_result": "Chronological time buckets, correct timezone and mean rating with units",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-032",
+      "priority": "P0",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Set 7D/30D/90D rapidly",
+      "expected_result": "Only latest range is applied and latest axis labels are shown",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-033",
+      "priority": "P0",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Focus chart point with keyboard",
+      "expected_result": "Equivalent accessible value to pointer tooltip",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-034",
+      "priority": "P0",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export chart underlying data when allowed",
+      "expected_result": "Accessible CSV/raw table with same filtered values and provenance",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-035",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open map row",
+      "expected_result": "Match history filtered by correct map and selection reflected in URL",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-036",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Select nonexistent/empty map",
+      "expected_result": "Clear empty state and reset control",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-037",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open rank-as-of date within interval",
+      "expected_result": "Backend returns tier/points valid at t with inclusive start/exclusive end semantics",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-038",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open rank-as-of exactly at valid_to boundary",
+      "expected_result": "Old interval excluded, new interval included",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-039",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open rank-as-of before any recorded interval",
+      "expected_result": "No rank recorded, not made-up # place",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-040",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Show rank timeline without position snapshots",
+      "expected_result": "Tier/points chart, never fictitious numbered leaderboard ranks",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-041",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare last five results with backend records",
+      "expected_result": "Correct order by timestamp+tie key and W/L/rating",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-042",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Paginate recent matches on server",
+      "expected_result": "No records duplicated/missed between pages, count stable",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-043",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Sort match history by date",
+      "expected_result": "Stable deterministic tiebreaker prevents reordering loops",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-044",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open match detail drawer and navigate back",
+      "expected_result": "Correct match, participants, actual scores; filter and scroll restored",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-045",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 15",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Player with empty first-blood/clutch event data",
+      "expected_result": "Advanced radar omitted or honest data-unavailable explanation",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-046",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 16",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Chart with null/NaN values from partial records",
+      "expected_result": "No drawing error; partial data indicated and missing points handled",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-047",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 17",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Large historical dataset >60k performance rows",
+      "expected_result": "Only bounded chart points/table page loaded in browser",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-048",
+      "priority": "P1",
+      "area": "Player charts, tables and rank",
+      "test": "Player charts, tables and rank contract 18",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Benchmark player profile API results against SQL fixtures",
+      "expected_result": "No match-grain double counting or invalid averaged ratios",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-049",
+      "priority": "P0",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Load leaderboard for game and date range",
+      "expected_result": "Backend-filtered cohort, correct rank order and minimum match rule",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-050",
+      "priority": "P0",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Sort avg rating descending then ascending",
+      "expected_result": "Stable server sort and keyboard-visible sort state",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-051",
+      "priority": "P0",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Apply role, tier and region filters together",
+      "expected_result": "All applied filters reflected in query and total count",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-052",
+      "priority": "P0",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Change min_matches from 50 to 10",
+      "expected_result": "Ranks and totals recompute from eligible cohort",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-053",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Select leaderboard player",
+      "expected_result": "Correct player profile deep link, no placeholder alias",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-054",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Paginate from first to last page",
+      "expected_result": "Correct page size, total and row visibility",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-055",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Search a real gamer tag with punctuation",
+      "expected_result": "Exact sanitized query returns correct matching players",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-056",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use 5000-row directory with fast scrolling",
+      "expected_result": "Virtualization or pagination avoids long tasks and DOM explosion",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-057",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export filtered results with analyst permission",
+      "expected_result": "Downloaded rows obey filters, role and CSV injection hardening",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-058",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Try export as viewer",
+      "expected_result": "Hidden/disabled action plus server 403 if directly called",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-059",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Switch game after loading leaderboard",
+      "expected_result": "No previous-game entries survive stale cache",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-060",
+      "priority": "P1",
+      "area": "Leaderboard & directory",
+      "test": "Leaderboard & directory contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare table rank and leaderboard materialized view",
+      "expected_result": "Ranked sample results agree for supported matching cohorts",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-061",
+      "priority": "P0",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Load overview with authorized game filter",
+      "expected_result": "KPI denominators and trends use correct game and time range",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-062",
+      "priority": "P0",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare matches count to `fact_match`",
+      "expected_result": "COUNT distinct match grain; no 10x inflations",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-063",
+      "priority": "P0",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Click game distribution segment",
+      "expected_result": "Explicit filter and correct records displayed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-064",
+      "priority": "P0",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use empty time period",
+      "expected_result": "Empty/no data state instead of all zero percent changes",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-065",
+      "priority": "P1",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "View alert activity feed without reviewer permission",
+      "expected_result": "Only authorized summary metadata shown",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-066",
+      "priority": "P1",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Refresh materialized leaderboard by admin",
+      "expected_result": "Only actual refresh timestamp and persisted status shown",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-067",
+      "priority": "P1",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Observe service offline",
+      "expected_result": "No fake realtime/live status; truthful retry message",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-068",
+      "priority": "P1",
+      "area": "Overview analytics",
+      "test": "Overview analytics contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Display synthetic demo data in product",
+      "expected_result": "Visible data origin and date range indicator",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-069",
+      "priority": "P0",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare two distinct teams within game",
+      "expected_result": "Each team metrics calculated at unique match grain",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-070",
+      "priority": "P0",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Swap teams A and B",
+      "expected_result": "Values swap coherently and neutral color labeling remains",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-071",
+      "priority": "P0",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Select identical teams twice",
+      "expected_result": "Validation blocks nonsensical comparison",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-072",
+      "priority": "P0",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open team map win rate",
+      "expected_result": "Uses match results once per match, maps sorted and n displayed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-073",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Apply date/region scopes to comparison",
+      "expected_result": "Consistent filters on all comparison metrics",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-074",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Inspect team transfers in historical games",
+      "expected_result": "Original match team retained",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-075",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open tournament stage group/playoff/final",
+      "expected_result": "Stage counts and match list exact, no fabricated results",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-076",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open match from tournament drilldown",
+      "expected_result": "Correct game/map/scores and team attribution",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-077",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export comparison",
+      "expected_result": "Uses correct labels, bounds and permission",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-078",
+      "priority": "P1",
+      "area": "Teams & tournaments",
+      "test": "Teams & tournaments contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Tournament no maps for selected game",
+      "expected_result": "Explicit empty explanation, no nonsensical cross-game mapping",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-079",
+      "priority": "P0",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Roll up day \u2192 week \u2192 month \u2192 quarter \u2192 year",
+      "expected_result": "Period boundaries deterministic, total underlying matches conserved",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-080",
+      "priority": "P0",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Slice by game and month",
+      "expected_result": "Only selected game/period appears",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-081",
+      "priority": "P0",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Dice by role, region, tier and weekend",
+      "expected_result": "All conditions applied without grain duplication",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-082",
+      "priority": "P0",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run pivot map/team aggregation",
+      "expected_result": "Output labeled and matches match backend facts",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-083",
+      "priority": "P1",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run CUBE query through authorized query template",
+      "expected_result": "No arbitrary SQL accepted from client",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-084",
+      "priority": "P1",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Switch timezone across midnight boundary",
+      "expected_result": "Periods computed explicitly, no overlapping or missing matches",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-085",
+      "priority": "P1",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Request invalid bucket input",
+      "expected_result": "Validated 4xx response and clear UI guidance",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-086",
+      "priority": "P1",
+      "area": "Time Analysis & OLAP",
+      "test": "Time Analysis & OLAP contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Show weighted vs unweighted metric comparison",
+      "expected_result": "Ratio and aggregation definitions remain correct",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-087",
+      "priority": "P0",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open alert list",
+      "expected_result": "Only authorized alerts displayed, no guilt implication",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-088",
+      "priority": "P0",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open statistical signal detail",
+      "expected_result": "Evidence/reason matches persisted backend log",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-089",
+      "priority": "P0",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Inspect unusual headshot rate",
+      "expected_result": "Label headshot-kill share not shot accuracy unless shots exist",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-090",
+      "priority": "P0",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Reviewer submits supported decision + rationale",
+      "expected_result": "Persistence, case state update, audit log/id and server response confirmed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-091",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Viewer attempts POST review directly",
+      "expected_result": "403 server-enforced, UI cannot bypass",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-092",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Submit duplicate review rapidly",
+      "expected_result": "Idempotent state; no duplicate audit/decision",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-093",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate network failure during review",
+      "expected_result": "No false success; retry or conflict resolution",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-094",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Two reviewers edit same alert concurrently",
+      "expected_result": "Conflict reported and latest server state displayed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-095",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open alert on player with insufficient match sample",
+      "expected_result": "Clear low-confidence statistical context, not accusation",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-096",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Verify case review history entries",
+      "expected_result": "Actor, timestamp, action, note redaction and permission all accurate",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-097",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Try to select Flag (confirmed) without supporting workflow",
+      "expected_result": "No automatic false conviction or banning",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-098",
+      "priority": "P1",
+      "area": "Integrity investigation",
+      "test": "Integrity investigation contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Delete/clear alert as unauthorized user",
+      "expected_result": "Server rejects, existing evidence intact",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-099",
+      "priority": "P0",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Admin uploads valid test CSV",
+      "expected_result": "Receives durable job, validation and correct preview without committed writes",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-100",
+      "priority": "P0",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Admin uploads malformed CSV",
+      "expected_result": "Row/column error report visible; no partial silent writes",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-101",
+      "priority": "P0",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Import duplicate batch twice",
+      "expected_result": "Idempotency prevents duplicate facts",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-102",
+      "priority": "P0",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Viewer opens admin import route",
+      "expected_result": "403 or access denied without seeing private admin content",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-103",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Commit data import",
+      "expected_result": "Persisted rows reconcile counts and sample origin",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-104",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Refresh materialized views",
+      "expected_result": "Actual job status polled; completion only after server confirmation",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-105",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Refresh fails or times out",
+      "expected_result": "Honest failure state and safe retry, not fake success",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-106",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export CSV containing =SUM(...) payload",
+      "expected_result": "CSV formula injection mitigated",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-107",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export 100k records",
+      "expected_result": "Bounded streaming, progress/errors or safe server refusal",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-108",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Change user role and reload app",
+      "expected_result": "Permissions and cache invalidation updated correctly",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-109",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Password session expires during write",
+      "expected_result": "Explicit re-authentication, no hidden action retry",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-110",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Accessibility/density preference saved",
+      "expected_result": "Persistent state and no content overlap",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-111",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open API docs from product",
+      "expected_result": "Points to actual generated schema and authorized routes",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-112",
+      "priority": "P1",
+      "area": "Imports, admin, exports",
+      "test": "Imports, admin, exports contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Warehouse backup age status",
+      "expected_result": "Real telemetry or unavailable state, never invented age",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-113",
+      "priority": "P0",
+      "area": "States and resilience",
+      "test": "States and resilience contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate response 401 across route",
+      "expected_result": "Login/session-expired path, sensitive cache cleared",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-114",
+      "priority": "P0",
+      "area": "States and resilience",
+      "test": "States and resilience contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate response 403 for admin area",
+      "expected_result": "Access denied, no sensitive payload displayed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-115",
+      "priority": "P0",
+      "area": "States and resilience",
+      "test": "States and resilience contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate response 404 for removed player",
+      "expected_result": "Appropriate not-found state and navigation back",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-116",
+      "priority": "P0",
+      "area": "States and resilience",
+      "test": "States and resilience contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate response 409 on watchlist/review",
+      "expected_result": "Explain conflict, reload authoritative state",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-117",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate response 429 on search",
+      "expected_result": "Rate limit message and retry guidance",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-118",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate 500 with safe error envelope",
+      "expected_result": "Safe error boundary, request ID, no raw SQL/stack leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-119",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Simulate 15s backend latency",
+      "expected_result": "Bounded skeleton/notice, controls remain usable; no fake stats",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-120",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Receive partial metric null and zero values",
+      "expected_result": "Null shows N/A; actual zero shows 0",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-121",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use stale materialized view after newer import",
+      "expected_result": "Explicit timestamp/staleness warning and refresh action if permitted",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-122",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Navigate during pending data fetch",
+      "expected_result": "Old request canceled, no stale overwrite or React warning",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-123",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Lose network after browser resume",
+      "expected_result": "Reconnect/retry path, no evergreen online status",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-124",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Trigger long validation message",
+      "expected_result": "Message wraps without toast overflow or obscuring focus",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-125",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Export fails due to browser download block",
+      "expected_result": "No false download success, actionable message",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-126",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Render empty page results",
+      "expected_result": "Accessible empty state with reset/next action",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-127",
+      "priority": "P1",
+      "area": "States and resilience",
+      "test": "States and resilience contract 15",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Disabled feature not supported by backend",
+      "expected_result": "Visible reason/tooltip instead of dead clickable shell",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-128",
+      "priority": "P0",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Activate all routes without mouse",
+      "expected_result": "No keyboard trap or unreachable primary action",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-129",
+      "priority": "P0",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use Tab, Shift+Tab, Enter, Space in components",
+      "expected_result": "Expected native semantics and focus styles",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-130",
+      "priority": "P0",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Navigate tablist with arrows Home and End",
+      "expected_result": "Selected tab and panel announcement correspond",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-131",
+      "priority": "P0",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Open/close modal and drawer",
+      "expected_result": "Focus trapped during overlay, Escape closes, focus restored",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-132",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run axe on all completed route states",
+      "expected_result": "No critical/serious WCAG A/AA violations, residual documented",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-133",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Measure text contrast against surfaces",
+      "expected_result": "AA thresholds reached in actual browser for common pairs",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-134",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Enable OS reduced motion",
+      "expected_result": "All nonessential motion disabled, no parallax/autoplay",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-135",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run chart without color differentiation",
+      "expected_result": "Patterns, labels, tooltips and accessible data table maintain meaning",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-136",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "200% browser zoom",
+      "expected_result": "No content loss or clipped page actions",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-137",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "400% zoom / narrow viewport",
+      "expected_result": "Vertical reflow and horizontal scrolling only for explicit table regions",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-138",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Screen reader announces alerts and errors",
+      "expected_result": "Appropriate aria-live and focus management",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-139",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Mouse hover while network filters update",
+      "expected_result": "No tooltip flicker or reflow jitter",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-140",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Perform 10 rapid route changes",
+      "expected_result": "No abandoned animations, memory leaks or stale content",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-141",
+      "priority": "P1",
+      "area": "Accessibility and motion",
+      "test": "Accessibility and motion contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Use forced colors high-contrast mode",
+      "expected_result": "Essential strokes/focus state remain discernible",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-142",
+      "priority": "P0",
+      "area": "Performance and release",
+      "test": "Performance and release contract 01",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Record baseline and post-change frontend bundle size",
+      "expected_result": "Actual numbers recorded without unjustified regressions",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-143",
+      "priority": "P0",
+      "area": "Performance and release",
+      "test": "Performance and release contract 02",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Check Core Web Vitals under documented profile",
+      "expected_result": "LCP, INP and CLS measured in running product, target or caveat recorded",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-144",
+      "priority": "P0",
+      "area": "Performance and release",
+      "test": "Performance and release contract 03",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Record 60fps UI motion trace under repeat interaction",
+      "expected_result": "Performance trace supports claim or records failure",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-145",
+      "priority": "P0",
+      "area": "Performance and release",
+      "test": "Performance and release contract 04",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Check unused large artwork in bundle",
+      "expected_result": "Lazy loading and responsive sizes used with licensing",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-146",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 05",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run complete existing backend/ADBMS regression",
+      "expected_result": "No feature lost due to frontend refactor",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-147",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 06",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run typecheck and lint in clean checkout",
+      "expected_result": "Zero failures; commands and output archived",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-148",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 07",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run Playwright full E2E suite",
+      "expected_result": "All P0 actions pass; flaky failures investigated, not hidden",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-149",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 08",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run API authorization and audit tests",
+      "expected_result": "No role bypass or stale data leaks",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-150",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 09",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Build production bundle and start from release artifacts",
+      "expected_result": "Production start and smoke flows succeed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-151",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 10",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Compare real app screenshot with screenshot reference",
+      "expected_result": "Human visual critique documents differences and justified changes",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-152",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 11",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Inspect mobile UI for overflow/clipped content",
+      "expected_result": "Screens at target sizes captured and fixed",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-153",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 12",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Re-run full suite after visual changes",
+      "expected_result": "No previously passing route/API test regresses",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-154",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 13",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Run end-to-end restore/failure recovery on staging",
+      "expected_result": "Measured results and known blockers recorded",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-155",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 14",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Verify export/report values are not hardcoded",
+      "expected_result": "Current API values and provenance appear on final UI",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-156",
+      "priority": "P1",
+      "area": "Performance and release",
+      "test": "Performance and release contract 15",
+      "preconditions": "Authenticated viewer with authorized seeded dataset",
+      "steps": "Final customer-readiness decision",
+      "expected_result": "Release candidate only if gates green; otherwise NOT CUSTOMER READY",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-157",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-158",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-159",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-160",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-161",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-162",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 360x800",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 360 \u00d7 800, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-163",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-164",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-165",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-166",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-167",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-168",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 390x844",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 390 \u00d7 844, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-169",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-170",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-171",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-172",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-173",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-174",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 768x1024",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 768 \u00d7 1024, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-175",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-176",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-177",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-178",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-179",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-180",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 1024x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 1024 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-181",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-182",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-183",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-184",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-185",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-186",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 1366x768",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 1366 \u00d7 768, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-187",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-188",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-189",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-190",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-191",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-192",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 1440x900",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 1440 \u00d7 900, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-193",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-194",
+      "priority": "P0",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-195",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-196",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-197",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-198",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 1672x941",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 1672 \u00d7 941, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-199",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Player profile @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Player profile at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "hero, KPIs, charts and match table readable; no document-level horizontal overflow; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-200",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Leaderboards @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Leaderboards at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "filter controls accessible and table remains labeled scrollable/paginated; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-201",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Overview @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Overview at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "trend charts and KPI values aligned without clipping; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-202",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Teams comparison @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Teams comparison at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "two teams clearly differentiated and heatmap/table usable; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-203",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Integrity review @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Integrity review at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "warning, evidence and reviewer actions visible and permission-safe; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-204",
+      "priority": "P1",
+      "area": "Responsive viewports",
+      "test": "Imports/admin @ 1920x1080",
+      "preconditions": "Authenticated seeded fixture with accessible data",
+      "steps": "Load Imports/admin at viewport 1920 \u00d7 1080, screenshot at 100% zoom and inspect scroll/focus",
+      "expected_result": "upload or permission denial is visible; no content hidden under nav; desktop and keyboard interaction supported",
+      "evidence": "Screenshot + page overflow assertion + interaction recording"
+    },
+    {
+      "id": "UI-205",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Overview \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Overview; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-206",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Overview \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Overview; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-207",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Overview \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Overview; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-208",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Overview \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Overview; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-209",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Leaderboards \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Leaderboards; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-210",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Leaderboards \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Leaderboards; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-211",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Leaderboards \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Leaderboards; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-212",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Leaderboards \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Leaderboards; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-213",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Players directory \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Players directory; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-214",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Players directory \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Players directory; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-215",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Players directory \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Players directory; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-216",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Players directory \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Players directory; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-217",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Player profile \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Player profile; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-218",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Player profile \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Player profile; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-219",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Player profile \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Player profile; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-220",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Player profile \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Player profile; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-221",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Teams compare \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Teams compare; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-222",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Teams compare \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Teams compare; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-223",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Teams compare \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Teams compare; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-224",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Teams compare \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Teams compare; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-225",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Tournaments \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Tournaments; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-226",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Tournaments \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Tournaments; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-227",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Tournaments \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Tournaments; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-228",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Tournaments \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Tournaments; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-229",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Time Analysis \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Time Analysis; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-230",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Time Analysis \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Time Analysis; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-231",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Time Analysis \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Time Analysis; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-232",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Time Analysis \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Time Analysis; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-233",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Integrity Alerts \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Integrity Alerts; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-234",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Integrity Alerts \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Integrity Alerts; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-235",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Integrity Alerts \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Integrity Alerts; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-236",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Integrity Alerts \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Integrity Alerts; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-237",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Imports \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Imports; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-238",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Imports \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Imports; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-239",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Imports \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Imports; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-240",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Imports \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Imports; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-241",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Warehouse \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Warehouse; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-242",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Warehouse \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Warehouse; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-243",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Warehouse \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Warehouse; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-244",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Warehouse \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Warehouse; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-245",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "API/Exports \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for API/Exports; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-246",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "API/Exports \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for API/Exports; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-247",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "API/Exports \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for API/Exports; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-248",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "API/Exports \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for API/Exports; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-249",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Settings \u2014 loading",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force loading for Settings; use mouse and keyboard to inspect",
+      "expected_result": "skeleton or busy semantics, stable layout, no stale-success claims",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-250",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Settings \u2014 empty",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force empty for Settings; use mouse and keyboard to inspect",
+      "expected_result": "zero-row explanation and next step without mock fallback",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-251",
+      "priority": "P1",
+      "area": "Route states",
+      "test": "Settings \u2014 offline",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force offline for Settings; use mouse and keyboard to inspect",
+      "expected_result": "recoverable offline/error message, no inaccurate values",
+      "evidence": "Playwright screenshot + assertion + console log"
+    },
+    {
+      "id": "UI-252",
+      "priority": "P0",
+      "area": "Route states",
+      "test": "Settings \u2014 permission denied",
+      "preconditions": "Staging environment supports intercepting network responses",
+      "steps": "Force permission denied for Settings; use mouse and keyboard to inspect",
+      "expected_result": "correct RBAC boundary, no protected data leak",
+      "evidence": "Playwright screenshot + assertion + console log"
+    }
+  ]
+}

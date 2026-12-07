@@ -1,0 +1,64 @@
+# MATCH/INTEL — Local Development Compose Stack
+version: "3.8"
+
+networks:
+  intel-dev:
+    driver: bridge
+
+volumes:
+  pgdata-dev:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: matchintel-db-dev
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: esports_dw
+      POSTGRES_USER: esports_user
+      POSTGRES_PASSWORD: DevPassword123!
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    networks:
+      - intel-dev
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.backend
+    container_name: matchintel-backend-dev
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://esports_user:DevPassword123!@postgres:5432/esports_dw
+      APP_SECRET_KEY: dev-insecure-secret-key-change-in-prod
+      COOKIE_SECURE: "false"
+    volumes:
+      - ./backend:/app/backend
+      - ./src:/app/src
+    depends_on:
+      - postgres
+    networks:
+      - intel-dev
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: matchintel-frontend-dev
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - intel-dev
+    restart: unless-stopped

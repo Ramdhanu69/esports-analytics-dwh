@@ -1,0 +1,32 @@
+{
+  "dimensions": [
+    "dim_time",
+    "dim_player",
+    "dim_team",
+    "dim_game",
+    "dim_map",
+    "dim_tournament"
+  ],
+  "facts": {
+    "fact_match_partitions": 25,
+    "fact_player_performance_partitions": 25
+  },
+  "materialized_views": [
+    "mv_leaderboard",
+    "mv_team_map_winrate",
+    "mv_monthly_player_stats",
+    "mv_tournament_summary"
+  ],
+  "app_schema_tables": [
+    "user_account",
+    "session",
+    "audit_log",
+    "import_job",
+    "import_error",
+    "source_catalog",
+    "refresh_run",
+    "job_lock",
+    "app_settings"
+  ],
+  "status": "VERIFIED_CORRECT"
+}

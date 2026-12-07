@@ -1,0 +1,110 @@
+# MATCH/INTEL — Production Multi-Container Compose Stack
+# Architecture: Isolated private network, non-root users, health checks, restart policies
+version: "3.8"
+
+networks:
+  intel-internal:
+    driver: bridge
+    internal: true
+  intel-edge:
+    driver: bridge
+
+volumes:
+  pgdata-prod:
+  backups-prod:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: matchintel-db-prod
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-esports_dw}
+      POSTGRES_USER: ${POSTGRES_USER:-esports_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password must be set}
+    volumes:
+      - pgdata-prod:/var/lib/postgresql/data
+      - backups-prod:/backups
+    networks:
+      - intel-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-esports_user} -d ${POSTGRES_DB:-esports_dw}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.backend
+    container_name: matchintel-backend-prod
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-esports_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-esports_dw}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?App secret key must be set}
+      COOKIE_SECURE: "true"
+      SESSION_TIMEOUT_MINUTES: "480"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - intel-internal
+      - intel-edge
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: matchintel-frontend-prod
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - intel-edge
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/login"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.backend
+    container_name: matchintel-worker-prod
+    command: ["python", "scripts/refresh_views.py"]
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-esports_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-esports_dw}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - intel-internal
+    restart: on-failure
+
+  gateway:
+    image: nginx:1.25-alpine
+    container_name: matchintel-gateway-prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ops/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ops/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - intel-edge
+    restart: unless-stopped

@@ -1,0 +1,199 @@
+id,family,priority,test_statement,expected,evidence,status
+ENV-001,ENV,P1,Python >=3.11 executable resolves,Version command and imports succeed,Executed test or real command output + path,NOT_RUN
+ENV-002,ENV,P1,PostgreSQL >=15 version verified,Server SELECT version reports compatible version,Executed test or real command output + path,NOT_RUN
+ENV-003,ENV,P1,Project database connection succeeds,SELECT 1 returns one,Executed test or real command output + path,NOT_RUN
+ENV-004,ENV,P1,Test database isolation confirmed,Test DB name differs from demo DB,Executed test or real command output + path,NOT_RUN
+ENV-005,ENV,P1,Python venv is local to repository,sys.prefix points to project venv,Executed test or real command output + path,NOT_RUN
+ENV-006,ENV,P1,Dependencies import cleanly,All core imports succeed,Executed test or real command output + path,NOT_RUN
+ENV-007,ENV,P1,Setup rerun is safe,No duplicate DB objects/rows from rerun,Executed test or real command output + path,NOT_RUN
+ENV-008,ENV,P1,Only project-owned ports are used,Unrelated listeners untouched,Executed test or real command output + path,NOT_RUN
+ENV-009,ENV,P1,DB and dashboard bind to loopback by default,Listen interface resolves 127.0.0.1,Executed test or real command output + path,NOT_RUN
+ENV-010,ENV,P1,PowerShell setup/start/test scripts have useful exit codes,"Failures return nonzero, successes zero",Executed test or real command output + path,NOT_RUN
+DDL-001,DDL,P0,All six dimensions exist,Exact six named tables present,Executed test or real command output + path,NOT_RUN
+DDL-002,DDL,P0,Both fact tables exist,Two named facts present,Executed test or real command output + path,NOT_RUN
+DDL-003,DDL,P0,Match grain preserved,match_id uniquely identifies logical match,Executed test or real command output + path,NOT_RUN
+DDL-004,DDL,P0,Performance grain preserved,No duplicate match-player pair,Executed test or real command output + path,NOT_RUN
+DDL-005,DDL,P0,Match fact composite primary key includes match_ts,Catalog PK includes timestamp,Executed test or real command output + path,NOT_RUN
+DDL-006,DDL,P0,Performance fact composite primary key includes match_ts,Catalog PK includes timestamp,Executed test or real command output + path,NOT_RUN
+DDL-007,DDL,P0,Match monthly partitions span 2024-11 to 2026-10,24 monthly match children present,Executed test or real command output + path,NOT_RUN
+DDL-008,DDL,P0,Performance partitions span 2024-11 to 2026-10,24 monthly performance children present,Executed test or real command output + path,NOT_RUN
+DDL-009,DDL,P0,Both DEFAULT partitions exist,Two distinct default partitions present,Executed test or real command output + path,NOT_RUN
+DDL-010,DDL,P0,Synthetic rows never fall in DEFAULT partitions,Both default counts zero,Executed test or real command output + path,NOT_RUN
+DDL-011,DDL,P0,All dimension foreign keys resolve,No invalid references,Executed test or real command output + path,NOT_RUN
+DDL-012,DDL,P0,Bad headshots exceeding kills rejected,CHECK blocks invalid row,Executed test or real command output + path,NOT_RUN
+DDL-013,DDL,P0,Negative kills/deaths/assists rejected,CHECK blocks invalid values,Executed test or real command output + path,NOT_RUN
+DDL-014,DDL,P0,Invalid winner/team score pairing rejected,CHECK blocks contradictory result,Executed test or real command output + path,NOT_RUN
+DDL-015,DDL,P0,Tournament end before start rejected,CHECK enforces dates,Executed test or real command output + path,NOT_RUN
+DDL-016,DDL,P0,Game and map relation catalog correct,dim_map game FK exists,Executed test or real command output + path,NOT_RUN
+DDL-017,DDL,P0,Staging/load batch and reject tables exist,All staging/audit tables present,Executed test or real command output + path,NOT_RUN
+DDL-018,DDL,P0,Temporal and alerts support tables exist,History/current/ledger/log/audit present,Executed test or real command output + path,NOT_RUN
+GEN-001,GEN,P1,Seed 42 produces stable file checksums,Two full runs identical,Executed test or real command output + path,NOT_RUN
+GEN-002,GEN,P1,Changing seed changes generated data,At least one artifact differs,Executed test or real command output + path,NOT_RUN
+GEN-003,GEN,P1,At least 6000 matches generated,Match count >=6000,Executed test or real command output + path,NOT_RUN
+GEN-004,GEN,P1,At least 60000 performances generated,Performance count >=60000,Executed test or real command output + path,NOT_RUN
+GEN-005,GEN,P1,Exactly ten performances per match,All match groups count 10,Executed test or real command output + path,NOT_RUN
+GEN-006,GEN,P1,Exactly ten distinct players per match,Distinct player count 10,Executed test or real command output + path,NOT_RUN
+GEN-007,GEN,P1,Exactly five participants per team side,Counts each equal 5,Executed test or real command output + path,NOT_RUN
+GEN-008,GEN,P1,No team plays itself,team1 differs team2,Executed test or real command output + path,NOT_RUN
+GEN-009,GEN,P1,Exactly three fictional games created,Three nontrademark game names,Executed test or real command output + path,NOT_RUN
+GEN-010,GEN,P1,Maps are game-specific,Map game FK matches match game,Executed test or real command output + path,NOT_RUN
+GEN-011,GEN,P1,Player count in 300-400 range,Count within bounds,Executed test or real command output + path,NOT_RUN
+GEN-012,GEN,P1,Team count in 30-40 range,Count within bounds,Executed test or real command output + path,NOT_RUN
+GEN-013,GEN,P1,Tournament count in 8-12 range,Count within bounds,Executed test or real command output + path,NOT_RUN
+GEN-014,GEN,P1,Date span covers 12-24 months,First/last timestamps span >=12 months,Executed test or real command output + path,NOT_RUN
+GEN-015,GEN,P1,Tournaments contain matches in their date ranges,No out-of-window matches,Executed test or real command output + path,NOT_RUN
+GEN-016,GEN,P1,Weekend/evening weighting present,Observed skew above flat baseline,Executed test or real command output + path,NOT_RUN
+GEN-017,GEN,P1,Role statistics differ meaningfully,Controlled role tests show intended direction,Executed test or real command output + path,NOT_RUN
+GEN-018,GEN,P1,Map affinity influences outcomes,Fixed-seed counterfactual maps affect odds,Executed test or real command output + path,NOT_RUN
+GEN-019,GEN,P1,Team strengths influence winner odds,Fixed-seed stronger team win propensity,Executed test or real command output + path,NOT_RUN
+GEN-020,GEN,P1,At least five roster transfers demonstrable,Players have before/after team match rows,Executed test or real command output + path,NOT_RUN
+GEN-021,GEN,P1,5-8 injected suspect identities in ground truth,Manifest count in range,Executed test or real command output + path,NOT_RUN
+GEN-022,GEN,P1,At least five promotions and five demotions possible,Observed rank transition counts after load,Executed test or real command output + path,NOT_RUN
+ETL-001,ETL,P0,Schema migration installs on fresh DB,Migration exit code 0,Executed test or real command output + path,NOT_RUN
+ETL-002,ETL,P0,Migration rerun is idempotent,Catalog unchanged and no error,Executed test or real command output + path,NOT_RUN
+ETL-003,ETL,P0,Staging accepts valid generated rows,Staging count equals source,Executed test or real command output + path,NOT_RUN
+ETL-004,ETL,P0,Invalid staging rows are rejected with reason,Reject table records field/reason,Executed test or real command output + path,NOT_RUN
+ETL-005,ETL,P0,Matches load before player performances,No orphan composite match pairs,Executed test or real command output + path,NOT_RUN
+ETL-006,ETL,P0,Dimension key mapping remains stable,Repeated seed maps same keys,Executed test or real command output + path,NOT_RUN
+ETL-007,ETL,P0,Timestamp load is chronological,Per-player event times nondecreasing,Executed test or real command output + path,NOT_RUN
+ETL-008,ETL,P0,All performance records reconcile,Source=inserted+rejects by batch,Executed test or real command output + path,NOT_RUN
+ETL-009,ETL,P0,No orphan time keys remain,Missing dim_time count zero,Executed test or real command output + path,NOT_RUN
+ETL-010,ETL,P0,No orphan game/map/player/team/tournament keys,All checks zero,Executed test or real command output + path,NOT_RUN
+ETL-011,ETL,P0,Performance result matches match winner,Zero contradictory W/L rows,Executed test or real command output + path,NOT_RUN
+ETL-012,ETL,P0,Exactly five players per match-team after loading,All counts=5,Executed test or real command output + path,NOT_RUN
+ETL-013,ETL,P0,Map and tournament IDs agree between facts,Zero cross-fact mismatch,Executed test or real command output + path,NOT_RUN
+ETL-014,ETL,P0,Same batch repeated does not double count,Counts and rank points unchanged,Executed test or real command output + path,NOT_RUN
+ETL-015,ETL,P0,Interrupted load rolls back or resumes safely,Clean reconciliation after recovery,Executed test or real command output + path,NOT_RUN
+ETL-016,ETL,P0,JSONB events loaded and queryable,Valid JSONB rows and containment query,Executed test or real command output + path,NOT_RUN
+ACT-001,ACT,P0,fn_player_rating valid known tuple,Matches independently computed formula,Executed test or real command output + path,NOT_RUN
+ACT-002,ACT,P0,fn_player_rating zero rounds,Returns zero,Executed test or real command output + path,NOT_RUN
+ACT-003,ACT,P0,Rating before insert ignores source rating,Inserted rating recomputed by SQL,Executed test or real command output + path,NOT_RUN
+ACT-004,ACT,P0,Rating trigger generates correct hour time_key,BIGINT YYYYMMDDHH key correct for 2024/2026; dimension FK valid,Executed test or real command output + path,NOT_RUN
+ACT-005,ACT,P0,Normal performance insert yields no alert,Alert count unchanged,Executed test or real command output + path,NOT_RUN
+ACT-006,ACT,P0,High HS ratio above 75 percent and >=15 kills triggers,Alert reason includes HS code,Executed test or real command output + path,NOT_RUN
+ACT-007,ACT,P0,HS exactly 75 percent does not trigger HS-only,Strict greater-than boundary respected,Executed test or real command output + path,NOT_RUN
+ACT-008,ACT,P0,HS above 75 percent but kills under 15 does not trigger HS-only,Minimum kills respected,Executed test or real command output + path,NOT_RUN
+ACT-009,ACT,P0,Rating greater than 2.5 triggers alert,Alert reason includes rating code,Executed test or real command output + path,NOT_RUN
+ACT-010,ACT,P0,Rating exactly 2.5 does not trigger rating-only,Strict greater-than boundary respected,Executed test or real command output + path,NOT_RUN
+ACT-011,ACT,P0,Both anomalies on one row produce one combined log,No duplicate event alert,Executed test or real command output + path,NOT_RUN
+ACT-012,ACT,P0,Zero kills does not divide by zero,Trigger succeeds no HS alert,Executed test or real command output + path,NOT_RUN
+ACT-013,ACT,P0,PostgreSQL format reason builds successfully,Reason values and text valid,Executed test or real command output + path,NOT_RUN
+ACT-014,ACT,P0,Historic 2025 event uses match_ts,No wall-clock cutoff suppression,Executed test or real command output + path,NOT_RUN
+ACT-015,ACT,P0,Third alert in latest ten matches flags player,is_flagged becomes true,Executed test or real command output + path,NOT_RUN
+ACT-016,ACT,P0,Three alerts outside rolling last-ten do not flag,Player remains unflagged if fewer than 3 recent,Executed test or real command output + path,NOT_RUN
+ACT-017,ACT,P0,Duplicate suspicious event cannot multiply log,Unique alert identity maintained,Executed test or real command output + path,NOT_RUN
+ACT-018,ACT,P0,Review audit preserves original log,Review edits auditable no deletion,Executed test or real command output + path,NOT_RUN
+TMP-001,TMP,P0,Bronze boundary points 999,Tier Bronze,Executed test or real command output + path,NOT_RUN
+TMP-002,TMP,P0,Silver boundary points 1000,Tier Silver,Executed test or real command output + path,NOT_RUN
+TMP-003,TMP,P0,Gold boundary points 1400,Tier Gold,Executed test or real command output + path,NOT_RUN
+TMP-004,TMP,P0,Platinum boundary points 1800,Tier Platinum,Executed test or real command output + path,NOT_RUN
+TMP-005,TMP,P0,Diamond boundary points 2200,Tier Diamond,Executed test or real command output + path,NOT_RUN
+TMP-006,TMP,P0,Immortal boundary points 2600,Tier Immortal,Executed test or real command output + path,NOT_RUN
+TMP-007,TMP,P0,Initial rank reflects seeded initial points,Current/history baseline agrees,Executed test or real command output + path,NOT_RUN
+TMP-008,TMP,P0,Match rank delta computes K times win surprise,Stored delta agrees with formula,Executed test or real command output + path,NOT_RUN
+TMP-009,TMP,P0,Same-tier points update creates new history interval,As-of points distinct in same tier,Executed test or real command output + path,NOT_RUN
+TMP-010,TMP,P0,Promotion creates new valid_from interval,Tier transition recorded,Executed test or real command output + path,NOT_RUN
+TMP-011,TMP,P0,Demotion creates new valid_from interval,Tier transition recorded,Executed test or real command output + path,NOT_RUN
+TMP-012,TMP,P0,As-of at valid_from picks new interval,Exact boundary includes new row,Executed test or real command output + path,NOT_RUN
+TMP-013,TMP,P0,As-of at valid_to excludes old interval,Exact boundary excludes expired row,Executed test or real command output + path,NOT_RUN
+TMP-014,TMP,P0,As-of before baseline is empty,No invented prior rank,Executed test or real command output + path,NOT_RUN
+TMP-015,TMP,P0,As-of after latest returns current points,Matches player_rank_current,Executed test or real command output + path,NOT_RUN
+TMP-016,TMP,P0,Replayed event cannot add points twice,Ledger and points unchanged,Executed test or real command output + path,NOT_RUN
+TMP-017,TMP,P0,Out-of-order event fails atomically,No partial state/history,Executed test or real command output + path,NOT_RUN
+TMP-018,TMP,P0,No overlap and state sum consistent,Intervals do not overlap and sums reconcile,Executed test or real command output + path,NOT_RUN
+OLAP-001,OLAP,P1,ROLLUP yields year-quarter-month subtotals,Grouping code and totals correct,Executed test or real command output + path,NOT_RUN
+OLAP-002,OLAP,P1,ROLLUP grand total equals fact row count,Exact count matches,Executed test or real command output + path,NOT_RUN
+OLAP-003,OLAP,P1,Drill-down tournament-stage-match works,Each stage/match associated correctly,Executed test or real command output + path,NOT_RUN
+OLAP-004,OLAP,P1,Drill-down match has ten player records,Exact ten child rows,Executed test or real command output + path,NOT_RUN
+OLAP-005,OLAP,P1,SLICE game filter excludes other games,Distinct game keys exactly one,Executed test or real command output + path,NOT_RUN
+OLAP-006,OLAP,P1,DICE multi-dimension filter honors all selections,Rows satisfy all predicates,Executed test or real command output + path,NOT_RUN
+OLAP-007,OLAP,P1,CUBE game-role-tier groups available,Expected grouping combinations represented,Executed test or real command output + path,NOT_RUN
+OLAP-008,OLAP,P1,GROUPING SETS explicit groups correct,Subtotal counts independently match,Executed test or real command output + path,NOT_RUN
+OLAP-009,OLAP,P1,PIVOT-style map columns use correct denominators,Map result equals live team-match grouping,Executed test or real command output + path,NOT_RUN
+OLAP-010,OLAP,P1,RANK handles player rating ties predictably,Tied rank values same,Executed test or real command output + path,NOT_RUN
+OLAP-011,OLAP,P1,ROW_NUMBER gives distinct deterministic ordering,No duplicate row numbers per partition,Executed test or real command output + path,NOT_RUN
+OLAP-012,OLAP,P1,Moving average uses 10 matches per player game,Fixture values match hand calculation,Executed test or real command output + path,NOT_RUN
+OLAP-013,OLAP,P1,NTILE yields four rating quartiles,Quartiles within 1-4,Executed test or real command output + path,NOT_RUN
+OLAP-014,OLAP,P1,Top 10 per game with >=50 match minimum,Ranked set respects threshold,Executed test or real command output + path,NOT_RUN
+OLAP-015,OLAP,P1,Eight business questions return reproducible queries,All eight output sections have SQL+results,Executed test or real command output + path,NOT_RUN
+OLAP-016,OLAP,P1,Temporal OLAP outputs historical tier AND points,As-of result matches rank history,Executed test or real command output + path,NOT_RUN
+PHY-001,PHY,P1,Materialized leaderboard exists and populated,Eligible players shown,Executed test or real command output + path,NOT_RUN
+PHY-002,PHY,P1,Team-map MV counts team matches once,MV equals unfolded match aggregation,Executed test or real command output + path,NOT_RUN
+PHY-003,PHY,P1,Monthly player MV aggregates by player game year month,No duplicate key and correct metrics,Executed test or real command output + path,NOT_RUN
+PHY-004,PHY,P1,Tournament summary MV matches source,"Match count equals fact_match grouped count, not 10x; rating agrees with performance fact",Executed test or real command output + path,NOT_RUN
+PHY-005,PHY,P1,All four MVs have nonpartial UNIQUE indexes,Catalog checks pass,Executed test or real command output + path,NOT_RUN
+PHY-006,PHY,P1,Concurrent refresh works after population,Refresh command succeeds,Executed test or real command output + path,NOT_RUN
+PHY-007,PHY,P1,Refresh shows newly inserted eligible data,Before/after values reflect base table,Executed test or real command output + path,NOT_RUN
+PHY-008,PHY,P1,B-tree and composite indexes present,Catalog lists expected names,Executed test or real command output + path,NOT_RUN
+PHY-009,PHY,P1,BRIN time indexes present,Catalog index access method brin,Executed test or real command output + path,NOT_RUN
+PHY-010,PHY,P1,Hash gamer_tag index present,Catalog index access method hash,Executed test or real command output + path,NOT_RUN
+PHY-011,PHY,P1,Partial outlier index present,Index predicate rating >2,Executed test or real command output + path,NOT_RUN
+PHY-012,PHY,P1,Covering index INCLUDE columns verified,Catalog index definition shows include,Executed test or real command output + path,NOT_RUN
+PHY-013,PHY,P1,JSONB GIN containment query works,Correct JSONB row and plan captured,Executed test or real command output + path,NOT_RUN
+PHY-014,PHY,P1,Partition pruning seen in dated query,EXPLAIN references only applicable children,Executed test or real command output + path,NOT_RUN
+PHY-015,PHY,P1,Bitmap behavior demonstrated or limitation documented,Actual BitmapAnd/Bitmap Heap Scan or honest absence,Executed test or real command output + path,NOT_RUN
+PHY-016,PHY,P1,A/B/C/D benchmark has equal data and measured medians,"Source checksum, row checksums and JSON plans archived",Executed test or real command output + path,NOT_RUN
+UI-001,UI,P1,Streamlit boots with real DB,HTTP response and page rendered,Executed test or real command output + path,NOT_RUN
+UI-002,UI,P1,Sidebar shows eight labeled pages,All eight accessible,Executed test or real command output + path,NOT_RUN
+UI-003,UI,P1,Synthetic-data badge consistently visible,Every page screenshot includes label,Executed test or real command output + path,NOT_RUN
+UI-004,UI,P1,Overview counts equal live SQL,Displayed totals match fact counts,Executed test or real command output + path,NOT_RUN
+UI-005,UI,P1,Overview trend changes with game/date filter,Graph buckets update,Executed test or real command output + path,NOT_RUN
+UI-006,UI,P1,Overview top player navigates to profile,Linked player selected correctly,Executed test or real command output + path,NOT_RUN
+UI-007,UI,P1,Leaderboard ranks from real MV,Displayed rank/rating match DB,Executed test or real command output + path,NOT_RUN
+UI-008,UI,P1,Leaderboard game filter works,Only chosen game appears,Executed test or real command output + path,NOT_RUN
+UI-009,UI,P1,Leaderboard role filter works,Only chosen role appears,Executed test or real command output + path,NOT_RUN
+UI-010,UI,P1,Leaderboard minimum appearances filter works,All shown matches >=threshold,Executed test or real command output + path,NOT_RUN
+UI-011,UI,P1,Leaderboard player selection opens profile,Player identity persists,Executed test or real command output + path,NOT_RUN
+UI-012,UI,P1,Player profile KPR and ADR use correct formula,Matches independent SQL,Executed test or real command output + path,NOT_RUN
+UI-013,UI,P1,Player profile radar axes normalized,Chart labels/scales comparable,Executed test or real command output + path,NOT_RUN
+UI-014,UI,P1,Player moving-10 trend correct,Plot values equal SQL window,Executed test or real command output + path,NOT_RUN
+UI-015,UI,P1,Player historical date returns past points,Old points shown not current points,Executed test or real command output + path,NOT_RUN
+UI-016,UI,P1,Player transfer history displayed,Old/new teams appear in order,Executed test or real command output + path,NOT_RUN
+UI-017,UI,P1,Team analysis game-compatible teams only,No cross-game head to head,Executed test or real command output + path,NOT_RUN
+UI-018,UI,P1,Team map heatmap counts match-level results,Denominators match live match fact,Executed test or real command output + path,NOT_RUN
+UI-019,UI,P1,No-head-to-head state helpful,No fabricated match rows,Executed test or real command output + path,NOT_RUN
+UI-020,UI,P1,Tournament list filter works,Rows match tier/year/game,Executed test or real command output + path,NOT_RUN
+UI-021,UI,P1,Tournament stage drill opens real match detail,Match ID correct,Executed test or real command output + path,NOT_RUN
+UI-022,UI,P1,Match detail shows ten performers,Five players per side visible,Executed test or real command output + path,NOT_RUN
+UI-023,UI,P1,Time rollup selector changes bins,Year/quarter/month/week produce expected output,Executed test or real command output + path,NOT_RUN
+UI-024,UI,P1,Time weekday/weekend labels explain timezone,UTC noted,Executed test or real command output + path,NOT_RUN
+UI-025,UI,P1,Alerts filter reviewed/open works,Table subset matches DB,Executed test or real command output + path,NOT_RUN
+UI-026,UI,P1,Review disabled for unauthorized user,Server rejects write,Executed test or real command output + path,NOT_RUN
+UI-027,UI,P1,Authorized review saves note and audit,DB state persists on refresh,Executed test or real command output + path,NOT_RUN
+UI-028,UI,P1,Performance page shows actual benchmark or empty state,No static fake speedup,Executed test or real command output + path,NOT_RUN
+SEC-001,SEC,P0,SQL text inputs parameterized,Injection payload not interpreted as SQL,Executed test or real command output + path,NOT_RUN
+SEC-002,SEC,P0,Database credentials excluded from git,No plaintext password in tracked files,Executed test or real command output + path,NOT_RUN
+SEC-003,SEC,P0,Delivery ZIP excludes .env secrets,Archive secret scanner clean,Executed test or real command output + path,NOT_RUN
+SEC-004,SEC,P0,App bound to localhost,No unintended 0.0.0.0 listener,Executed test or real command output + path,NOT_RUN
+SEC-005,SEC,P0,DB port bound to localhost for project container,No public binding,Executed test or real command output + path,NOT_RUN
+SEC-006,SEC,P0,Review defaults disabled,No write from ordinary session,Executed test or real command output + path,NOT_RUN
+SEC-007,SEC,P0,Unauthorized direct review attempt blocked,Server rejects request/update,Executed test or real command output + path,NOT_RUN
+SEC-008,SEC,P0,Authorized review has actor and timestamp,Audit contains both fields,Executed test or real command output + path,NOT_RUN
+SEC-009,SEC,P0,No actual player PII generated,Fictional names and tags only,Executed test or real command output + path,NOT_RUN
+SEC-010,SEC,P0,Read-only dashboard account cannot alter facts,DB permissions enforced,Executed test or real command output + path,NOT_RUN
+SEC-011,SEC,P0,External URL links not executed from generated data,Safe rendering/escaping,Executed test or real command output + path,NOT_RUN
+SEC-012,SEC,P0,Error logs redact DB password and token,No secret literals in runtime logs,Executed test or real command output + path,NOT_RUN
+REC-001,REC,P1,Database unavailable shows readable error,UI handles connection refused,Executed test or real command output + path,NOT_RUN
+REC-002,REC,P1,Database returns after outage and queries recover,Reconnect succeeds,Executed test or real command output + path,NOT_RUN
+REC-003,REC,P1,Bad database password fails safely,Error without secret exposure,Executed test or real command output + path,NOT_RUN
+REC-004,REC,P1,Port 8501 occupied selects safe alternative or clear message,Unrelated listener unaffected,Executed test or real command output + path,NOT_RUN
+REC-005,REC,P1,Missing Python package has actionable setup error,Dependency check failure explicit,Executed test or real command output + path,NOT_RUN
+REC-006,REC,P1,Interrupted ETL resumes without row duplication,Batch ledger reconciliation consistent,Executed test or real command output + path,NOT_RUN
+REC-007,REC,P1,Rank procedure duplicate replay after crash safe,Ledger blocks repeated points,Executed test or real command output + path,NOT_RUN
+REC-008,REC,P1,MV refresh failure does not show fake current data,Staleness warning emitted,Executed test or real command output + path,NOT_RUN
+REC-009,REC,P1,Empty filtered query shows intentional empty state,No fake rows and no crash,Executed test or real command output + path,NOT_RUN
+REC-010,REC,P1,Corrupt JSONB staging data rejected,Reject record available,Executed test or real command output + path,NOT_RUN
+REC-011,REC,P1,Browser startup failure leaves DB artifacts intact,No destructive cleanup,Executed test or real command output + path,NOT_RUN
+REC-012,REC,P1,Project stop script only stops project processes,Unrelated services remain live,Executed test or real command output + path,NOT_RUN
+SUB-001,SUB,P1,Original project spec preserved unchanged,Bytes/hash equal upload,Executed test or real command output + path,NOT_RUN
+SUB-002,SUB,P1,README installation steps verified on actual machine,Command transcript evidence,Executed test or real command output + path,NOT_RUN
+SUB-003,SUB,P1,README start script verified,Local app URL healthy,Executed test or real command output + path,NOT_RUN
+SUB-004,SUB,P1,README test script verified,Actual pytest/test summary saved,Executed test or real command output + path,NOT_RUN
+SUB-005,SUB,P1,Complete source SQL and Python included,Archive has all modules,Executed test or real command output + path,NOT_RUN
+SUB-006,SUB,P1,Final PDF exists and opens,PDF page count >0 and readable,Executed test or real command output + path,NOT_RUN
+SUB-007,SUB,P1,PDF references at least five genuine sources,Bibliography entries resolvable,Executed test or real command output + path,NOT_RUN
+SUB-008,SUB,P1,PDF facts match database counts,Exact numbers reconciled,Executed test or real command output + path,NOT_RUN
+SUB-009,SUB,P1,ERD and architecture diagrams exported,Visual files present,Executed test or real command output + path,NOT_RUN
+SUB-010,SUB,P1,Eight genuine dashboard screenshots included,Browser evidence inventory count >=8,Executed test or real command output + path,NOT_RUN
+SUB-011,SUB,P1,Raw benchmark plans and measured CSV included,Files with real explain data,Executed test or real command output + path,NOT_RUN
+SUB-012,SUB,P1,Final ZIP verifies checksum and contains no secrets,Fresh extract and scan pass,Executed test or real command output + path,NOT_RUN

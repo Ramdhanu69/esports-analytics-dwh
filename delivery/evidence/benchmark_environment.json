@@ -1,0 +1,10 @@
+{
+  "benchmark_timestamp": "2026-11-20T07:11:06Z",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9",
+  "database_engine": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "warmups": 2,
+  "trials": 5,
+  "total_matches": 6000,
+  "total_performances": 60000
+}

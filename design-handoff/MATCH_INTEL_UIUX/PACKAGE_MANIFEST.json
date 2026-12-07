@@ -1,0 +1,332 @@
+{
+  "package_name": "MATCH_INTEL_Senior_UIUX_Antigravity_Package",
+  "version": "1.0",
+  "purpose": "Instructions/reference UI handoff, not finished production app",
+  "primary_user_image": {
+    "path": "10_REFERENCE_IMAGES/PLAYER_PROFILE_ORIGINAL_USER_REFERENCE.png",
+    "original_sha256": "bf61e892d72f360f044baa150ecf412034d7d8a12d43d4369ac78ae151357445",
+    "dimensions": [
+      1672,
+      941
+    ]
+  },
+  "uiux_test_cases": 252,
+  "uiux_p0_cases": 66,
+  "files": [
+    {
+      "path": "01_START_HERE/README_FIRST.md",
+      "size": 6098,
+      "sha256": "4430107ef1d12d05dc88efd1da5d07147a371b21952ae864aadae559f2c6738c"
+    },
+    {
+      "path": "02_MASTER_PROMPTS/MASTER_PROMPT_ANTIGRAVITY.md",
+      "size": 10194,
+      "sha256": "c503233091c349aef399d49a5ad6ba13a623521e739fb4fea45ea605c5db3e9f"
+    },
+    {
+      "path": "02_MASTER_PROMPTS/PHASE_RESUME.md",
+      "size": 783,
+      "sha256": "37bf0263f114c9bc09678f9f34907d10091e6e943f27c08df664009e56873d01"
+    },
+    {
+      "path": "03_DESIGN_SYSTEM/01_VISUAL_LANGUAGE.md",
+      "size": 2882,
+      "sha256": "4fae16dcbb125e005826f89d21120bfdd501523f7360af6b64d99d99179add5d"
+    },
+    {
+      "path": "03_DESIGN_SYSTEM/02_LAYOUT_AND_SCREENSHOT_GEOMETRY.md",
+      "size": 2219,
+      "sha256": "2ea7cc9ca86bb4a00b4c8acbae3dd2e6fc866d88c6cd16bc5df7b3dbb7079ca2"
+    },
+    {
+      "path": "03_DESIGN_SYSTEM/03_TOKENS_STATES_ASSETS.md",
+      "size": 2155,
+      "sha256": "d897046d3fbad3e22c9619c5903734c9df5c52acbf389f07ac2c7d0fb430897e"
+    },
+    {
+      "path": "04_PAGE_SPECS/00_ROUTES_AND_PERSONAS.md",
+      "size": 2580,
+      "sha256": "0cb9e325496ad5ce1b996781e44f6206136e8412957097b78af4159bc2d1cf6d"
+    },
+    {
+      "path": "04_PAGE_SPECS/01_PLAYER_PROFILE_PIXEL_LEVEL.md",
+      "size": 6358,
+      "sha256": "e59b1fddebd3f84557f37049d2a64d4f34a69b864df6c521b3e54294ce3e7ab0"
+    },
+    {
+      "path": "04_PAGE_SPECS/02_OVERVIEW_LEADERBOARDS_DIRECTORY.md",
+      "size": 3368,
+      "sha256": "64bb9ceac52b457d80058e4e93c99ecad67cf7b724c41b756782936ffe97ece1"
+    },
+    {
+      "path": "04_PAGE_SPECS/03_TEAMS_AND_TOURNAMENTS.md",
+      "size": 2590,
+      "sha256": "8e86c8ce3de3be179f74747a07ee2ac328ed69929b2eb222040af5f20a8f4982"
+    },
+    {
+      "path": "04_PAGE_SPECS/04_TIME_ANALYSIS_AND_INTEGRITY.md",
+      "size": 2763,
+      "sha256": "d5f0f34dd6360bf70d78afa2ad4e66872c88485065ebafa44ef93398e674e48a"
+    },
+    {
+      "path": "04_PAGE_SPECS/05_IMPORTS_WAREHOUSE_SETTINGS.md",
+      "size": 2837,
+      "sha256": "bfd2f9e1a2aacccbd0698d870a50a7ebf4ed28c30c405318a12d150172dcc459"
+    },
+    {
+      "path": "05_COMPONENTS/01_COMPONENT_LIBRARY_AND_API.md",
+      "size": 4271,
+      "sha256": "f6b3c3ab41e411c90f577144ba08a72ac3377926751f05a2d5e4e4171d907c82"
+    },
+    {
+      "path": "06_INTERACTIONS/01_MOTION_SYSTEM.md",
+      "size": 3582,
+      "sha256": "ce3b56382c64ec53c4c02c4ce0149aab9665394453ea4a6d5d3100108572cfd6"
+    },
+    {
+      "path": "06_INTERACTIONS/02_USER_JOURNEYS_AND_KEYBOARD.md",
+      "size": 3096,
+      "sha256": "8a994f8c3de62a7ef840e91e3714f114f43b16334576cb59fa378b02bab431bd"
+    },
+    {
+      "path": "07_DATA_BINDINGS/01_V3_API_SCREEN_BINDINGS.md",
+      "size": 5032,
+      "sha256": "7d5d91d1813cd5825d0117d53fa088870a31ce941c627472bf7b12b2b301adf3"
+    },
+    {
+      "path": "07_DATA_BINDINGS/02_METRIC_DEFINITIONS_AND_DISCREPANCIES.md",
+      "size": 3291,
+      "sha256": "067d36532607b3c9f37b3d1b8600bc6a879fb8adc2da72d43da2da67c9e7e0ce"
+    },
+    {
+      "path": "08_ACCESSIBILITY_QA/01_ACCESSIBILITY_AND_RESPONSIVE.md",
+      "size": 3206,
+      "sha256": "6446c40483cb2a699a03e0014c3272fa8cd861babac194cc1e57b45e51b9c54c"
+    },
+    {
+      "path": "08_ACCESSIBILITY_QA/02_VISUAL_QA_AND_NO_DEAD_CONTROLS.md",
+      "size": 3236,
+      "sha256": "dadbca6e1bbc943cd0aca13c594e1db90eb5c9203f8ffcf89f1641269e7c3d45"
+    },
+    {
+      "path": "09_IMPLEMENTATION_PLAN/IMPLEMENTATION_SEQUENCE.md",
+      "size": 3385,
+      "sha256": "9c8888ca712db69d744bfa60c195a1c22628de73a6f1e172330be397bbe12152"
+    },
+    {
+      "path": "09_IMPLEMENTATION_PLAN/WORK_LOG_AND_RECOVERY.md",
+      "size": 1770,
+      "sha256": "4a062994c3401d56f3b4a56af178d119e7d3096276d3f41d4eff2809322cf8e3"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/COLOR_DIRECTION_REFERENCE.png",
+      "size": 38125,
+      "sha256": "033bfa1a86fb3188e04ea5f547b262db14de5b64296a48b051340a2414274a62"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/PLAYER_PROFILE_ORIGINAL_USER_REFERENCE.png",
+      "size": 2435589,
+      "sha256": "bf61e892d72f360f044baa150ecf412034d7d8a12d43d4369ac78ae151357445"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/REFERENCE_GUIDE.md",
+      "size": 3000,
+      "sha256": "2c55e645b4b8337a0714af2942fd55fd135e6acd38c0bfb42ea9a715e09d2515"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/REFERENCE_ZONE_MAP_ANNOTATED.png",
+      "size": 1477393,
+      "sha256": "d5bdb8002bce0263f84030600288315dcceae45e2a3b004884fc02017e5e36de"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/01_APP_SHELL_AND_TOPBAR.png",
+      "size": 377267,
+      "sha256": "e980869316fca4c8cb21f3deed76779ed0075641a9a754e3bc835c7094ea72ec"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/02_SIDEBAR_NAV.png",
+      "size": 230337,
+      "sha256": "9b77efdf80d635352344e192051c2ecc3711da0128014fb95977626c9267d964"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/03_PLAYER_IDENTITY_HERO_AND_TABS.png",
+      "size": 222269,
+      "sha256": "796a148d52184e03d7e9ca50db688dec63bed3abb0c244b4e3128b60c68e9e05"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/04_KPI_METRICS_STRIP.png",
+      "size": 100581,
+      "sha256": "6a710c82eab700a171da677833b37bd634631c625e3ae55a53141925712ec811"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/05_RATING_HISTORY_CHART.png",
+      "size": 140503,
+      "sha256": "11178867e39783abcb3d9915a584bdb98c5e0176b4ad501f00ae139e5bbc3e21"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/06_PERFORMANCE_AND_PLAYSTYLE.png",
+      "size": 159267,
+      "sha256": "23113520366af70b6c9100a29754ef97138ab8c89c05877a1aaa89fccf15e53a"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/07_MAP_RANK_FORM.png",
+      "size": 254059,
+      "sha256": "972af513eeaceaf4c50194c48577f711cdb58554f8b9342902cd5136917887c2"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/crops/08_RECENT_MATCHES_TABLE.png",
+      "size": 298241,
+      "sha256": "949460e88b2b41bef53f0ca3afc2bb57a64213e2e7347a9817e9ac92d648df39"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/supplemental_views/01_OVERVIEW_STYLE_CONCEPT.png",
+      "size": 1737509,
+      "sha256": "4a52a611c441f111e201940384afe15121949cbfa66420cb3bfe409e862c60fd"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/supplemental_views/02_LEADERBOARDS_CONCEPT.png",
+      "size": 1626257,
+      "sha256": "81758d58b61a40d79ed7ac170f63e1e02f9cc1afc7be6e465ac88976f7c0c105"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/supplemental_views/03_TEAM_COMPARISON_CONCEPT.png",
+      "size": 1820830,
+      "sha256": "8f9bad7aaba20bc2578ab8d5c50438d71a1a27c641f4edf79169a135a2e55ff3"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/supplemental_views/04_INTEGRITY_INVESTIGATION_CONCEPT.png",
+      "size": 1833821,
+      "sha256": "162f0a5e4613c661e3b2bb16d7528062ec9af99200558a5a29b306cecb670f99"
+    },
+    {
+      "path": "10_REFERENCE_IMAGES/supplemental_views/05_PLAYER_PROFILE_ALTERNATE_CONCEPT.png",
+      "size": 1692141,
+      "sha256": "296842f0f3307b11dc658414504021265b6a7bc064aef819633d748b69206b4e"
+    },
+    {
+      "path": "11_DESIGN_TOKENS/README.md",
+      "size": 493,
+      "sha256": "c2ed152642cc2732ba5422e38d75e4ab27b81539bac12d595ede856285d7b017"
+    },
+    {
+      "path": "11_DESIGN_TOKENS/tokens.css",
+      "size": 1310,
+      "sha256": "276fd1317060452357fc0f75be54f347610dae0626e1cb79d723e34a398178ca"
+    },
+    {
+      "path": "11_DESIGN_TOKENS/tokens.json",
+      "size": 1590,
+      "sha256": "0d230663ebe4a06da1a8a4a54f59763fea0ae17397288a6462ed85c0e053e47a"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/README.md",
+      "size": 1554,
+      "sha256": "2d168d9779af1a2daa7aedce9de6ba97cc6a13c289145c5963be138ff5ca9740"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/demo.css",
+      "size": 17933,
+      "sha256": "eebb6394d17ebd38e4c05e52772584d97d6eccc14730455800e908019e106e12"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/demo.js",
+      "size": 25217,
+      "sha256": "4040e269d59c147ba0d00bf2761eed6e66ee7e23a92e6549f911c2a1bc3c31e1"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/desktop_demo_screenshot.png",
+      "size": 622050,
+      "sha256": "baf115d9d93291700e282d857b4153b8cd4bba631842e7e762c4af36507fb72f"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/index.html",
+      "size": 2956,
+      "sha256": "b233e9d044f057fe5df6e47a1c0ca1a2bf7f6535a86e91034122125fa30f15dc"
+    },
+    {
+      "path": "12_INTERACTIVE_REFERENCE/mobile_demo_screenshot.png",
+      "size": 413729,
+      "sha256": "1c2fd5afd325eb8c2fbebf0007402c7e963ad96d32825588057e7fb356647b3a"
+    },
+    {
+      "path": "13_ACCEPTANCE_AND_EVIDENCE/TEST_EXECUTION_AND_EVIDENCE.md",
+      "size": 2471,
+      "sha256": "db8cbfafa023f56c3f16c1ed777532636e66fb8b063e99d893be24b3dd5aa15d"
+    },
+    {
+      "path": "13_ACCEPTANCE_AND_EVIDENCE/UIUX_ACCEPTANCE_MATRIX.csv",
+      "size": 73024,
+      "sha256": "a36431cb50d990be38b35251c6d541bf946c40894d2fbb70387e71b073282fbb"
+    },
+    {
+      "path": "13_ACCEPTANCE_AND_EVIDENCE/UIUX_ACCEPTANCE_MATRIX.json",
+      "size": 116873,
+      "sha256": "51d0cdbc4116d0a67ee70b1250dd5797c397ca05e81329287e2cfd14b6c4cbb8"
+    },
+    {
+      "path": "14_EXTRAS/ASSET_RIGHTS_AND_CONTENT_POLICY.md",
+      "size": 1674,
+      "sha256": "bdd9a51b27a28df0466de78f65f4579257f413f14e67216acb2c61ab9b26c5fb"
+    },
+    {
+      "path": "14_EXTRAS/INTEGRATION_AND_STARTUP_MODES.md",
+      "size": 4563,
+      "sha256": "232ad6ca0716cc176786a7ad993824a1e51168c856778092fd7dcc14fa219330"
+    },
+    {
+      "path": "14_EXTRAS/MOTION_IMPLEMENTATION_RECIPES.md",
+      "size": 2860,
+      "sha256": "4207b10aa6aba676c1523a5445f50467c1335b0b73917ef1171b779693762e81"
+    },
+    {
+      "path": "14_EXTRAS/ORIGINAL_PROJECT_V3_SPECIFICATION_ARCHIVE.zip",
+      "size": 454253,
+      "sha256": "ee4a61d426b741f072e3fbbb2b15c7ce94ce013b19adf41c4aee0391884dc528"
+    },
+    {
+      "path": "14_EXTRAS/PRODUCT_DESIGN_REVIEW_RUBRIC.md",
+      "size": 3045,
+      "sha256": "30967b18d0a66d715f96a4e094958c5bb16e4a79cdf5da468def2b4fb14f3efa"
+    },
+    {
+      "path": "14_EXTRAS/UIUX_RELEASE_GATE_CHECKLIST.md",
+      "size": 2271,
+      "sha256": "82f8b700a53f489376d365836e75b7ee11da69048ab10ffa47718ab4deb2ebfa"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 3479,
+      "sha256": "960345fbf213c63573e1fe907136308e64d7b4c3d83e0dbd8895f8b037592186"
+    },
+    {
+      "path": "COPY_THIS_INTO_ANTIGRAVITY.txt",
+      "size": 10194,
+      "sha256": "c503233091c349aef399d49a5ad6ba13a623521e739fb4fea45ea605c5db3e9f"
+    },
+    {
+      "path": "PACKAGE_INVENTORY.md",
+      "size": 2010,
+      "sha256": "192f532456f78d89b2b59c0546e0b7f8acc51236a2ecd443f4f75616106d81fa"
+    },
+    {
+      "path": "PACKAGE_SCOPE_AND_LIMITATIONS.md",
+      "size": 1875,
+      "sha256": "e0287145071c58f7f1b7410cfa4779bdebe4654b8c5ea9c7bf8f22a04ba702d3"
+    },
+    {
+      "path": "START_HERE.md",
+      "size": 3867,
+      "sha256": "ea96a95deb25758870a8189462fe818067a779a30590805c3625cdd677a0d6af"
+    },
+    {
+      "path": "tools/smoke_offline_prototype.py",
+      "size": 2062,
+      "sha256": "515b74dec2495f201b91a1047a86b65a95a0aabf8597e0a378852f15ea4ee0b9"
+    },
+    {
+      "path": "tools/verify_package.py",
+      "size": 2206,
+      "sha256": "c872c7792eaa6b62ffa45bc1fa41630bb43b798d06d5b4f1a5b24d0b3f0a1e09"
+    }
+  ]
+}

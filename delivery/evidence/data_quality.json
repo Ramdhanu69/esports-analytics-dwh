@@ -1,0 +1,73 @@
+{
+  "fact_match_count": {
+    "value": 6000,
+    "pass": true,
+    "requirement": ">= 6000"
+  },
+  "fact_player_performance_count": {
+    "value": 60000,
+    "pass": true,
+    "requirement": ">= 60000"
+  },
+  "exactly_10_players_per_match": {
+    "invalid_matches_count": 0,
+    "pass": true,
+    "requirement": "0 violations"
+  },
+  "stat_invariants": {
+    "invalid_count": 0,
+    "pass": true,
+    "requirement": "0 invalid stats"
+  },
+  "default_partitions_empty": {
+    "match_default_rows": 0,
+    "perf_default_rows": 0,
+    "pass": true,
+    "requirement": "0 default partition rows"
+  },
+  "dimensions_populated": {
+    "counts": {
+      "dim_time": 17520,
+      "dim_player": 360,
+      "dim_team": 36,
+      "dim_game": 3,
+      "dim_map": 15,
+      "dim_tournament": 10
+    },
+    "pass": true
+  },
+  "materialized_views_populated": {
+    "counts": {
+      "mv_leaderboard": 360,
+      "mv_team_map_winrate": 180,
+      "mv_monthly_player_stats": 2487,
+      "mv_tournament_summary": 10
+    },
+    "pass": true
+  },
+  "anti_cheat_alerts_detected": {
+    "alert_rows": 337,
+    "flagged_players": 360,
+    "pass": true,
+    "requirement": "Alerts > 0 and flagged players > 0"
+  },
+  "temporal_rank_history": {
+    "history_rows": 60360,
+    "distinct_tiers": [
+      "Bronze",
+      "Immortal",
+      "Silver",
+      "Platinum",
+      "Gold",
+      "Diamond"
+    ],
+    "pass": true,
+    "requirement": ">= 60k intervals, multiple tiers"
+  },
+  "zero_rank_interval_overlaps": {
+    "overlap_count": 0,
+    "pass": true,
+    "requirement": "0 overlaps"
+  },
+  "overall_status": "ALL_CHECKS_PASSED"
+}

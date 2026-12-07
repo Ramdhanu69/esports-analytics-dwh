@@ -1,0 +1,3 @@
+# Resume prompt for Antigravity after interruptions
+
+You are continuing MATCH/INTEL UI/UX implementation from the existing repository and this handoff. Read `docs/uiux-implementation-ledger.md`, the latest phase proof in `docs/uiux-visual-audit.md`, and `09_IMPLEMENTATION_PLAN/IMPLEMENTATION_SEQUENCE.md`. Read `AGENTS.md` and preserve completed/certified functionality. Inspect git status and last successful tests. Find the **first unfinished or failing acceptance criterion** and continue PLAN → IMPLEMENT → TEST → REAL BROWSER → A11Y → PERFORMANCE → REGRESSION → EVIDENCE. Do not repeat completed phases unnecessarily or claim work that was not executed. Never overwrite data or bypass permissions. Report external blockers separately without fabricating success.

@@ -1,0 +1,20 @@
+/* MATCH/INTEL design tokens: proposed direction; contrast to be verified */
+:root {
+  color-scheme: dark;
+  --mi-canvas:#071017; --mi-sidebar:#09131B; --mi-surface:#101D28;
+  --mi-elevated:#162631; --mi-hover:#1B303B;
+  --mi-border:#263946; --mi-border-strong:#385463;
+  --mi-text:#F2F7F9; --mi-text-secondary:#B4C6CD; --mi-text-muted:#91A7B1;
+  --mi-accent:#23D8BE; --mi-accent-strong:#12B39F;
+  --mi-positive:#4DDBA3; --mi-negative:#FF727D; --mi-caution:#E9BD69;
+  --mi-info:#72B7F2; --mi-comparison:#A88AF0;
+  --mi-font-sans:Inter,Geist,ui-sans-serif,system-ui,'Segoe UI',sans-serif;
+  --mi-radius-control:8px; --mi-radius-panel:10px; --mi-radius-hero:12px;
+  --mi-space-1:4px; --mi-space-2:8px; --mi-space-3:12px; --mi-space-4:16px;
+  --mi-space-5:20px; --mi-space-6:24px; --mi-gap:14px; --mi-gutter:18px;
+  --mi-rail:238px; --mi-rail-collapsed:72px; --mi-topbar:58px;
+  --mi-fast:100ms; --mi-regular:160ms; --mi-drawer:200ms; --mi-chart:280ms;
+  --mi-ease:cubic-bezier(.2,.8,.2,1);
+}
+:focus-visible{outline:2px solid var(--mi-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

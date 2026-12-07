@@ -1,0 +1,13 @@
+workload,config,config_label,median_ms,mean_ms,min_ms,max_ms,stddev_ms,speedup_vs_baseline,shared_hit_blocks,shared_read_blocks,result_checksum
+Leaderboard Top 10,A,"Baseline (Unpartitioned, No Secondary Index)",8.999,9.019,8.772,9.346,0.207,1.0,996,0,668294d992acacaa
+Leaderboard Top 10,B,Indexed (Unpartitioned + B-Tree/Composite),6.491,6.632,6.286,7.434,0.466,1.39,428,0,668294d992acacaa
+Leaderboard Top 10,C,Partitioned (Monthly Facts + Partition Indexes),9.023,8.93,8.445,9.541,0.472,1.0,860,0,668294d992acacaa
+Leaderboard Top 10,D,Materialized View (Precomputed Cached),0.103,0.11,0.099,0.136,0.015,87.37,11,0,668294d992acacaa
+10-Match Moving Avg,A,"Baseline (Unpartitioned, No Secondary Index)",5.035,5.082,4.978,5.337,0.146,1.0,996,0,2bf58b3268c79ce1
+10-Match Moving Avg,B,Indexed (Unpartitioned + B-Tree/Composite),0.808,0.934,0.771,1.39,0.259,6.23,181,0,2bf58b3268c79ce1
+10-Match Moving Avg,C,Partitioned (Monthly Facts + Partition Indexes),2.06,2.821,1.403,6.098,1.89,2.44,222,0,2bf58b3268c79ce1
+10-Match Moving Avg,D,Materialized View (Precomputed Cached),1.446,1.739,1.396,2.544,0.488,3.48,222,0,2bf58b3268c79ce1
+Team Map Win Rate,A,"Baseline (Unpartitioned, No Secondary Index)",3.529,3.655,2.908,5.036,0.814,1.0,175,0,bd1226d739131735
+Team Map Win Rate,B,Indexed (Unpartitioned + B-Tree/Composite),2.453,2.451,2.306,2.565,0.096,1.44,85,0,bd1226d739131735
+Team Map Win Rate,C,Partitioned (Monthly Facts + Partition Indexes),5.147,4.294,2.424,6.02,1.624,0.69,131,0,bd1226d739131735
+Team Map Win Rate,D,Materialized View (Precomputed Cached),0.103,0.104,0.093,0.123,0.012,34.26,5,0,bd1226d739131735

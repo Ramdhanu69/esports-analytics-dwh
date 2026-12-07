@@ -1,0 +1,1804 @@
+{
+  "title": "Esports Match Analytics ADBMS Acceptance Contract",
+  "spec_revision": "1.0",
+  "status_note": "All 198 cases are requirements for Antigravity to implement and run. NOT_RUN is truthful; this package does not claim any test has passed.",
+  "total_cases": 198,
+  "by_family": {
+    "ENV": 10,
+    "DDL": 18,
+    "GEN": 22,
+    "ETL": 16,
+    "ACT": 18,
+    "TMP": 18,
+    "OLAP": 16,
+    "PHY": 16,
+    "UI": 28,
+    "SEC": 12,
+    "REC": 12,
+    "SUB": 12
+  },
+  "cases": [
+    {
+      "id": "ENV-001",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Python >=3.11 executable resolves",
+      "expected": "Version command and imports succeed",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-002",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "PostgreSQL >=15 version verified",
+      "expected": "Server SELECT version reports compatible version",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-003",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Project database connection succeeds",
+      "expected": "SELECT 1 returns one",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-004",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Test database isolation confirmed",
+      "expected": "Test DB name differs from demo DB",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-005",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Python venv is local to repository",
+      "expected": "sys.prefix points to project venv",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-006",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Dependencies import cleanly",
+      "expected": "All core imports succeed",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-007",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Setup rerun is safe",
+      "expected": "No duplicate DB objects/rows from rerun",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-008",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "Only project-owned ports are used",
+      "expected": "Unrelated listeners untouched",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-009",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "DB and dashboard bind to loopback by default",
+      "expected": "Listen interface resolves 127.0.0.1",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ENV-010",
+      "family": "ENV",
+      "priority": "P1",
+      "test_statement": "PowerShell setup/start/test scripts have useful exit codes",
+      "expected": "Failures return nonzero, successes zero",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-001",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "All six dimensions exist",
+      "expected": "Exact six named tables present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-002",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Both fact tables exist",
+      "expected": "Two named facts present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-003",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Match grain preserved",
+      "expected": "match_id uniquely identifies logical match",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-004",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Performance grain preserved",
+      "expected": "No duplicate match-player pair",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-005",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Match fact composite primary key includes match_ts",
+      "expected": "Catalog PK includes timestamp",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-006",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Performance fact composite primary key includes match_ts",
+      "expected": "Catalog PK includes timestamp",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-007",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Match monthly partitions span 2024-11 to 2026-10",
+      "expected": "24 monthly match children present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-008",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Performance partitions span 2024-11 to 2026-10",
+      "expected": "24 monthly performance children present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-009",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Both DEFAULT partitions exist",
+      "expected": "Two distinct default partitions present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-010",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Synthetic rows never fall in DEFAULT partitions",
+      "expected": "Both default counts zero",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-011",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "All dimension foreign keys resolve",
+      "expected": "No invalid references",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-012",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Bad headshots exceeding kills rejected",
+      "expected": "CHECK blocks invalid row",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-013",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Negative kills/deaths/assists rejected",
+      "expected": "CHECK blocks invalid values",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-014",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Invalid winner/team score pairing rejected",
+      "expected": "CHECK blocks contradictory result",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-015",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Tournament end before start rejected",
+      "expected": "CHECK enforces dates",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-016",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Game and map relation catalog correct",
+      "expected": "dim_map game FK exists",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-017",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Staging/load batch and reject tables exist",
+      "expected": "All staging/audit tables present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DDL-018",
+      "family": "DDL",
+      "priority": "P0",
+      "test_statement": "Temporal and alerts support tables exist",
+      "expected": "History/current/ledger/log/audit present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-001",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Seed 42 produces stable file checksums",
+      "expected": "Two full runs identical",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-002",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Changing seed changes generated data",
+      "expected": "At least one artifact differs",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-003",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "At least 6000 matches generated",
+      "expected": "Match count >=6000",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-004",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "At least 60000 performances generated",
+      "expected": "Performance count >=60000",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-005",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Exactly ten performances per match",
+      "expected": "All match groups count 10",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-006",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Exactly ten distinct players per match",
+      "expected": "Distinct player count 10",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-007",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Exactly five participants per team side",
+      "expected": "Counts each equal 5",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-008",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "No team plays itself",
+      "expected": "team1 differs team2",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-009",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Exactly three fictional games created",
+      "expected": "Three nontrademark game names",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-010",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Maps are game-specific",
+      "expected": "Map game FK matches match game",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-011",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Player count in 300-400 range",
+      "expected": "Count within bounds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-012",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Team count in 30-40 range",
+      "expected": "Count within bounds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-013",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Tournament count in 8-12 range",
+      "expected": "Count within bounds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-014",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Date span covers 12-24 months",
+      "expected": "First/last timestamps span >=12 months",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-015",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Tournaments contain matches in their date ranges",
+      "expected": "No out-of-window matches",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-016",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Weekend/evening weighting present",
+      "expected": "Observed skew above flat baseline",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-017",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Role statistics differ meaningfully",
+      "expected": "Controlled role tests show intended direction",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-018",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Map affinity influences outcomes",
+      "expected": "Fixed-seed counterfactual maps affect odds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-019",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "Team strengths influence winner odds",
+      "expected": "Fixed-seed stronger team win propensity",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-020",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "At least five roster transfers demonstrable",
+      "expected": "Players have before/after team match rows",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-021",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "5-8 injected suspect identities in ground truth",
+      "expected": "Manifest count in range",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GEN-022",
+      "family": "GEN",
+      "priority": "P1",
+      "test_statement": "At least five promotions and five demotions possible",
+      "expected": "Observed rank transition counts after load",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-001",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Schema migration installs on fresh DB",
+      "expected": "Migration exit code 0",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-002",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Migration rerun is idempotent",
+      "expected": "Catalog unchanged and no error",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-003",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Staging accepts valid generated rows",
+      "expected": "Staging count equals source",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-004",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Invalid staging rows are rejected with reason",
+      "expected": "Reject table records field/reason",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-005",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Matches load before player performances",
+      "expected": "No orphan composite match pairs",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-006",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Dimension key mapping remains stable",
+      "expected": "Repeated seed maps same keys",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-007",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Timestamp load is chronological",
+      "expected": "Per-player event times nondecreasing",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-008",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "All performance records reconcile",
+      "expected": "Source=inserted+rejects by batch",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-009",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "No orphan time keys remain",
+      "expected": "Missing dim_time count zero",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-010",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "No orphan game/map/player/team/tournament keys",
+      "expected": "All checks zero",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-011",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Performance result matches match winner",
+      "expected": "Zero contradictory W/L rows",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-012",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Exactly five players per match-team after loading",
+      "expected": "All counts=5",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-013",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Map and tournament IDs agree between facts",
+      "expected": "Zero cross-fact mismatch",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-014",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Same batch repeated does not double count",
+      "expected": "Counts and rank points unchanged",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-015",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "Interrupted load rolls back or resumes safely",
+      "expected": "Clean reconciliation after recovery",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ETL-016",
+      "family": "ETL",
+      "priority": "P0",
+      "test_statement": "JSONB events loaded and queryable",
+      "expected": "Valid JSONB rows and containment query",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-001",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "fn_player_rating valid known tuple",
+      "expected": "Matches independently computed formula",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-002",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "fn_player_rating zero rounds",
+      "expected": "Returns zero",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-003",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Rating before insert ignores source rating",
+      "expected": "Inserted rating recomputed by SQL",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-004",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Rating trigger generates correct hour time_key",
+      "expected": "BIGINT derived YYYYMMDDHH hour key, accurate for 2024 and 2026; dim_time foreign key matches and trigger returns consistent key",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-005",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Normal performance insert yields no alert",
+      "expected": "Alert count unchanged",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-006",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "High HS ratio above 75 percent and >=15 kills triggers",
+      "expected": "Alert reason includes HS code",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-007",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "HS exactly 75 percent does not trigger HS-only",
+      "expected": "Strict greater-than boundary respected",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-008",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "HS above 75 percent but kills under 15 does not trigger HS-only",
+      "expected": "Minimum kills respected",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-009",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Rating greater than 2.5 triggers alert",
+      "expected": "Alert reason includes rating code",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-010",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Rating exactly 2.5 does not trigger rating-only",
+      "expected": "Strict greater-than boundary respected",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-011",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Both anomalies on one row produce one combined log",
+      "expected": "No duplicate event alert",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-012",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Zero kills does not divide by zero",
+      "expected": "Trigger succeeds no HS alert",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-013",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "PostgreSQL format reason builds successfully",
+      "expected": "Reason values and text valid",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-014",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Historic 2025 event uses match_ts",
+      "expected": "No wall-clock cutoff suppression",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-015",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Third alert in latest ten matches flags player",
+      "expected": "is_flagged becomes true",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-016",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Three alerts outside rolling last-ten do not flag",
+      "expected": "Player remains unflagged if fewer than 3 recent",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-017",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Duplicate suspicious event cannot multiply log",
+      "expected": "Unique alert identity maintained",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ACT-018",
+      "family": "ACT",
+      "priority": "P0",
+      "test_statement": "Review audit preserves original log",
+      "expected": "Review edits auditable no deletion",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-001",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Bronze boundary points 999",
+      "expected": "Tier Bronze",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-002",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Silver boundary points 1000",
+      "expected": "Tier Silver",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-003",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Gold boundary points 1400",
+      "expected": "Tier Gold",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-004",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Platinum boundary points 1800",
+      "expected": "Tier Platinum",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-005",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Diamond boundary points 2200",
+      "expected": "Tier Diamond",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-006",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Immortal boundary points 2600",
+      "expected": "Tier Immortal",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-007",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Initial rank reflects seeded initial points",
+      "expected": "Current/history baseline agrees",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-008",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Match rank delta computes K times win surprise",
+      "expected": "Stored delta agrees with formula",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-009",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Same-tier points update creates new history interval",
+      "expected": "As-of points distinct in same tier",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-010",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Promotion creates new valid_from interval",
+      "expected": "Tier transition recorded",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-011",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Demotion creates new valid_from interval",
+      "expected": "Tier transition recorded",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-012",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "As-of at valid_from picks new interval",
+      "expected": "Exact boundary includes new row",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-013",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "As-of at valid_to excludes old interval",
+      "expected": "Exact boundary excludes expired row",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-014",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "As-of before baseline is empty",
+      "expected": "No invented prior rank",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-015",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "As-of after latest returns current points",
+      "expected": "Matches player_rank_current",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-016",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Replayed event cannot add points twice",
+      "expected": "Ledger and points unchanged",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-017",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "Out-of-order event fails atomically",
+      "expected": "No partial state/history",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TMP-018",
+      "family": "TMP",
+      "priority": "P0",
+      "test_statement": "No overlap and state sum consistent",
+      "expected": "Intervals do not overlap and sums reconcile",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-001",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "ROLLUP yields year-quarter-month subtotals",
+      "expected": "Grouping code and totals correct",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-002",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "ROLLUP grand total equals fact row count",
+      "expected": "Exact count matches",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-003",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Drill-down tournament-stage-match works",
+      "expected": "Each stage/match associated correctly",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-004",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Drill-down match has ten player records",
+      "expected": "Exact ten child rows",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-005",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "SLICE game filter excludes other games",
+      "expected": "Distinct game keys exactly one",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-006",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "DICE multi-dimension filter honors all selections",
+      "expected": "Rows satisfy all predicates",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-007",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "CUBE game-role-tier groups available",
+      "expected": "Expected grouping combinations represented",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-008",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "GROUPING SETS explicit groups correct",
+      "expected": "Subtotal counts independently match",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-009",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "PIVOT-style map columns use correct denominators",
+      "expected": "Map result equals live team-match grouping",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-010",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "RANK handles player rating ties predictably",
+      "expected": "Tied rank values same",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-011",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "ROW_NUMBER gives distinct deterministic ordering",
+      "expected": "No duplicate row numbers per partition",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-012",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Moving average uses 10 matches per player game",
+      "expected": "Fixture values match hand calculation",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-013",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "NTILE yields four rating quartiles",
+      "expected": "Quartiles within 1-4",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-014",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Top 10 per game with >=50 match minimum",
+      "expected": "Ranked set respects threshold",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-015",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Eight business questions return reproducible queries",
+      "expected": "All eight output sections have SQL+results",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "OLAP-016",
+      "family": "OLAP",
+      "priority": "P1",
+      "test_statement": "Temporal OLAP outputs historical tier AND points",
+      "expected": "As-of result matches rank history",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-001",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Materialized leaderboard exists and populated",
+      "expected": "Eligible players shown",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-002",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Team-map MV counts team matches once",
+      "expected": "MV equals unfolded match aggregation",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-003",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Monthly player MV aggregates by player game year month",
+      "expected": "No duplicate key and correct metrics",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-004",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Tournament summary MV matches source",
+      "expected": "Tournament matches equal COUNT(*) from fact_match at tournament/game grain (not 10x after performance join); aggregated rating agrees with performance fact",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-005",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "All four MVs have nonpartial UNIQUE indexes",
+      "expected": "Catalog checks pass",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-006",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Concurrent refresh works after population",
+      "expected": "Refresh command succeeds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-007",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Refresh shows newly inserted eligible data",
+      "expected": "Before/after values reflect base table",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-008",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "B-tree and composite indexes present",
+      "expected": "Catalog lists expected names",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-009",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "BRIN time indexes present",
+      "expected": "Catalog index access method brin",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-010",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Hash gamer_tag index present",
+      "expected": "Catalog index access method hash",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-011",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Partial outlier index present",
+      "expected": "Index predicate rating >2",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-012",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Covering index INCLUDE columns verified",
+      "expected": "Catalog index definition shows include",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-013",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "JSONB GIN containment query works",
+      "expected": "Correct JSONB row and plan captured",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-014",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Partition pruning seen in dated query",
+      "expected": "EXPLAIN references only applicable children",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-015",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "Bitmap behavior demonstrated or limitation documented",
+      "expected": "Actual BitmapAnd/Bitmap Heap Scan or honest absence",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHY-016",
+      "family": "PHY",
+      "priority": "P1",
+      "test_statement": "A/B/C/D benchmark has equal data and measured medians",
+      "expected": "Source checksum, row checksums and JSON plans archived",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-001",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Streamlit boots with real DB",
+      "expected": "HTTP response and page rendered",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-002",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Sidebar shows eight labeled pages",
+      "expected": "All eight accessible",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-003",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Synthetic-data badge consistently visible",
+      "expected": "Every page screenshot includes label",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-004",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Overview counts equal live SQL",
+      "expected": "Displayed totals match fact counts",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-005",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Overview trend changes with game/date filter",
+      "expected": "Graph buckets update",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-006",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Overview top player navigates to profile",
+      "expected": "Linked player selected correctly",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-007",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Leaderboard ranks from real MV",
+      "expected": "Displayed rank/rating match DB",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-008",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Leaderboard game filter works",
+      "expected": "Only chosen game appears",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-009",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Leaderboard role filter works",
+      "expected": "Only chosen role appears",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-010",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Leaderboard minimum appearances filter works",
+      "expected": "All shown matches >=threshold",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-011",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Leaderboard player selection opens profile",
+      "expected": "Player identity persists",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-012",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Player profile KPR and ADR use correct formula",
+      "expected": "Matches independent SQL",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-013",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Player profile radar axes normalized",
+      "expected": "Chart labels/scales comparable",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-014",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Player moving-10 trend correct",
+      "expected": "Plot values equal SQL window",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-015",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Player historical date returns past points",
+      "expected": "Old points shown not current points",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-016",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Player transfer history displayed",
+      "expected": "Old/new teams appear in order",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-017",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Team analysis game-compatible teams only",
+      "expected": "No cross-game head to head",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-018",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Team map heatmap counts match-level results",
+      "expected": "Denominators match live match fact",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-019",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "No-head-to-head state helpful",
+      "expected": "No fabricated match rows",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-020",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Tournament list filter works",
+      "expected": "Rows match tier/year/game",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-021",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Tournament stage drill opens real match detail",
+      "expected": "Match ID correct",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-022",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Match detail shows ten performers",
+      "expected": "Five players per side visible",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-023",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Time rollup selector changes bins",
+      "expected": "Year/quarter/month/week produce expected output",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-024",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Time weekday/weekend labels explain timezone",
+      "expected": "UTC noted",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-025",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Alerts filter reviewed/open works",
+      "expected": "Table subset matches DB",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-026",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Review disabled for unauthorized user",
+      "expected": "Server rejects write",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-027",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Authorized review saves note and audit",
+      "expected": "DB state persists on refresh",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "UI-028",
+      "family": "UI",
+      "priority": "P1",
+      "test_statement": "Performance page shows actual benchmark or empty state",
+      "expected": "No static fake speedup",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-001",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "SQL text inputs parameterized",
+      "expected": "Injection payload not interpreted as SQL",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-002",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Database credentials excluded from git",
+      "expected": "No plaintext password in tracked files",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-003",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Delivery ZIP excludes .env secrets",
+      "expected": "Archive secret scanner clean",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-004",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "App bound to localhost",
+      "expected": "No unintended 0.0.0.0 listener",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-005",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "DB port bound to localhost for project container",
+      "expected": "No public binding",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-006",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Review defaults disabled",
+      "expected": "No write from ordinary session",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-007",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Unauthorized direct review attempt blocked",
+      "expected": "Server rejects request/update",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-008",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Authorized review has actor and timestamp",
+      "expected": "Audit contains both fields",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-009",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "No actual player PII generated",
+      "expected": "Fictional names and tags only",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-010",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Read-only dashboard account cannot alter facts",
+      "expected": "DB permissions enforced",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-011",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "External URL links not executed from generated data",
+      "expected": "Safe rendering/escaping",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SEC-012",
+      "family": "SEC",
+      "priority": "P0",
+      "test_statement": "Error logs redact DB password and token",
+      "expected": "No secret literals in runtime logs",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-001",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Database unavailable shows readable error",
+      "expected": "UI handles connection refused",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-002",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Database returns after outage and queries recover",
+      "expected": "Reconnect succeeds",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-003",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Bad database password fails safely",
+      "expected": "Error without secret exposure",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-004",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Port 8501 occupied selects safe alternative or clear message",
+      "expected": "Unrelated listener unaffected",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-005",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Missing Python package has actionable setup error",
+      "expected": "Dependency check failure explicit",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-006",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Interrupted ETL resumes without row duplication",
+      "expected": "Batch ledger reconciliation consistent",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-007",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Rank procedure duplicate replay after crash safe",
+      "expected": "Ledger blocks repeated points",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-008",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "MV refresh failure does not show fake current data",
+      "expected": "Staleness warning emitted",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-009",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Empty filtered query shows intentional empty state",
+      "expected": "No fake rows and no crash",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-010",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Corrupt JSONB staging data rejected",
+      "expected": "Reject record available",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-011",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Browser startup failure leaves DB artifacts intact",
+      "expected": "No destructive cleanup",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "REC-012",
+      "family": "REC",
+      "priority": "P1",
+      "test_statement": "Project stop script only stops project processes",
+      "expected": "Unrelated services remain live",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-001",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Original project spec preserved unchanged",
+      "expected": "Bytes/hash equal upload",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-002",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "README installation steps verified on actual machine",
+      "expected": "Command transcript evidence",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-003",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "README start script verified",
+      "expected": "Local app URL healthy",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-004",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "README test script verified",
+      "expected": "Actual pytest/test summary saved",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-005",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Complete source SQL and Python included",
+      "expected": "Archive has all modules",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-006",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Final PDF exists and opens",
+      "expected": "PDF page count >0 and readable",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-007",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "PDF references at least five genuine sources",
+      "expected": "Bibliography entries resolvable",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-008",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "PDF facts match database counts",
+      "expected": "Exact numbers reconciled",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-009",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "ERD and architecture diagrams exported",
+      "expected": "Visual files present",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-010",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Eight genuine dashboard screenshots included",
+      "expected": "Browser evidence inventory count >=8",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-011",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Raw benchmark plans and measured CSV included",
+      "expected": "Files with real explain data",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SUB-012",
+      "family": "SUB",
+      "priority": "P1",
+      "test_statement": "Final ZIP verifies checksum and contains no secrets",
+      "expected": "Fresh extract and scan pass",
+      "evidence": "Executed test or real command output + path",
+      "status": "NOT_RUN"
+    }
+  ]
+}

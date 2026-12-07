@@ -1,0 +1,16 @@
+map_key,map_name,game_key,map_type
+1,Haven,1,Three-Site
+2,Ascent,1,Courtyard
+3,Bind,1,Teleporter
+4,Split,1,Vertical
+5,Lotus,1,Rotational
+6,Cyberport,2,Symmetrical
+7,NeonGrid,2,High-Speed
+8,Skyward,2,Multi-Level
+9,Overdrive,2,Chokepoint
+10,PulseBay,2,Flank-Heavy
+11,CitadelRuins,3,Three-Lane
+12,IronKeep,3,Siege
+13,MysticSpire,3,Elevated
+14,StormForge,3,Two-Lane
+15,VoidGate,3,Portal
