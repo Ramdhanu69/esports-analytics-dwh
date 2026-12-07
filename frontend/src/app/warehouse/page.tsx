@@ -52,9 +52,9 @@ const WAREHOUSE_SCHEMA: DimensionDoc[] = [
   {
     name: "dim_time",
     type: "DIMENSION",
-    grain: "One row per minute/hour time grain",
+    grain: "One row per hour",
     description: "Conformed temporal dimension providing day, week, month, quarter, and year hierarchies.",
-    columns: ["time_key", "full_ts", "year", "quarter", "month", "week", "day", "hour", "is_weekend"],
+    columns: ["time_key", "full_date", "hour", "day_name", "week", "month", "month_name", "quarter", "year", "is_weekend", "season"],
   },
   {
     name: "fact_match",
@@ -73,12 +73,19 @@ const WAREHOUSE_SCHEMA: DimensionDoc[] = [
     columns: ["perf_id", "match_id", "match_ts", "player_key", "team_key", "game_key", "map_key", "kills", "deaths", "assists", "headshots", "damage", "score", "rounds_played", "rating", "is_mvp"],
   },
   {
-    name: "mv_player_leaderboard",
+    name: "mv_leaderboard",
     type: "MATERIALIZED VIEW",
     grain: "Aggregated player leaderboard statistics with indexes",
     description: "Pre-aggregated composite rating, win rates, and K/D efficiency with fast index scans.",
-    columns: ["player_key", "game_key", "total_matches", "avg_rating", "total_kills", "total_deaths", "kd_ratio", "win_rate"],
+    columns: ["player_key", "game_key", "gamer_tag", "role", "country", "matches", "avg_rating", "avg_kills", "kpr", "hs_pct", "win_pct"],
   },
+];
+
+// Medians from delivery/evidence/benchmark_results.csv
+const BENCHMARKS = [
+  ["Leaderboard Top 10", "8.999", "6.491", "9.023", "0.103"],
+  ["10-Match Moving Avg", "5.035", "0.808", "2.060", "1.446"],
+  ["Team Map Win Rate", "3.529", "2.453", "5.147", "0.103"],
 ];
 
 export default function WarehouseOlapPage() {
@@ -97,12 +104,12 @@ export default function WarehouseOlapPage() {
               Warehouse Architecture &amp; OLAP Lineage
             </h1>
             <p className="text-sm text-muted">
-              Conformed Kimball star schema, monthly range partitioning, and verified execution benchmarks
+              Galaxy schema (two facts, six shared dimensions), monthly range partitioning, and verified execution benchmarks
             </p>
           </div>
           <div className="flex items-center space-x-2">
             <span className="font-mono text-xs bg-teal-accent/10 border border-teal-accent/30 text-teal-accent px-2.5 py-1 rounded">
-              PostgreSQL 18.6 Enterprise
+              PostgreSQL
             </span>
           </div>
         </div>
@@ -112,7 +119,7 @@ export default function WarehouseOlapPage() {
           {[
             { id: "schema", label: "Schema Explorer & Data Lineage" },
             { id: "olap", label: "OLAP Operations (Roll-up / Drill / Slice / Dice)" },
-            { id: "benchmarks", label: "Verified Execution Plans (EXPLAIN ANALYZE)" },
+            { id: "benchmarks", label: "Recorded Benchmarks" },
           ].map((t) => (
             <button
               key={t.id}
@@ -229,14 +236,14 @@ GROUP BY ROLLUP (dt.year, dt.month, dg.game_name);`}
                 <div className="rounded border border-hairline bg-surfaceElevated p-4">
                   <h3 className="font-bold text-teal-accent mb-1 font-mono">2. Slice &amp; Dice</h3>
                   <p className="text-muted">
-                    Filtering on specific dimensional coordinates (e.g. game = Valorant, tier = S, map = Bind) across temporal intervals.
+                    Filtering on specific dimensional coordinates (e.g. game = Aether Strike, map = Bind) across temporal intervals.
                   </p>
                   <pre className="mt-2 p-2 rounded bg-background font-mono text-[10px] text-foreground overflow-x-auto">
 {`SELECT dp.gamer_tag, AVG(fp.rating) as avg_rating
 FROM fact_player_performance fp
 JOIN dim_player dp ON fp.player_key = dp.player_key
 JOIN dim_map dm ON fp.map_key = dm.map_key
-WHERE fp.game_key = 2 AND dm.map_name = 'Bind'
+WHERE fp.game_key = 1 AND dm.map_name = 'Bind'
 GROUP BY dp.gamer_tag HAVING COUNT(*) >= 5;`}
                   </pre>
                 </div>
@@ -249,21 +256,30 @@ GROUP BY dp.gamer_tag HAVING COUNT(*) >= 5;`}
         {activeTab === "benchmarks" && (
           <div className="rounded-lg border border-hairline bg-surface p-6 space-y-4">
             <h2 className="text-sm font-bold uppercase text-foreground">
-              Empirical Query Plan Benchmarks
+              Recorded Query Benchmarks
             </h2>
-            <div className="rounded border border-hairline bg-surfaceElevated p-4 font-mono text-xs space-y-2">
-              <div className="flex justify-between text-muted text-[11px] border-b border-hairline pb-2">
-                <span>Operation: Index Scan vs Seq Scan on Partitioned Facts</span>
-                <span className="text-teal-accent">Runtime: 1.42 ms (Pass)</span>
-              </div>
-              <pre className="text-[11px] text-foreground overflow-x-auto p-2 bg-background rounded">
-{`Aggregate (cost=45.20..45.21 rows=1 width=32) (actual time=1.412..1.415 rows=1 loops=1)
-  -> Append (cost=0.29..43.50 rows=150 width=14)
-      -> Index Scan using idx_fpp_2025_05_player on fact_player_perf_2025_05 (actual time=0.035..0.450 rows=82 loops=1)
-      -> Index Scan using idx_fpp_2025_06_player on fact_player_perf_2025_06 (actual time=0.028..0.380 rows=68 loops=1)
-Planning Time: 0.185 ms
-Execution Time: 1.420 ms`}
-              </pre>
+            <p className="text-xs text-muted">
+              Median query time in ms, recorded by scripts/benchmark.py on the author&apos;s local PostgreSQL 18.6.
+            </p>
+            <div className="overflow-x-auto rounded border border-hairline">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-surfaceElevated border-b border-hairline text-muted font-medium">
+                  <tr>
+                    {["Workload", "Baseline", "Indexed", "Partitioned", "Materialized view"].map((h) => (
+                      <th key={h} className="py-2.5 px-3">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-hairline font-mono">
+                  {BENCHMARKS.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, i) => (
+                        <td key={i} className="py-2.5 px-3 text-foreground">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         )}

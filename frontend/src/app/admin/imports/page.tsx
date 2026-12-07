@@ -114,7 +114,7 @@ export default function AdminImportsPage() {
             </button>
           </form>
           <span className="text-[11px] text-muted block mt-2">
-            Maximum file size: 25MB • Strict schema validation • Automatic SHA-256 provenance tracking
+            Maximum file size: 4MB • Strict schema validation • Automatic SHA-256 provenance tracking
           </span>
         </div>
 

@@ -210,6 +210,31 @@ AFTER INSERT ON fact_player_performance
 FOR EACH ROW
 EXECUTE FUNCTION trg_detect_suspicious();
 
+-- 6b. Review an alert and append its audit record in one transaction
+CREATE OR REPLACE PROCEDURE sp_review_alert(
+    p_alert_id BIGINT,
+    p_actor VARCHAR,
+    p_action VARCHAR,
+    p_note TEXT
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_old BOOLEAN;
+BEGIN
+    SELECT reviewed INTO v_old FROM suspicious_activity_log WHERE alert_id = p_alert_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Alert % not found', p_alert_id;
+    END IF;
+
+    UPDATE suspicious_activity_log
+    SET reviewed = TRUE, reviewed_at = clock_timestamp(), review_note = format('[%s] %s', p_action, COALESCE(p_note, ''))
+    WHERE alert_id = p_alert_id;
+
+    INSERT INTO alert_review_audit (alert_id, action, old_reviewed, new_reviewed, note, actor)
+    VALUES (p_alert_id, p_action, v_old, TRUE, p_note, p_actor);
+END;
+$$;
+
 -- 7. Temporal As-Of Query Function
 CREATE OR REPLACE FUNCTION fn_player_rank_as_of(p_player INTEGER, p_game INTEGER, p_at TIMESTAMP)
 RETURNS TABLE (

@@ -14,20 +14,26 @@ export default function IntegrityAlertsPage() {
   const [note, setNote] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [page, setPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const fetchAlerts = () => {
     setLoading(true);
-    const query = statusFilter ? `?status=${statusFilter}` : "";
+    const query = `?page=${page}${statusFilter ? `&status=${statusFilter}` : ""}`;
     apiFetch<{ data: PaginatedResult<any> }>(`/alerts${query}`)
-      .then((res) => setAlerts(res.data.items || []))
+      .then((res) => {
+        setAlerts(res.data.items || []);
+        setTotalPages(Math.max(1, res.data.total_pages));
+        setPage((current) => Math.min(current, Math.max(1, res.data.total_pages)));
+      })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchAlerts();
-  }, [statusFilter]);
+  }, [statusFilter, page]);
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,7 +80,10 @@ export default function IntegrityAlertsPage() {
             <label className="text-xs font-semibold text-muted">Status:</label>
             <select
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
               className="rounded border border-hairline bg-surface px-3 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
             >
               <option value="">All Alerts</option>
@@ -104,8 +113,8 @@ export default function IntegrityAlertsPage() {
                   <th className="py-2.5 px-3">Timestamp</th>
                   <th className="py-2.5 px-3">Player</th>
                   <th className="py-2.5 px-3">Signal Type</th>
-                  <th className="py-2.5 px-3 text-right">Metric Value</th>
-                  <th className="py-2.5 px-3 text-right">Threshold</th>
+                  <th className="py-2.5 px-3 text-right">Headshot Ratio</th>
+                  <th className="py-2.5 px-3 text-right">Match Rating</th>
                   <th className="py-2.5 px-3 text-center">Status</th>
                   <th className="py-2.5 px-3 text-center">Adjudication</th>
                 </tr>
@@ -130,10 +139,10 @@ export default function IntegrityAlertsPage() {
                         #A-{String(a.anomaly_id).padStart(4, "0")}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-muted">
-                        {a.detected_at ? new Date(a.detected_at).toLocaleDateString() : "—"}
+                        {a.logged_at ? new Date(a.logged_at).toLocaleDateString() : "—"}
                       </td>
                       <td className="py-2.5 px-3 font-semibold text-foreground">
-                        {a.player_name || `Player #${a.player_key}`}
+                        {a.handle}
                       </td>
                       <td className="py-2.5 px-3">
                         <span className="rounded bg-surfaceElevated border border-hairline px-2 py-0.5 text-[10px] text-foreground">
@@ -144,7 +153,7 @@ export default function IntegrityAlertsPage() {
                         {a.metric_value}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono text-muted">
-                        {a.threshold_value}
+                        {a.match_rating}
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         <span
@@ -171,7 +180,7 @@ export default function IntegrityAlertsPage() {
                           </button>
                         ) : (
                           <span className="text-[10px] text-muted">
-                            {a.decision || "Resolved"}
+                            {a.reviewer_notes || "Resolved"}
                           </span>
                         )}
                       </td>
@@ -180,6 +189,15 @@ export default function IntegrityAlertsPage() {
                 )}
               </tbody>
             </table>
+          </div>
+          <div className="flex items-center justify-between text-xs text-muted">
+            <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded border border-hairline px-3 py-1.5 hover:text-foreground disabled:opacity-40">
+              Previous
+            </button>
+            <span className="font-mono">Page {page} of {totalPages}</span>
+            <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)} className="rounded border border-hairline px-3 py-1.5 hover:text-foreground disabled:opacity-40">
+              Next
+            </button>
           </div>
         </div>
 
@@ -202,16 +220,16 @@ export default function IntegrityAlertsPage() {
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-muted">Player:</span>
-                  <span className="font-semibold text-foreground">{selectedAlert.player_name || selectedAlert.player_key}</span>
+                  <span className="font-semibold text-foreground">{selectedAlert.handle}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted">Signal Type:</span>
                   <span className="font-mono text-teal-accent">{selectedAlert.anomaly_type}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted">Metric / Threshold:</span>
+                  <span className="text-muted">Headshot Ratio / Match Rating:</span>
                   <span className="font-mono font-bold text-coral-alert">
-                    {selectedAlert.metric_value} (Threshold: {selectedAlert.threshold_value})
+                    {selectedAlert.metric_value} / {selectedAlert.match_rating}
                   </span>
                 </div>
               </div>

@@ -87,7 +87,8 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Demo Credentials Helper */}
+        {/* Local demo only: these passwords are public, so never enable this on a live site */}
+        {process.env.NEXT_PUBLIC_SHOW_DEMO_LOGINS === "true" && (
         <div className="border-t border-hairline pt-6">
           <p className="text-xs font-medium text-muted mb-2">Test Environment Quick-Fill:</p>
           <div className="grid grid-cols-2 gap-2 text-xs">
@@ -121,6 +122,7 @@ export default function LoginPage() {
             </button>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

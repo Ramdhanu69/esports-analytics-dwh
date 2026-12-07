@@ -4,9 +4,9 @@ Overview analytics summary router matching physical schema.
 from typing import Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context
-from backend.app.models.common import MetaEnvelope, ResponseEnvelope
+from ...core.db import execute_one, execute_query
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context
+from ...models.common import MetaEnvelope, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Overview"])
 
@@ -41,7 +41,7 @@ def get_overview(
         conditions.append("m.match_ts >= %s::timestamp")
         params.append(from_date)
     if to_date:
-        conditions.append("m.match_ts <= %s::timestamp")
+        conditions.append("m.match_ts < (%s::date + 1)")
         params.append(to_date)
     where_clause = " AND ".join(conditions)
 

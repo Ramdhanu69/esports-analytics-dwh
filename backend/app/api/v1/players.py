@@ -4,10 +4,10 @@ Player deep analytics router matching physical schema.
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query, execute_scalar
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context
-from backend.app.core.errors import NotFoundError, ValidationError
-from backend.app.models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
+from ...core.db import execute_one, execute_query, execute_scalar
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context
+from ...core.errors import NotFoundError, ValidationError
+from ...models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Players"])
 
@@ -117,7 +117,7 @@ def get_player_matches(
         conditions.append("f.match_ts >= %s::timestamp")
         params.append(from_date)
     if to_date:
-        conditions.append("f.match_ts <= %s::timestamp")
+        conditions.append("f.match_ts < (%s::date + 1)")
         params.append(to_date)
 
     where_sql = " AND ".join(conditions)
@@ -155,7 +155,7 @@ def get_player_matches(
         JOIN dim_map mp ON f.map_key = mp.map_key
         JOIN dim_tournament tr ON f.tournament_key = tr.tournament_key
         JOIN dim_team t ON f.team_key = t.team_key
-        JOIN fact_match m ON f.match_id = m.match_id
+        JOIN fact_match m ON f.match_id = m.match_id AND f.match_ts = m.match_ts
         LEFT JOIN dim_team t1 ON m.team1_key = t1.team_key
         LEFT JOIN dim_team t2 ON m.team2_key = t2.team_key
         WHERE {where_sql}
@@ -201,7 +201,7 @@ def get_player_rating_trend(
         conditions.append("f.match_ts >= %s::timestamp")
         params.append(from_date)
     if to_date:
-        conditions.append("f.match_ts <= %s::timestamp")
+        conditions.append("f.match_ts < (%s::date + 1)")
         params.append(to_date)
 
     where_sql = " AND ".join(conditions)
@@ -253,10 +253,7 @@ def get_player_rank_as_of(
         game_id = execute_scalar("SELECT game_key FROM player_rank_current WHERE player_key = %s LIMIT 1", (player_id,)) or 1
 
     sql = "SELECT rank_tier, rating_points AS rank_points FROM fn_player_rank_as_of(%s, %s, %s::timestamp)"
-    try:
-        row = execute_one(sql, (player_id, game_id, at))
-    except Exception as e:
-        raise ValidationError(f"Invalid timestamp or execution error: {str(e)}")
+    row = execute_one(sql, (player_id, game_id, at))
 
     if not row or row["rank_points"] is None:
         raise NotFoundError(f"No rank history recorded for player {player_id} as of {at}.")
@@ -300,9 +297,9 @@ def get_player_maps(
             f.map_key,
             mp.map_name,
             COUNT(f.perf_id) AS total_matches,
-            COUNT(CASE WHEN f.result = 'WIN' THEN 1 END) AS wins,
-            COUNT(CASE WHEN f.result = 'LOSS' THEN 1 END) AS losses,
-            ROUND(COUNT(CASE WHEN f.result = 'WIN' THEN 1 END)::numeric / GREATEST(COUNT(f.perf_id), 1) * 100.0, 1) AS win_rate,
+            COUNT(CASE WHEN f.result = 'W' THEN 1 END) AS wins,
+            COUNT(CASE WHEN f.result = 'L' THEN 1 END) AS losses,
+            ROUND(COUNT(CASE WHEN f.result = 'W' THEN 1 END)::numeric / GREATEST(COUNT(f.perf_id), 1) * 100.0, 1) AS win_rate,
             ROUND(AVG(f.rating), 2) AS avg_rating
         FROM fact_player_performance f
         JOIN dim_map mp ON f.map_key = mp.map_key

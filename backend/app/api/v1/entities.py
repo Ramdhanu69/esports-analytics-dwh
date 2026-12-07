@@ -4,9 +4,9 @@ Entities lookup router matching physical schema.
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query, execute_scalar
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context
-from backend.app.models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
+from ...core.db import execute_one, execute_query, execute_scalar
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context
+from ...models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Entities"])
 

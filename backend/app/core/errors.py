@@ -5,7 +5,7 @@ from typing import Optional
 from fastapi import Request, status
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from backend.app.models.common import ErrorEnvelope, ErrorDetail
+from ..models.common import ErrorEnvelope, ErrorDetail
 
 
 class APIError(Exception):
@@ -69,6 +69,11 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
             error=ErrorDetail(code="VALIDATION_ERROR", message=user_msg, request_id=request_id)
         ).model_dump()
     )
+
+
+async def data_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Malformed dates, UUIDs or out-of-range numbers reported by PostgreSQL are client errors."""
+    return await api_error_handler(request, ValidationError("Invalid value in request parameters."))
 
 
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:

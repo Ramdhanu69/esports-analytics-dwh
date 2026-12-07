@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 
 export interface GameOption {
@@ -13,53 +13,30 @@ export interface GameOption {
 interface GlobalScopeContextType {
   selectedGameId: number | null;
   setSelectedGameId: (id: number | null) => void;
-  dateRange: string;
-  setDateRange: (range: string) => void;
-  region: string;
-  setRegion: (region: string) => void;
   availableGames: GameOption[];
 }
 
 const GlobalScopeContext = createContext<GlobalScopeContextType>({
   selectedGameId: null,
   setSelectedGameId: () => {},
-  dateRange: "1Y",
-  setDateRange: () => {},
-  region: "Global",
-  setRegion: () => {},
   availableGames: [],
 });
 
 export function GlobalScopeProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [selectedGameId, setSelectedGameId] = useState<number | null>(null);
-  const [dateRange, setDateRange] = useState<string>("1Y");
-  const [region, setRegion] = useState<string>("Global");
   const [availableGames, setAvailableGames] = useState<GameOption[]>([]);
 
+  // /games needs a session, so wait until the user has left the login page
   useEffect(() => {
+    if (pathname === "/login" || availableGames.length > 0) return;
     apiFetch<{ data: GameOption[] }>("/games")
-      .then((res) => {
-        if (res && res.data) {
-          setAvailableGames(res.data);
-        }
-      })
-      .catch((err) => {
-        console.error("Failed to load games list:", err);
-      });
-  }, []);
+      .then((res) => setAvailableGames(res.data || []))
+      .catch((err) => console.error("Failed to load games list:", err));
+  }, [pathname, availableGames.length]);
 
   return (
-    <GlobalScopeContext.Provider
-      value={{
-        selectedGameId,
-        setSelectedGameId,
-        dateRange,
-        setDateRange,
-        region,
-        setRegion,
-        availableGames,
-      }}
-    >
+    <GlobalScopeContext.Provider value={{ selectedGameId, setSelectedGameId, availableGames }}>
       {children}
     </GlobalScopeContext.Provider>
   );

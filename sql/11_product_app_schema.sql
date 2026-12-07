@@ -53,6 +53,9 @@ CREATE TABLE IF NOT EXISTS app.import_job (
     error_summary TEXT
 );
 
+-- Uploaded CSV is kept here until commit, because serverless hosts have no persistent disk
+ALTER TABLE app.import_job ADD COLUMN IF NOT EXISTS file_content BYTEA;
+
 CREATE TABLE IF NOT EXISTS app.import_error (
     error_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     job_id UUID NOT NULL REFERENCES app.import_job(job_id) ON DELETE CASCADE,

@@ -11,6 +11,8 @@ logger = setup_logging()
 def get_db_connection(use_test_db: bool = False) -> psycopg.Connection:
     """Get a raw psycopg connection with dict_row factory."""
     settings = get_settings()
+    if settings.database_url and not use_test_db:
+        return psycopg.connect(settings.database_url, row_factory=dict_row)
     dbname = settings.db_test_name if use_test_db else settings.db_name
     conn = psycopg.connect(
         host=settings.db_host,

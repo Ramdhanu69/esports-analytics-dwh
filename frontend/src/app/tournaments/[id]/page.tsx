@@ -92,7 +92,7 @@ export default function TournamentDetailPage({ params }: TournamentPageProps) {
                 : "border border-hairline bg-surface text-muted hover:text-foreground"
             }`}
           >
-            All Stages ({matches.length})
+            All Stages ({stages.reduce((sum, stg) => sum + stg.total_matches, 0)} matches)
           </button>
           {stages.map((stg) => (
             <button

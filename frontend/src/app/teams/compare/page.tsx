@@ -16,8 +16,8 @@ interface TeamSummary {
 
 export default function TeamComparisonPage() {
   const [teams, setTeams] = useState<TeamSummary[]>([]);
-  const [teamAId, setTeamAId] = useState<number>(1);
-  const [teamBId, setTeamBId] = useState<number>(2);
+  const [teamAId, setTeamAId] = useState<number>(0);
+  const [teamBId, setTeamBId] = useState<number>(0);
   const [compareData, setCompareData] = useState<any>(null);
   const [teamAMaps, setTeamAMaps] = useState<any[]>([]);
   const [teamBMaps, setTeamBMaps] = useState<any[]>([]);
@@ -30,8 +30,11 @@ export default function TeamComparisonPage() {
       .then((res) => {
         setTeams(res.data || []);
         if (res.data && res.data.length >= 2) {
-          setTeamAId(res.data[0].team_key);
-          setTeamBId(res.data[1].team_key);
+          const requested = Number(new URLSearchParams(window.location.search).get("team_a"));
+          const first = res.data.find((t) => t.team_key === requested) || res.data[0];
+          const second = res.data.find((t) => t.team_key !== first.team_key) || res.data[1];
+          setTeamAId(first.team_key);
+          setTeamBId(second.team_key);
         }
       })
       .catch((err) => console.error("Error loading teams:", err));
@@ -75,7 +78,7 @@ export default function TeamComparisonPage() {
 
   const teamA = compareData?.team_a;
   const teamB = compareData?.team_b;
-  const h2h = compareData?.h2h;
+  const h2h = compareData?.head_to_head;
 
   return (
     <AppLayout>
@@ -231,11 +234,11 @@ export default function TeamComparisonPage() {
                   Head-to-Head Encounters
                 </h3>
                 <span className="text-[11px] font-mono text-muted">
-                  Total Encounters: {h2h?.total_encounters || 0}
+                  Total Encounters: {h2h?.total_h2h_matches || 0}
                 </span>
               </div>
 
-              {h2h?.total_encounters > 0 ? (
+              {h2h?.total_h2h_matches > 0 ? (
                 <div className="flex items-center space-x-6">
                   <div className="flex-1 text-right">
                     <span className="text-xs font-bold text-teal-accent">{teamA.info.team_name}</span>
@@ -276,28 +279,28 @@ export default function TeamComparisonPage() {
 
               <div className="space-y-4">
                 {teamAMaps.slice(0, 6).map((m) => {
-                  const bMap = teamBMaps.find((bm) => bm.map_name === m.map_name) || { win_rate: 0, total_matches: 0 };
+                  const bMap = teamBMaps.find((bm) => bm.map_name === m.map_name) || { win_percentage: 0, matches_played: 0 };
                   return (
                     <div key={m.map_name} className="rounded border border-hairline bg-surfaceElevated p-3">
                       <div className="flex justify-between items-center text-xs mb-2">
                         <span className="font-semibold text-foreground">{m.map_name}</span>
                         <div className="flex space-x-4 font-mono text-[11px]">
-                          <span className="text-teal-accent">{m.win_rate}% (n={m.total_matches})</span>
+                          <span className="text-teal-accent">{m.win_percentage}% (n={m.matches_played})</span>
                           <span className="text-muted">vs</span>
-                          <span className="text-comparison-purple">{bMap.win_rate}% (n={bMap.total_matches})</span>
+                          <span className="text-comparison-purple">{bMap.win_percentage}% (n={bMap.matches_played})</span>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-2 h-2 rounded bg-surface overflow-hidden">
                         <div className="flex justify-end">
                           <div
                             className="h-full bg-teal-accent rounded-l"
-                            style={{ width: `${Math.min(100, m.win_rate)}%` }}
+                            style={{ width: `${Math.min(100, m.win_percentage)}%` }}
                           />
                         </div>
                         <div className="flex justify-start">
                           <div
                             className="h-full bg-comparison-purple rounded-r"
-                            style={{ width: `${Math.min(100, bMap.win_rate)}%` }}
+                            style={{ width: `${Math.min(100, bMap.win_percentage)}%` }}
                           />
                         </div>
                       </div>

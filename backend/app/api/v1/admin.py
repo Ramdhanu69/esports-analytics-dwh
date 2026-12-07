@@ -3,25 +3,93 @@ Admin operations router: user management, data import pipeline, view refresh, an
 """
 import csv
 import hashlib
+import io
 import json
-import os
 import secrets
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import datetime
 from typing import List, Optional
 from fastapi import APIRouter, Depends, File, Query, Request, UploadFile, status
 from pydantic import BaseModel, Field
-from backend.app.core.config import settings
-from backend.app.core.db import execute_one, execute_query, execute_scalar, execute_write, get_db_cursor
-from backend.app.core.deps import UserPrincipal, get_metadata_context, require_role, verify_csrf
-from backend.app.core.errors import APIError, ConflictError, NotFoundError, ValidationError
-from backend.app.core.security import hash_password
-from backend.app.models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
+from ...core.config import settings
+from ...core.db import execute_one, execute_query, execute_scalar, execute_write, get_db_cursor, get_dict_cursor
+from ...core.deps import UserPrincipal, get_metadata_context, require_role, verify_csrf
+from ...core.errors import APIError, ConflictError, NotFoundError, ValidationError
+from ...core.security import hash_password
+from ...core.views import refresh_all_views
+from ...models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Admin Operations"])
 
-IMPORTS_DIR = Path("data/imports")
-IMPORTS_DIR.mkdir(parents=True, exist_ok=True)
+IMPORT_TOURNAMENT = "Customer Imports"
+REQUIRED_COLUMNS = {"match_date", "game_key", "map_key", "team_a_key", "team_b_key", "team_a_score", "team_b_score"}
+JOB_COLUMNS = """job_id, requested_by, origin, state, file_digest, schema_version, file_name,
+    submitted_utc, updated_utc, total_rows, valid_rows, rejected_rows, error_summary"""
+
+
+def _parse_import_csv(content: bytes) -> tuple:
+    """
+    Parse and validate an uploaded match CSV.
+    Returns (total_rows, valid_matches, errors); errors are (row_number, field, rule, snippet).
+    """
+    try:
+        reader = csv.DictReader(io.StringIO(content.decode("utf-8-sig")))
+        missing = REQUIRED_COLUMNS - set(reader.fieldnames or [])
+        raw_rows = list(reader)
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise ValidationError("File is not a readable UTF-8 CSV.") from exc
+    if missing:
+        raise ValidationError(f"CSV missing mandatory headers: {', '.join(sorted(missing))}")
+
+    maps = {(m["game_key"], m["map_key"]) for m in execute_query("SELECT game_key, map_key FROM dim_map")}
+    teams = {t["team_key"] for t in execute_query("SELECT team_key FROM dim_team")}
+    span = execute_one("SELECT MIN(full_date) AS first, MAX(full_date) AS last FROM dim_time")
+
+    valid, errors = [], []
+    seen = set()
+    for row_number, row in enumerate(raw_rows, start=2):
+        row_errors = []
+        ints = {}
+        for field in ("game_key", "map_key", "team_a_key", "team_b_key", "team_a_score", "team_b_score"):
+            try:
+                ints[field] = int(row[field])
+            except (TypeError, ValueError):
+                row_errors.append((row_number, field, "INVALID_INTEGER", f"'{row[field]}' is not a whole number"))
+        try:
+            match_ts = datetime.fromisoformat((row["match_date"] or "").strip()).replace(tzinfo=None)
+            if not span["first"] or not span["first"] <= match_ts.date() <= span["last"]:
+                row_errors.append((row_number, "match_date", "DATE_OUT_OF_RANGE", f"Must be between {span['first']} and {span['last']}"))
+        except ValueError:
+            row_errors.append((row_number, "match_date", "INVALID_DATE", f"'{row['match_date']}' is not YYYY-MM-DD"))
+        try:
+            duration = float(row.get("duration_min") or 40)
+            if not 0 < duration < 1000:
+                raise ValueError
+        except ValueError:
+            row_errors.append((row_number, "duration_min", "INVALID_DURATION", f"'{row.get('duration_min')}' is not a valid duration"))
+
+        if len(ints) == 6:
+            if ints["team_a_key"] == ints["team_b_key"]:
+                row_errors.append((row_number, "team_b_key", "NO_SELF_PLAY", f"Team {ints['team_a_key']} cannot play against itself"))
+            for field in ("team_a_key", "team_b_key"):
+                if ints[field] not in teams:
+                    row_errors.append((row_number, field, "UNKNOWN_TEAM", f"Team {ints[field]} does not exist"))
+            if (ints["game_key"], ints["map_key"]) not in maps:
+                row_errors.append((row_number, "map_key", "UNKNOWN_MAP", f"Map {ints['map_key']} does not belong to game {ints['game_key']}"))
+            if ints["team_a_score"] == ints["team_b_score"]:
+                row_errors.append((row_number, "team_b_score", "NO_TIED_SCORES", f"Score tied at {ints['team_a_score']}-{ints['team_b_score']}"))
+            if not (0 <= ints["team_a_score"] <= 999 and 0 <= ints["team_b_score"] <= 999):
+                row_errors.append((row_number, "team_a_score", "INVALID_SCORE", "Scores must be between 0 and 999"))
+
+        if not row_errors:
+            match = {**ints, "match_ts": match_ts, "duration_min": duration}
+            identity = tuple(match.values())
+            if identity in seen:
+                row_errors.append((row_number, "match_date", "DUPLICATE_ROW", "Same match appears earlier in this file"))
+            else:
+                seen.add(identity)
+                valid.append(match)
+        errors.extend((n, field, rule, snippet[:255]) for n, field, rule, snippet in row_errors)
+    return len(raw_rows), valid, errors
 
 
 # --- User Management Schemas ---
@@ -135,6 +203,9 @@ def patch_user(
     if not user:
         raise NotFoundError(f"User with ID {id} not found.")
 
+    if id == current_user.user_id and (body.is_active is False or (body.role and body.role != "admin")):
+        raise ConflictError("You cannot deactivate or demote your own account.")
+
     updates = []
     params = []
     revoke_sessions = False
@@ -231,13 +302,13 @@ async def upload_import_job(
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     
-    if not file.filename.endswith(".csv"):
+    if not (file.filename or "").lower().endswith(".csv"):
         raise ValidationError("Only CSV files are supported for import.")
 
     # Read and check size limit (25 MB)
     content = await file.read()
     if len(content) > settings.UPLOAD_MAX_BYTES:
-        raise APIError(code="PAYLOAD_TOO_LARGE", message="File exceeds maximum allowed size (25MB)", status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+        raise APIError(code="PAYLOAD_TOO_LARGE", message=f"File exceeds maximum allowed size ({settings.UPLOAD_MAX_BYTES // (1024 * 1024)}MB)", status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
 
     # Compute SHA-256 digest
     digest = hashlib.sha256(content).hexdigest()
@@ -245,17 +316,12 @@ async def upload_import_job(
     # Create import job entry
     job_id = execute_scalar(
         """
-        INSERT INTO app.import_job (requested_by, origin, state, file_digest, file_name)
-        VALUES (%s, 'CUSTOMER_IMPORT', 'PENDING', %s, %s)
+        INSERT INTO app.import_job (requested_by, origin, state, file_digest, file_name, file_content)
+        VALUES (%s, 'CUSTOMER_IMPORT', 'PENDING', %s, %s, %s)
         RETURNING job_id
         """,
-        (current_user.user_id, digest, file.filename)
+        (current_user.user_id, digest, file.filename[:255], content)
     )
-
-    # Save file to disk
-    file_path = IMPORTS_DIR / f"{job_id}.csv"
-    with open(file_path, "wb") as f:
-        f.write(content)
 
     meta = get_metadata_context()
     return ResponseEnvelope(
@@ -319,7 +385,7 @@ def get_import_job(
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     
-    job = execute_one("SELECT * FROM app.import_job WHERE job_id = %s", (id,))
+    job = execute_one(f"SELECT {JOB_COLUMNS} FROM app.import_job WHERE job_id = %s", (id,))
     if not job:
         raise NotFoundError(f"Import job with ID {id} not found.")
 
@@ -366,69 +432,38 @@ def validate_import_job(
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     
-    job = execute_one("SELECT * FROM app.import_job WHERE job_id = %s", (id,))
+    job = execute_one("SELECT state, file_content FROM app.import_job WHERE job_id = %s", (id,))
     if not job:
         raise NotFoundError(f"Import job with ID {id} not found.")
-
-    file_path = IMPORTS_DIR / f"{id}.csv"
-    if not file_path.exists():
-        raise NotFoundError("Uploaded CSV file was not found on disk.")
-
-    execute_write("UPDATE app.import_job SET state = 'VALIDATING', updated_utc = now() WHERE job_id = %s", (id,))
-
-    # Parse CSV and validate
-    total_rows = 0
-    valid_rows = 0
-    rejected_rows = 0
-    errors = []
+    if job["state"] not in ("PENDING", "VALIDATED", "FAILED") or job["file_content"] is None:
+        raise ConflictError(f"Cannot validate job in state '{job['state']}'.")
 
     try:
-        with open(file_path, "r", encoding="utf-8-sig") as f:
-            reader = csv.DictReader(f)
-            required_cols = {"match_date", "game_key", "map_key", "team_a_key", "team_b_key", "team_a_score", "team_b_score"}
-            if not required_cols.issubset(set(reader.fieldnames or [])):
-                missing = required_cols - set(reader.fieldnames or [])
-                raise ValidationError(f"CSV missing mandatory headers: {', '.join(missing)}")
-
-            for row_idx, row in enumerate(reader, start=2):
-                total_rows += 1
-                row_errors = []
-
-                # Rule 1: No self-play
-                if row.get("team_a_key") == row.get("team_b_key"):
-                    row_errors.append(("team_b_key", "NO_SELF_PLAY", f"Team {row.get('team_a_key')} cannot play against itself"))
-
-                # Rule 2: Scores cannot be tied
-                try:
-                    s_a = int(row.get("team_a_score", 0))
-                    s_b = int(row.get("team_b_score", 0))
-                    if s_a == s_b:
-                        row_errors.append(("team_b_score", "NO_TIED_SCORES", f"Score tied at {s_a}-{s_b}"))
-                except ValueError:
-                    row_errors.append(("team_a_score", "INVALID_SCORE", "Scores must be integers"))
-
-                if row_errors:
-                    rejected_rows += 1
-                    for field, rule, snippet in row_errors:
-                        errors.append((id, row_idx, field, rule, snippet[:255]))
-                else:
-                    valid_rows += 1
-
-        # Clear existing errors for this job
-        execute_write("DELETE FROM app.import_error WHERE job_id = %s", (id,))
-
-        # Insert new validation errors
-        if errors:
-            with get_db_cursor(autocommit=False) as cur:
-                cur.executemany(
-                    "INSERT INTO app.import_error (job_id, row_number, field, rule, snippet) VALUES (%s, %s, %s, %s, %s)",
-                    errors
-                )
-
-        final_state = "VALIDATED" if valid_rows > 0 else "FAILED"
-        err_summary = f"{rejected_rows} rows rejected out of {total_rows}" if rejected_rows > 0 else "All rows passed validation."
-
+        total_rows, valid, errors = _parse_import_csv(job["file_content"])
+    except ValidationError as exc:
         execute_write(
+            "UPDATE app.import_job SET state = 'FAILED', error_summary = %s, updated_utc = now() WHERE job_id = %s",
+            (exc.message, id)
+        )
+        raise
+
+    valid_rows = len(valid)
+    rejected_rows = total_rows - valid_rows
+    final_state = "VALIDATED" if valid_rows else "FAILED"
+    if not total_rows:
+        err_summary = "The file has no data rows."
+    elif rejected_rows:
+        err_summary = f"{rejected_rows} rows rejected out of {total_rows}"
+    else:
+        err_summary = "All rows passed validation."
+
+    with get_db_cursor() as cur:
+        cur.execute("DELETE FROM app.import_error WHERE job_id = %s", (id,))
+        cur.executemany(
+            "INSERT INTO app.import_error (job_id, row_number, field, rule, snippet) VALUES (%s, %s, %s, %s, %s)",
+            [(id, *error) for error in errors]
+        )
+        cur.execute(
             """
             UPDATE app.import_job
             SET state = %s, total_rows = %s, valid_rows = %s, rejected_rows = %s, error_summary = %s, updated_utc = now()
@@ -436,13 +471,6 @@ def validate_import_job(
             """,
             (final_state, total_rows, valid_rows, rejected_rows, err_summary, id)
         )
-
-    except Exception as e:
-        execute_write(
-            "UPDATE app.import_job SET state = 'FAILED', error_summary = %s, updated_utc = now() WHERE job_id = %s",
-            (f"Validation failure: {str(e)}", id)
-        )
-        raise ValidationError(f"Import validation failed: {str(e)}")
 
     meta = get_metadata_context()
     return ResponseEnvelope(
@@ -467,38 +495,73 @@ def commit_import_job(
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     
-    job = execute_one("SELECT * FROM app.import_job WHERE job_id = %s", (id,))
-    if not job:
-        raise NotFoundError(f"Import job with ID {id} not found.")
+    source_id = f"IMPORT_JOB_{id}"
 
-    if job["state"] not in ("VALIDATED", "COMMITTING"):
-        raise ConflictError(f"Cannot commit job in state '{job['state']}'. Must be VALIDATED.")
+    # One transaction: either every valid row is loaded and the job is COMMITTED, or nothing changes
+    with get_dict_cursor() as cur:
+        cur.execute("SELECT pg_advisory_xact_lock(hashtext('matchintel_import'))")
+        cur.execute("SELECT state, file_digest, file_content FROM app.import_job WHERE job_id = %s FOR UPDATE", (id,))
+        job = cur.fetchone()
+        if not job:
+            raise NotFoundError(f"Import job with ID {id} not found.")
+        if job["state"] != "VALIDATED":
+            raise ConflictError(f"Cannot commit job in state '{job['state']}'. Must be VALIDATED.")
+        cur.execute(
+            "SELECT 1 FROM app.import_job WHERE file_digest = %s AND state = 'COMMITTED' AND job_id <> %s LIMIT 1",
+            (job["file_digest"], id)
+        )
+        if cur.fetchone():
+            raise ConflictError("This exact file has already been imported.")
 
-    execute_write("UPDATE app.import_job SET state = 'COMMITTING', updated_utc = now() WHERE job_id = %s", (id,))
+        _, matches, _ = _parse_import_csv(job["file_content"])
+        if not matches:
+            raise ConflictError("No valid rows left to import. Validate the job again.")
+        first_day = min(m["match_ts"] for m in matches).date()
+        last_day = max(m["match_ts"] for m in matches).date()
+        cur.execute(
+            """
+            INSERT INTO dim_tournament (tournament_key, tournament_name, tier, prize_pool_inr, region, start_date, end_date)
+            SELECT COALESCE(MAX(tournament_key), 0) + 1, %s, 'B', 0, 'Global', %s, %s FROM dim_tournament
+            ON CONFLICT (tournament_name) DO UPDATE
+                SET start_date = LEAST(dim_tournament.start_date, EXCLUDED.start_date),
+                    end_date = GREATEST(dim_tournament.end_date, EXCLUDED.end_date)
+            RETURNING tournament_key
+            """,
+            (IMPORT_TOURNAMENT, first_day, last_day)
+        )
+        tournament_key = cur.fetchone()["tournament_key"]
+        cur.execute("SELECT COALESCE(MAX(match_id), 0) AS last_id FROM fact_match")
+        first_id = cur.fetchone()["last_id"] + 1
+        cur.executemany(
+            """
+            INSERT INTO fact_match (
+                match_id, match_ts, time_key, tournament_key, game_key, map_key, team1_key, team2_key,
+                winner_team_key, team1_score, team2_score, total_rounds, duration_min, stage, load_batch_id
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Group', %s)
+            """,
+            [
+                (
+                    match_id, m["match_ts"], int(m["match_ts"].strftime("%Y%m%d%H")), tournament_key,
+                    m["game_key"], m["map_key"], m["team_a_key"], m["team_b_key"],
+                    m["team_a_key"] if m["team_a_score"] > m["team_b_score"] else m["team_b_key"],
+                    m["team_a_score"], m["team_b_score"], m["team_a_score"] + m["team_b_score"], m["duration_min"], id
+                )
+                for match_id, m in enumerate(matches, start=first_id)
+            ]
+        )
+        cur.execute(
+            """
+            INSERT INTO app.source_catalog (source_id, source_type, license_assertion, importer, date_coverage, status)
+            VALUES (%s, 'CUSTOMER_IMPORT', 'Customer supplied match results', %s, %s, 'ACTIVE')
+            """,
+            (source_id, current_user.username, f"{first_day} to {last_day}")
+        )
+        cur.execute(
+            "UPDATE app.import_job SET state = 'COMMITTED', valid_rows = %s, file_content = NULL, updated_utc = now() WHERE job_id = %s",
+            (len(matches), id)
+        )
 
-    # Record catalog provenance
-    source_id = f"IMPORT_JOB_{id[:8]}"
-    execute_write(
-        """
-        INSERT INTO app.source_catalog (source_id, source_type, license_assertion, importer, date_coverage, status)
-        VALUES (%s, 'CUSTOMER_IMPORT', 'Customer authorized proprietary esports match telemetry', %s, 'Uploaded dataset', 'ACTIVE')
-        ON CONFLICT (source_id) DO NOTHING
-        """,
-        (source_id, current_user.username)
-    )
-
-    # Mark job committed
-    execute_write(
-        "UPDATE app.import_job SET state = 'COMMITTED', updated_utc = now() WHERE job_id = %s",
-        (id,)
-    )
-
-    # Concurrently refresh materialized views
-    from scripts.refresh_views import refresh_all_views
-    try:
-        refresh_results = refresh_all_views()
-    except Exception as e:
-        refresh_results = {"error": str(e)}
+    refresh_results = refresh_all_views()
 
     # Record in audit log
     execute_write(
@@ -506,7 +569,7 @@ def commit_import_job(
         INSERT INTO app.audit_log (user_id, action, object_domain, object_id, result, request_id, metadata)
         VALUES (%s, 'COMMIT_IMPORT', 'app.import_job', %s, 'SUCCESS', %s, %s::jsonb)
         """,
-        (current_user.user_id, id, request_id, json.dumps({"source_id": source_id, "valid_rows": job["valid_rows"]}))
+        (current_user.user_id, id, request_id, json.dumps({"source_id": source_id, "valid_rows": len(matches)}))
     )
 
     meta = get_metadata_context()
@@ -515,7 +578,7 @@ def commit_import_job(
             "job_id": id,
             "state": "COMMITTED",
             "source_id": source_id,
-            "rows_committed": job["valid_rows"],
+            "rows_committed": len(matches),
             "refreshed_views": refresh_results,
             "message": "Import job committed and analytics views refreshed successfully."
         },
@@ -539,7 +602,7 @@ def cancel_import_job(
     if job["state"] in ("COMMITTED", "CANCELLED"):
         raise ConflictError(f"Cannot cancel job in state '{job['state']}'.")
 
-    execute_write("UPDATE app.import_job SET state = 'CANCELLED', updated_utc = now() WHERE job_id = %s", (id,))
+    execute_write("UPDATE app.import_job SET state = 'CANCELLED', file_content = NULL, updated_utc = now() WHERE job_id = %s", (id,))
 
     meta = get_metadata_context()
     return ResponseEnvelope(
@@ -558,17 +621,20 @@ def refresh_views(
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     
-    from scripts.refresh_views import refresh_all_views
     results = refresh_all_views()
+    failed = [view for view, outcome in results.items() if outcome != "SUCCESS"]
 
     # Record in audit log
     execute_write(
         """
         INSERT INTO app.audit_log (user_id, action, object_domain, object_id, result, request_id, metadata)
-        VALUES (%s, 'REFRESH_VIEWS', 'materialized_views', 'all', 'SUCCESS', %s, %s::jsonb)
+        VALUES (%s, 'REFRESH_VIEWS', 'materialized_views', 'all', %s, %s, %s::jsonb)
         """,
-        (current_user.user_id, request_id, json.dumps(results))
+        (current_user.user_id, "FAILED" if failed else "SUCCESS", request_id, json.dumps(results))
     )
+
+    if failed:
+        raise APIError(code="REFRESH_FAILED", message=f"Refresh failed for: {', '.join(failed)}", status_code=500)
 
     meta = get_metadata_context()
     return ResponseEnvelope(
@@ -703,7 +769,7 @@ def get_admin_metrics(
     total_imports = execute_scalar("SELECT COUNT(*) FROM app.import_job")
     total_audits = execute_scalar("SELECT COUNT(*) FROM app.audit_log")
 
-    alerts_by_status = execute_query("SELECT status, COUNT(*) as cnt FROM anti_cheat_anomaly_log GROUP BY status")
+    alerts_by_status = execute_query("SELECT CASE WHEN reviewed THEN 'REVIEWED' ELSE 'PENDING' END AS status, COUNT(*) AS cnt FROM suspicious_activity_log GROUP BY 1")
 
     data = {
         "total_users": total_users,

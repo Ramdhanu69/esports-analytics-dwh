@@ -5,18 +5,18 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 from fastapi import APIRouter, Cookie, Depends, Header, Request, Response, status
 from pydantic import BaseModel, Field
-from backend.app.core.config import settings
-from backend.app.core.db import execute_one, execute_query, execute_write
-from backend.app.core.deps import UserPrincipal, get_current_user, require_role
-from backend.app.core.errors import APIError, ConflictError, ForbiddenError, NotFoundError, UnauthorizedError
-from backend.app.core.security import (
+from ...core.config import settings
+from ...core.db import execute_one, execute_scalar, execute_write
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context, verify_csrf
+from ...core.errors import RateLimitedError, UnauthorizedError
+from ...core.security import (
     generate_csrf_token,
     generate_session_token,
     hash_password,
     hash_session_token,
     verify_password,
 )
-from backend.app.models.common import MetaEnvelope, ResponseEnvelope
+from ...models.common import MetaEnvelope, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Authentication"])
 
@@ -63,6 +63,17 @@ def _log_audit(
 def login(request: Request, response: Response, body: LoginRequest) -> ResponseEnvelope[LoginResponseData]:
     request_id = getattr(request.state, "request_id", None)
     
+    recent_failures = execute_scalar(
+        """
+        SELECT COUNT(*) FROM app.audit_log
+        WHERE action = 'LOGIN' AND result = 'FAILED' AND metadata->>'username' = %s
+          AND created_utc > now() - interval '15 minutes'
+        """,
+        (body.username.strip(),)
+    )
+    if recent_failures >= settings.LOGIN_MAX_FAILURES:
+        raise RateLimitedError("Too many failed logins for this account. Try again in 15 minutes.")
+
     # Uniform query - no timing attack or enumeration
     user = execute_one(
         "SELECT user_id, username, email, password_hash, role, is_active FROM app.user_account WHERE username = %s",
@@ -70,7 +81,7 @@ def login(request: Request, response: Response, body: LoginRequest) -> ResponseE
     )
     
     if not user or not verify_password(body.password, user["password_hash"]):
-        _log_audit("LOGIN", "app.user_account", "FAILED", request_id=request_id, metadata={"username": body.username})
+        _log_audit("LOGIN", "app.user_account", "FAILED", request_id=request_id, metadata={"username": body.username.strip()})
         raise UnauthorizedError("Invalid username or password.")
 
     if not user["is_active"]:
@@ -169,7 +180,7 @@ def get_me(
             role=current_user.role,
             csrf_token=csrf_cookie or ""
         ),
-        meta=MetaEnvelope(request_id=request_id)
+        meta=MetaEnvelope(**get_metadata_context(), request_id=request_id)
     )
 
 
@@ -178,7 +189,8 @@ def change_password(
     request: Request,
     response: Response,
     body: ChangePasswordRequest,
-    current_user: UserPrincipal = Depends(get_current_user)
+    current_user: UserPrincipal = Depends(get_current_user),
+    _csrf: None = Depends(verify_csrf),
 ) -> ResponseEnvelope[dict]:
     request_id = getattr(request.state, "request_id", None)
     

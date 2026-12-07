@@ -20,7 +20,7 @@ const EXPORT_CATALOG: ExportDataset[] = [
     description: "Rank-ordered competitive standings with composite ratings, win rates, and K/D efficiency.",
     endpoint: "/api/v1/exports/leaderboard",
     grain: "One row per player per game with n >= 50 matches",
-    columns: ["Rank", "Player", "Game", "Matches", "Rating", "Win_Rate", "K_D_Ratio", "ADR"],
+    columns: ["player_key", "handle", "role", "country", "total_matches", "avg_rating", "avg_kills", "kpr", "hs_pct", "win_pct"],
   },
   {
     id: "matches",
@@ -28,7 +28,7 @@ const EXPORT_CATALOG: ExportDataset[] = [
     description: "Match-level results across tournaments, stages, maps, and duration metrics.",
     endpoint: "/api/v1/exports/matches",
     grain: "One row per match fixture with conformed dimensional keys",
-    columns: ["Match_ID", "Date", "Tournament", "Stage", "Team_1", "Team_2", "Score", "Map", "Duration_Min"],
+    columns: ["match_id", "match_ts", "game_name", "map_name", "tournament_name", "team_a", "team_b", "team_a_score", "team_b_score", "winning_team", "duration_min"],
   },
   {
     id: "alerts",
@@ -36,7 +36,7 @@ const EXPORT_CATALOG: ExportDataset[] = [
     description: "Complete chronological log of trigger-flagged statistical outliers and reviewer determinations.",
     endpoint: "/api/v1/exports/alerts",
     grain: "One row per flagged statistical anomaly and reviewer determination",
-    columns: ["Anomaly_ID", "Detected_At", "Player_ID", "Anomaly_Type", "Metric_Value", "Threshold", "Status", "Decision"],
+    columns: ["alert_id", "detected_at", "game_name", "handle", "reason_code", "hs_ratio", "rating", "reviewed", "reviewed_at", "review_note"],
   },
 ];
 
@@ -45,7 +45,7 @@ export default function ExportsPage() {
 
   const handleDownload = (ds: ExportDataset) => {
     setDownloadingId(ds.id);
-    window.location.href = ds.endpoint;
+    window.location.href = `${ds.endpoint}?limit=5000`;
     setTimeout(() => setDownloadingId(null), 2000);
   };
 
@@ -68,7 +68,7 @@ export default function ExportsPage() {
           <div>
             <strong>CSV Sanitization &amp; Security:</strong> All exports enforce strict OWASP CSV formula injection defense.
             Leading characters (<code className="font-mono">=, +, -, @, \t, \r</code>) in text fields are safely single-quote escaped.
-            Downloads are bounded to 10,000 rows per batch to protect operational warehouse performance.
+            Downloads are bounded to 5,000 rows per batch to protect operational warehouse performance.
           </div>
         </div>
 

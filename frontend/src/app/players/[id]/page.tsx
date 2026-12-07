@@ -115,21 +115,19 @@ export default function PlayerProfilePage({ params }: PlayerProfilePageProps) {
       .finally(() => setLoading(false));
   }, [playerId]);
 
-  // Load Rating Trend based on range
+  // Load the full rating trend once; the range buttons filter it below
   useEffect(() => {
     setTrendLoading(true);
-    let fromDate = "";
-    if (range === "7D") fromDate = "2025-05-24";
-    else if (range === "30D") fromDate = "2025-05-01";
-    else if (range === "90D") fromDate = "2025-03-01";
-    else fromDate = "2024-06-01"; // 1Y
-
-    const url = `/players/${playerId}/rating-trend?from=${fromDate}&window=5`;
-    apiFetch<{ data: any[] }>(url)
+    apiFetch<{ data: any[] }>(`/players/${playerId}/rating-trend?window=5`)
       .then((res) => setTrend(res.data || []))
       .catch((err) => console.error("Error loading trend:", err))
       .finally(() => setTrendLoading(false));
-  }, [playerId, range]);
+  }, [playerId]);
+
+  // Ranges count back from the player's latest match, so they work on historical data
+  const rangeDays = range === "7D" ? 7 : range === "30D" ? 30 : range === "90D" ? 90 : 365;
+  const latestMatch = trend.length > 0 ? new Date(trend[trend.length - 1].match_ts).getTime() : 0;
+  const visibleTrend = trend.filter((t) => latestMatch - new Date(t.match_ts).getTime() <= rangeDays * 86400000);
 
   // Load Matches with pagination and optional map filter
   useEffect(() => {
@@ -371,7 +369,7 @@ export default function PlayerProfilePage({ params }: PlayerProfilePageProps) {
           {/* Rating History Chart (2 Columns) */}
           <div className="lg:col-span-2">
             <RatingHistoryChart
-              data={trend}
+              data={visibleTrend}
               range={range}
               onRangeChange={setRange}
               loading={trendLoading}
@@ -469,7 +467,7 @@ export default function PlayerProfilePage({ params }: PlayerProfilePageProps) {
             </div>
 
             <div className="mt-4 pt-2 border-t border-hairline flex items-center justify-between text-[11px] text-muted">
-              <span>Benchmark: Top Tier 50th pctl</span>
+              <span>Career averages</span>
               <span className="font-mono text-teal-accent">Conformed</span>
             </div>
           </div>

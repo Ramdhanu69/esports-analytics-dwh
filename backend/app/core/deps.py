@@ -5,10 +5,10 @@ from datetime import datetime, timezone
 from typing import Callable, List, Optional
 from fastapi import Cookie, Depends, Header, Request, status
 from pydantic import BaseModel
-from backend.app.core.config import settings
-from backend.app.core.db import execute_one, execute_query, execute_scalar
-from backend.app.core.errors import ForbiddenError, UnauthorizedError
-from backend.app.core.security import hash_session_token
+from ..core.config import settings
+from ..core.db import execute_one, execute_query, execute_scalar
+from ..core.errors import ForbiddenError, UnauthorizedError
+from ..core.security import hash_session_token
 
 
 class UserPrincipal(BaseModel):
@@ -68,7 +68,7 @@ def get_current_user(
 
     # Update last_seen_at periodically (best effort)
     try:
-        from backend.app.core.db import execute_write
+        from ..core.db import execute_write
         execute_write(
             "UPDATE app.session SET last_seen_at = now() WHERE session_token_hash = %s",
             (token_hash,)

@@ -165,10 +165,14 @@ def test_admin_user_lifecycle(admin_auth):
 
 def test_import_job_full_workflow(admin_auth):
     """Verify 4-stage CSV import workflow: Upload -> Validate -> Commit -> Verify."""
+    import random
+    from backend.app.core.db import execute_scalar, execute_write
+    before = execute_scalar("SELECT COUNT(*) FROM fact_match")
+    duration = round(random.uniform(20, 60), 2)  # unique file per run: identical files are refused
     # Construct sample CSV with 1 valid row and 1 invalid row (tied score)
     sample_csv = (
         "match_date,game_key,map_key,team_a_key,team_b_key,team_a_score,team_b_score,duration_min\n"
-        "2026-01-15,1,1,1,2,16,12,38\n"
+        f"2026-01-15,1,1,1,2,16,12,{duration}\n"
         "2026-01-15,1,1,1,2,15,15,40\n"  # Tied score should be rejected
     )
     csv_file = io.BytesIO(sample_csv.encode("utf-8"))
@@ -217,6 +221,26 @@ def test_import_job_full_workflow(admin_auth):
     assert commit_data["state"] == "COMMITTED"
     assert commit_data["rows_committed"] == 1
 
+    # The match must really be in the warehouse
+    assert execute_scalar("SELECT COUNT(*) FROM fact_match") == before + 1
+    assert execute_scalar("SELECT winner_team_key FROM fact_match WHERE load_batch_id = %s", (job_id,)) == 1
+    again = client.post(
+        "/api/v1/admin/import-jobs",
+        files={"file": ("again.csv", io.BytesIO(sample_csv.encode("utf-8")), "text/csv")},
+        cookies=admin_auth["cookies"], headers={"X-CSRF-Token": admin_auth["csrf_token"]}
+    ).json()["data"]["job_id"]
+    for step, expected in (("validate", 200), ("commit", 409)):
+        res = client.post(
+            f"/api/v1/admin/import-jobs/{again}/{step}",
+            cookies=admin_auth["cookies"], headers={"X-CSRF-Token": admin_auth["csrf_token"]}
+        )
+        assert res.status_code == expected
+
+    # Leave the demo dataset as it was
+    execute_write("DELETE FROM fact_match WHERE load_batch_id = %s", (job_id,))
+    execute_write("DELETE FROM dim_tournament WHERE tournament_name = 'Customer Imports'")
+    execute_write("DELETE FROM app.source_catalog WHERE source_type = 'CUSTOMER_IMPORT'")
+
     # Stage 4: Verify audit trail
     res_audit = client.get(
         "/api/v1/admin/audit?page=1&page_size=10",
@@ -249,3 +273,16 @@ def test_views_refresh_endpoint(admin_auth):
     for item in stat_items:
         assert item["row_count"] > 0
         assert item["last_status"] == "SUCCESS"
+
+
+def test_player_map_win_rates_and_metrics(admin_auth):
+    """Map wins must add up to the profile's wins, and admin metrics must respond."""
+    maps = client.get("/api/v1/players/1/maps", cookies=admin_auth["cookies"]).json()["data"]
+    stats = client.get("/api/v1/players/1", cookies=admin_auth["cookies"]).json()["data"]["stats"]
+    assert sum(m["wins"] for m in maps) == stats["win_count"] > 0
+    assert client.get("/api/v1/admin/metrics", cookies=admin_auth["cookies"]).status_code == 200
+
+
+def test_malformed_input_is_a_client_error(admin_auth):
+    for url in ("/api/v1/overview?from=garbage", "/api/v1/admin/import-jobs/abc", "/api/v1/players/1/rank-as-of?at=zzz"):
+        assert client.get(url, cookies=admin_auth["cookies"]).status_code == 422

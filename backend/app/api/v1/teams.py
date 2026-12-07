@@ -4,10 +4,10 @@ Team analytics router matching physical schema.
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query, execute_scalar
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context
-from backend.app.core.errors import NotFoundError, ValidationError
-from backend.app.models.common import MetaEnvelope, ResponseEnvelope
+from ...core.db import execute_one, execute_query, execute_scalar
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context
+from ...core.errors import NotFoundError, ValidationError
+from ...models.common import MetaEnvelope, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Teams"])
 
@@ -45,7 +45,7 @@ def compare_teams(
             conds.append("m.match_ts >= %s::timestamp")
             params.append(from_date)
         if to_date:
-            conds.append("m.match_ts <= %s::timestamp")
+            conds.append("m.match_ts < (%s::date + 1)")
             params.append(to_date)
         where_sql = " AND ".join(conds)
 
@@ -77,7 +77,7 @@ def compare_teams(
         h2h_conds.append("m.match_ts >= %s::timestamp")
         h2h_params.append(from_date)
     if to_date:
-        h2h_conds.append("m.match_ts <= %s::timestamp")
+        h2h_conds.append("m.match_ts < (%s::date + 1)")
         h2h_params.append(to_date)
 
     h2h_sql = f"""
@@ -148,7 +148,7 @@ def get_team_map_winrates(
             conds.append("m.match_ts >= %s::timestamp")
             params.append(from_date)
         if to_date:
-            conds.append("m.match_ts <= %s::timestamp")
+            conds.append("m.match_ts < (%s::date + 1)")
             params.append(to_date)
 
         sql = f"""

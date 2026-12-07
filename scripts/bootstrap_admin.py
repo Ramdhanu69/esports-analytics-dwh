@@ -4,7 +4,10 @@ Provisions initial administrator account and optional testing role principals.
 """
 import argparse
 import json
+import os
 import sys
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from backend.app.core.db import execute_one, execute_scalar, execute_write
 from backend.app.core.security import hash_password
 
@@ -80,9 +83,9 @@ def create_sample_roles(password: str = "DemoSecurePass2026!"):
 def main():
     parser = argparse.ArgumentParser(description="Bootstrap MATCH/INTEL admin account")
     parser.add_argument("--username", default="admin", help="Admin username")
-    parser.add_argument("--password", default="AdminSecure2026!#", help="Admin password (min 8 chars)")
+    parser.add_argument("--password", required=True, help="Admin password (min 8 chars)")
     parser.add_argument("--email", default="admin@matchintel.local", help="Admin email")
-    parser.add_argument("--sample-users", action="store_true", help="Also create demo users for all 4 roles")
+    parser.add_argument("--sample-users", action="store_true", help="Also create demo users for all 4 roles with a publicly known password. Local use only.")
 
     args = parser.parse_args()
     bootstrap_admin(args.username, args.password, args.email)

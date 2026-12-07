@@ -56,7 +56,9 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     }
   }
 
-  const json = await res.json();
+  const json = await res.json().catch(() => {
+    throw new Error("The API is not reachable. Please try again shortly.");
+  });
   if (!res.ok) {
     throw new Error(json.error?.message || `HTTP error ${res.status}`);
   }

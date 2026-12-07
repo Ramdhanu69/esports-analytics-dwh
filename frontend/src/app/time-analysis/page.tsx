@@ -3,10 +3,13 @@
 import React, { useEffect, useState } from "react";
 import AppLayout from "@/components/AppLayout";
 import { apiFetch } from "@/lib/api";
+import { useGlobalScope } from "@/context/GlobalScopeContext";
 
 export default function TimeAnalysisPage() {
   const [bucket, setBucket] = useState<string>("month");
-  const [gameId, setGameId] = useState<string>("");
+  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
+  const gameId = selectedGameId ? String(selectedGameId) : "";
+  const setGameId = (value: string) => setSelectedGameId(value ? Number(value) : null);
   const [timeline, setTimeline] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -39,9 +42,9 @@ export default function TimeAnalysisPage() {
                 className="rounded border border-hairline bg-surface px-2.5 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
               >
                 <option value="">All Games</option>
-                <option value="1">Counter-Strike 2</option>
-                <option value="2">Valorant</option>
-                <option value="3">Apex Legends</option>
+                {availableGames.map((g) => (
+                  <option key={g.game_key} value={g.game_key}>{g.game_name}</option>
+                ))}
               </select>
             </div>
 

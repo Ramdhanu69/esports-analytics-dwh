@@ -4,28 +4,30 @@ MATCH/INTEL Customer Product — FastAPI Backend Application
 import uuid
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
+import psycopg
 from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
-from backend.app.core.config import settings
-from backend.app.core.db import execute_scalar
-from backend.app.core.errors import (
+from .core.config import settings
+from .core.db import execute_scalar
+from .core.errors import (
     APIError,
     api_error_handler,
+    data_error_handler,
     unhandled_exception_handler,
     validation_error_handler,
 )
-from backend.app.api.v1.auth import router as auth_router
-from backend.app.api.v1.overview import router as overview_router
-from backend.app.api.v1.entities import router as entities_router
-from backend.app.api.v1.leaderboard import router as leaderboard_router
-from backend.app.api.v1.players import router as players_router
-from backend.app.api.v1.teams import router as teams_router
-from backend.app.api.v1.tournaments import router as tournaments_router
-from backend.app.api.v1.time_analysis import router as time_analysis_router
-from backend.app.api.v1.alerts import router as alerts_router
-from backend.app.api.v1.exports import router as exports_router
-from backend.app.api.v1.admin import router as admin_router
+from .api.v1.auth import router as auth_router
+from .api.v1.overview import router as overview_router
+from .api.v1.entities import router as entities_router
+from .api.v1.leaderboard import router as leaderboard_router
+from .api.v1.players import router as players_router
+from .api.v1.teams import router as teams_router
+from .api.v1.tournaments import router as tournaments_router
+from .api.v1.time_analysis import router as time_analysis_router
+from .api.v1.alerts import router as alerts_router
+from .api.v1.exports import router as exports_router
+from .api.v1.admin import router as admin_router
 
 
 @asynccontextmanager
@@ -55,6 +57,7 @@ app = FastAPI(
 # Exception handlers
 app.add_exception_handler(APIError, api_error_handler)
 app.add_exception_handler(RequestValidationError, validation_error_handler)
+app.add_exception_handler(psycopg.DataError, data_error_handler)
 app.add_exception_handler(Exception, unhandled_exception_handler)
 
 # CORS Middleware

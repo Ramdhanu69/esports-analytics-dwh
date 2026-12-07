@@ -44,16 +44,13 @@ export default function AppLayout({ children }: AppLayoutProps) {
   const {
     selectedGameId,
     setSelectedGameId,
-    dateRange,
-    setDateRange,
-    region,
-    setRegion,
     availableGames,
   } = useGlobalScope();
 
+  const [openAlerts, setOpenAlerts] = useState<number | null>(null);
   const [metadata, setMetadata] = useState<{ data_origin: string; refreshed_at: string }>({
     data_origin: "SYNTHETIC_DEMO",
-    refreshed_at: new Date().toISOString(),
+    refreshed_at: "",
   });
 
   useEffect(() => {
@@ -64,7 +61,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
         if (res.meta) {
           setMetadata({
             data_origin: res.meta.data_origin || "SYNTHETIC_DEMO",
-            refreshed_at: res.meta.refreshed_at || new Date().toISOString(),
+            refreshed_at: res.meta.refreshed_at || "",
           });
         }
       })
@@ -74,6 +71,13 @@ export default function AppLayout({ children }: AppLayoutProps) {
         }
       });
   }, [pathname, router]);
+
+  useEffect(() => {
+    if (!user) return;
+    apiFetch<{ data: { total: number } }>("/alerts?status=PENDING&page_size=1")
+      .then((res) => setOpenAlerts(res.data.total))
+      .catch(() => {});
+  }, [user, pathname]);
 
   // Global Ctrl+K / Cmd+K search shortcut listener
   useEffect(() => {
@@ -108,15 +112,15 @@ export default function AppLayout({ children }: AppLayoutProps) {
       setSearchLoading(true);
       try {
         const [playersRes, teamsRes] = await Promise.all([
-          apiFetch<{ data: any[] }>(`/players?search=${encodeURIComponent(searchQuery.trim())}`),
+          apiFetch<{ data: { items: any[] } }>(`/players?page_size=10&search=${encodeURIComponent(searchQuery.trim())}`),
           apiFetch<{ data: any[] }>("/teams"),
         ]);
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
         const filteredTeams = (teamsRes.data || []).filter((t: any) =>
           t.team_name.toLowerCase().includes(q)
         );
         setSearchResults({
-          players: playersRes.data || [],
+          players: playersRes.data.items || [],
           teams: filteredTeams.slice(0, 5),
         });
       } catch (err) {
@@ -164,7 +168,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
     {
       category: "INVESTIGATION",
       items: [
-        { label: "Integrity Alerts", href: "/integrity", icon: IntegrityIcon, badge: "337" },
+        { label: "Integrity Alerts", href: "/integrity", icon: IntegrityIcon, badge: openAlerts === null ? undefined : String(openAlerts) },
       ],
     },
     {
@@ -185,11 +189,9 @@ export default function AppLayout({ children }: AppLayoutProps) {
     },
   ];
 
-  const formattedTime = new Date(metadata.refreshed_at).toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZoneName: "short",
-  });
+  const formattedTime = metadata.refreshed_at
+    ? new Date(metadata.refreshed_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+    : "";
 
   return (
     <div className="flex h-screen overflow-hidden bg-canvas text-foreground antialiased selection:bg-teal selection:text-canvas">
@@ -369,37 +371,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
                 ))}
               </select>
             </div>
-
-            {/* Date Range Selector */}
-            <div className="hidden md:flex items-center space-x-1 rounded-control border border-border bg-surface p-0.5 text-[11px] font-semibold">
-              {["7D", "30D", "90D", "1Y", "ALL"].map((rng) => (
-                <button
-                  key={rng}
-                  onClick={() => setDateRange(rng)}
-                  className={`rounded-control px-2 py-0.5 transition-colors ${
-                    dateRange === rng ? "bg-teal/20 text-teal font-bold" : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {rng}
-                </button>
-              ))}
-            </div>
-
-            {/* Region Selector */}
-            <div className="hidden lg:flex items-center space-x-1.5 rounded-control border border-border bg-surface px-2 py-1 text-xs">
-              <span className="text-[10px] font-bold text-muted uppercase">Region:</span>
-              <select
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
-                aria-label="Select Region Scope"
-              >
-                <option value="Global" className="bg-surface text-foreground">Global</option>
-                <option value="North America" className="bg-surface text-foreground">North America</option>
-                <option value="Europe" className="bg-surface text-foreground">Europe</option>
-                <option value="Asia Pacific" className="bg-surface text-foreground">Asia Pacific</option>
-              </select>
-            </div>
           </div>
 
           {/* Quick Search & User Actions */}
@@ -497,8 +468,8 @@ export default function AppLayout({ children }: AppLayoutProps) {
                         className="flex items-center justify-between rounded-control px-2.5 py-1.5 text-xs hover:bg-hover hover:text-teal transition-colors"
                       >
                         <div className="flex items-center space-x-2">
-                          <span className="font-semibold text-foreground">{p.gamer_tag}</span>
-                          <span className="text-[11px] text-muted">({p.role || "Player"})</span>
+                          <span className="font-semibold text-foreground">{p.handle}</span>
+                          <span className="text-[11px] text-muted">({p.primary_role || "Player"})</span>
                         </div>
                         <span className="font-mono text-[10px] text-muted">#{p.player_key}</span>
                       </Link>
@@ -516,7 +487,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
                     {searchResults.teams.map((t) => (
                       <Link
                         key={t.team_key}
-                        href="/teams"
+                        href={`/teams/compare?team_a=${t.team_key}`}
                         onClick={() => setSearchModalOpen(false)}
                         className="flex items-center justify-between rounded-control px-2.5 py-1.5 text-xs hover:bg-hover hover:text-teal transition-colors"
                       >

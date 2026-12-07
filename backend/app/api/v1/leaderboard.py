@@ -4,9 +4,9 @@ Leaderboard analytics router matching physical materialized view schema.
 from typing import Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query, execute_scalar
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context
-from backend.app.models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
+from ...core.db import execute_one, execute_query, execute_scalar
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context
+from ...models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Leaderboard"])
 
@@ -54,7 +54,7 @@ def get_leaderboard(
         conditions.append("f.match_ts >= %s::timestamp")
         params.append(from_date)
     if to_date:
-        conditions.append("f.match_ts <= %s::timestamp")
+        conditions.append("f.match_ts < (%s::date + 1)")
         params.append(to_date)
     if role:
         conditions.append("p.role ILIKE %s")

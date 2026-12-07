@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/AppLayout";
 import { apiFetch } from "@/lib/api";
+import { useGlobalScope } from "@/context/GlobalScopeContext";
 
 interface OverviewData {
   total_matches: number;
@@ -25,7 +26,9 @@ interface OverviewData {
 export default function OverviewPage() {
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [gameFilter, setGameFilter] = useState<string>("");
+  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
+  const gameFilter = selectedGameId ? String(selectedGameId) : "";
+  const setGameFilter = (value: string) => setSelectedGameId(value ? Number(value) : null);
 
   useEffect(() => {
     setLoading(true);
@@ -54,9 +57,9 @@ export default function OverviewPage() {
               className="rounded border border-hairline bg-surface px-3 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
             >
               <option value="">All Games</option>
-              <option value="1">Counter-Strike 2</option>
-              <option value="2">Valorant</option>
-              <option value="3">Apex Legends</option>
+              {availableGames.map((g) => (
+                <option key={g.game_key} value={g.game_key}>{g.game_name}</option>
+              ))}
             </select>
           </div>
         </div>

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/AppLayout";
 import { apiFetch, PaginatedResult } from "@/lib/api";
+import { useGlobalScope } from "@/context/GlobalScopeContext";
 
 interface LeaderboardEntry {
   rank: number;
@@ -25,11 +26,18 @@ interface LeaderboardEntry {
 export default function LeaderboardsPage() {
   const [data, setData] = useState<PaginatedResult<LeaderboardEntry> | null>(null);
   const [loading, setLoading] = useState(true);
-  const [gameId, setGameId] = useState("");
+  const [page, setPage] = useState(1);
+  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
+  const gameId = selectedGameId ? String(selectedGameId) : "";
+  const setGameId = (value: string) => setSelectedGameId(value ? Number(value) : null);
+
+  // The game can also change from the header, so go back to page 1 here
+  useEffect(() => {
+    setPage(1);
+  }, [selectedGameId]);
   const [role, setRole] = useState("");
   const [tier, setTier] = useState("");
   const [sortBy, setSortBy] = useState("rank_points");
-  const [page, setPage] = useState(1);
 
   const fetchLeaderboard = () => {
     setLoading(true);
@@ -86,9 +94,9 @@ export default function LeaderboardsPage() {
               className="rounded border border-hairline bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
             >
               <option value="">All Games</option>
-              <option value="1">Counter-Strike 2</option>
-              <option value="2">Valorant</option>
-              <option value="3">Apex Legends</option>
+              {availableGames.map((g) => (
+                <option key={g.game_key} value={g.game_key}>{g.game_name}</option>
+              ))}
             </select>
           </div>
 

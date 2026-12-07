@@ -4,16 +4,16 @@ Statistical integrity alert triage and review router matching physical schema.
 from typing import Optional
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
-from backend.app.core.db import execute_one, execute_query, execute_scalar, execute_write
-from backend.app.core.deps import UserPrincipal, get_current_user, get_metadata_context, require_role, verify_csrf
-from backend.app.core.errors import NotFoundError, ValidationError
-from backend.app.models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
+from ...core.db import execute_one, execute_query, execute_scalar, execute_write
+from ...core.deps import UserPrincipal, get_current_user, get_metadata_context, require_role, verify_csrf
+from ...core.errors import NotFoundError, ValidationError
+from ...models.common import MetaEnvelope, PaginatedData, ResponseEnvelope
 
 router = APIRouter(prefix="", tags=["Analytics - Integrity Alerts"])
 
 
 class ReviewAlertRequest(BaseModel):
-    decision: str = Field(..., description="DISMISSED, CONFIRMED, ESCALATED, or REVIEWED_NO_CONCLUSION")
+    decision: str = Field(..., pattern="^[A-Z_]{3,30}$", description="DISMISSED, CONFIRMED_FLAG, ESCALATED, REVIEWED_BENIGN or REVIEWED_NO_CONCLUSION")
     note: str = Field(..., min_length=3, max_length=500, description="Reviewer reasoning note")
 
 
@@ -55,7 +55,7 @@ def list_alerts(
             a.game_key, g.game_name,
             a.reason_code AS anomaly_type,
             ROUND(a.hs_ratio, 4) AS metric_value,
-            a.rating AS threshold_value,
+            a.rating AS match_rating,
             CASE WHEN a.reviewed THEN 'REVIEWED' ELSE 'PENDING' END AS status,
             a.detected_at AS logged_at,
             a.reviewed_at,
@@ -97,7 +97,7 @@ def get_alert_detail(
             a.game_key, g.game_name,
             a.reason_code AS anomaly_type, a.reason,
             ROUND(a.hs_ratio, 4) AS metric_value,
-            a.rating AS threshold_value,
+            a.rating AS match_rating,
             CASE WHEN a.reviewed THEN 'REVIEWED' ELSE 'PENDING' END AS status,
             a.detected_at AS logged_at,
             a.reviewed_at,
@@ -106,7 +106,7 @@ def get_alert_detail(
         FROM suspicious_activity_log a
         JOIN dim_player p ON a.player_key = p.player_key
         JOIN dim_game g ON a.game_key = g.game_key
-        JOIN fact_match m ON a.match_id = m.match_id
+        JOIN fact_match m ON a.match_id = m.match_id AND a.match_ts = m.match_ts
         JOIN dim_map mp ON m.map_key = mp.map_key
         JOIN dim_tournament tr ON m.tournament_key = tr.tournament_key
         WHERE a.alert_id = %s
@@ -144,31 +144,11 @@ def review_alert(
     if not alert:
         raise NotFoundError(f"Alert with ID {id} not found.")
 
-    notes_with_decision = f"[{body.decision}] {body.note}"
-
-    # Use procedure sp_review_alert(alert_id, reviewed_by, action, notes)
-    try:
-        execute_write(
-            "CALL sp_review_alert(%s, %s, %s, %s)",
-            (id, current_user.username, body.decision, notes_with_decision)
-        )
-    except Exception:
-        # Fallback to direct update if procedure parameter types vary
-        execute_write(
-            """
-            UPDATE suspicious_activity_log
-            SET reviewed = TRUE, reviewed_at = clock_timestamp(), review_note = %s
-            WHERE alert_id = %s
-            """,
-            (notes_with_decision, id)
-        )
-        execute_write(
-            """
-            INSERT INTO alert_review_audit (alert_id, action, old_reviewed, new_reviewed, note, actor)
-            VALUES (%s, %s, %s, TRUE, %s, %s)
-            """,
-            (id, body.decision, alert["reviewed"], body.note, current_user.username)
-        )
+    # Updates the alert and writes alert_review_audit atomically
+    execute_write(
+        "CALL sp_review_alert(%s, %s, %s, %s)",
+        (id, current_user.username, body.decision, body.note)
+    )
 
     # Operational audit log
     import json

@@ -7,9 +7,9 @@ import json
 from typing import Generator, Optional
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import StreamingResponse
-from backend.app.core.db import execute_write, get_dict_cursor
-from backend.app.core.deps import UserPrincipal, require_role
-from backend.app.core.errors import NotFoundError, ValidationError
+from ...core.db import execute_write, get_dict_cursor
+from ...core.deps import UserPrincipal, require_role
+from ...core.errors import NotFoundError, ValidationError
 
 router = APIRouter(prefix="", tags=["Analytics - Exports"])
 

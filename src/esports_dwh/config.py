@@ -6,6 +6,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     # Database Settings
+    # When set, DATABASE_URL wins over the DB_* settings (the test database always uses DB_*)
+    database_url: str = Field(default="", alias="DATABASE_URL")
     db_host: str = Field(default="127.0.0.1", alias="DB_HOST")
     db_port: int = Field(default=5432, alias="DB_PORT")
     db_user: str = Field(default="postgres", alias="DB_USER")
@@ -37,6 +39,8 @@ class Settings(BaseSettings):
 
     @property
     def postgres_dsn(self) -> str:
+        if self.database_url:
+            return self.database_url
         pwd = f":{self.db_password}" if self.db_password else ""
         return f"postgresql://{self.db_user}{pwd}@{self.db_host}:{self.db_port}/{self.db_name}"
 
