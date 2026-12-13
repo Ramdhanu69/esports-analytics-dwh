@@ -33,6 +33,7 @@ import {
 export const ALERTS_CHANGED_EVENT = "alerts:changed";
 
 const ALERT_POLL_MS = 60_000;
+const NAV_ID = "main-nav";
 
 const ROLE_RANK: Record<string, number> = { viewer: 0, analyst: 1, reviewer: 2, admin: 3 };
 
@@ -134,7 +135,6 @@ interface SearchResults {
 
 function Shell({ pathname, children }: { pathname: string; children: React.ReactNode }) {
   const router = useRouter();
-  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
 
   const [user, setUser] = useState<UserSession | null>(null);
   const [meta, setMeta] = useState<{ data_origin: string; refreshed_at: string }>({ data_origin: "", refreshed_at: "" });
@@ -144,6 +144,16 @@ function Shell({ pathname, children }: { pathname: string; children: React.React
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [modKey, setModKey] = useState("Ctrl");
+  const navButtonRef = useRef<HTMLButtonElement>(null);
+  const navWasOpen = useRef(false);
+
+  // Closing the mobile nav while focus is inside it returns focus to the button that opened it
+  useEffect(() => {
+    if (navWasOpen.current && !navOpen && document.getElementById(NAV_ID)?.contains(document.activeElement)) {
+      navButtonRef.current?.focus();
+    }
+    navWasOpen.current = navOpen;
+  }, [navOpen]);
 
   // Session: once per shell mount; the shell stays mounted while pages change
   useEffect(() => {
@@ -250,27 +260,18 @@ function Shell({ pathname, children }: { pathname: string; children: React.React
       <div className="md:pl-rail">
         <header className="sticky top-0 z-30 flex h-topbar items-center gap-3 border-b border-line bg-canvas px-4 md:px-6">
           <button
+            ref={navButtonRef}
             type="button"
             onClick={() => setNavOpen(true)}
             className="-ml-1 inline-flex h-8 w-8 items-center justify-center rounded-control text-fg-2 transition-colors duration-fast ease-standard hover:bg-raised hover:text-fg md:hidden"
             aria-label="Open navigation"
+            aria-expanded={navOpen}
+            aria-controls={NAV_ID}
           >
             <MenuIcon />
           </button>
 
-          <Select
-            label="Game"
-            value={selectedGameId ?? ""}
-            onChange={(e) => setSelectedGameId(e.target.value ? Number(e.target.value) : null)}
-            className="hidden w-44 sm:flex"
-          >
-            <option value="">All games</option>
-            {availableGames.map((g) => (
-              <option key={g.game_key} value={g.game_key}>
-                {g.game_name}
-              </option>
-            ))}
-          </Select>
+          <GameSelect className="hidden w-44 sm:flex" />
 
           <button
             type="button"
@@ -331,8 +332,13 @@ function Sidebar({
   onClose: () => void;
 }) {
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [marker, setMarker] = useState<{ top: number; height: number } | null>(null);
   const [markerMoves, setMarkerMoves] = useState(false);
+
+  useEffect(() => {
+    if (open) closeRef.current?.focus();
+  }, [open]);
 
   const groups = NAV.map((g) => ({ ...g, items: g.items.filter((item) => canSee(item, role)) })).filter(
     (g) => g.items.length > 0,
@@ -358,8 +364,10 @@ function Sidebar({
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-50 flex w-rail flex-col border-r border-line bg-canvas transition-transform duration-base ease-standard md:translate-x-0 ${
-        open ? "translate-x-0" : "-translate-x-full"
+      id={NAV_ID}
+      // Visibility waits for the slide only when closing, so the drawer can take focus as soon as it opens
+      className={`fixed inset-y-0 left-0 z-50 flex w-rail flex-col border-r border-line bg-canvas duration-base ease-standard md:visible md:translate-x-0 ${
+        open ? "visible translate-x-0 transition-transform" : "invisible -translate-x-full transition-[transform,visibility]"
       }`}
       aria-label="Main"
     >
@@ -368,6 +376,7 @@ function Sidebar({
           MATCH<span className="text-signal">/</span>INTEL
         </Link>
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           className="inline-flex h-8 w-8 items-center justify-center rounded-control text-fg-2 hover:bg-raised hover:text-fg md:hidden"
@@ -376,6 +385,9 @@ function Sidebar({
           <XIcon />
         </button>
       </div>
+
+      {/* The top bar has no room for the game filter on phones, so it moves here */}
+      <GameSelect showLabel className="px-5 pb-3 sm:hidden" />
 
       <nav className="relative flex-1 overflow-y-auto px-3 pb-4 pt-2">
         {marker && (
@@ -431,6 +443,27 @@ function Sidebar({
         </div>
       )}
     </aside>
+  );
+}
+
+/** The global game filter: in the top bar on wider screens, in the nav drawer on phones */
+function GameSelect({ className, showLabel = false }: { className: string; showLabel?: boolean }) {
+  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
+  return (
+    <Select
+      label="Game"
+      showLabel={showLabel}
+      value={selectedGameId ?? ""}
+      onChange={(e) => setSelectedGameId(e.target.value ? Number(e.target.value) : null)}
+      className={className}
+    >
+      <option value="">All games</option>
+      {availableGames.map((g) => (
+        <option key={g.game_key} value={g.game_key}>
+          {g.game_name}
+        </option>
+      ))}
+    </Select>
   );
 }
 
