@@ -3,6 +3,17 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { buttonClass } from "@/components/ui/controls";
+
+const DEMO_ACCOUNTS = [
+  { role: "Admin", username: "admin_demo" },
+  { role: "Reviewer", username: "reviewer_demo" },
+  { role: "Analyst", username: "analyst_demo" },
+  { role: "Viewer", username: "viewer_demo" },
+];
+
+const field =
+  "mt-1.5 block h-10 w-full rounded-control border border-line bg-raised px-3 text-[14px] text-fg placeholder:text-fg-3 transition-[border-color] duration-fast ease-standard hover:border-line-strong";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,115 +26,94 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
     setLoading(true);
-
     try {
       await apiFetch("/auth/login", {
         method: "POST",
         body: JSON.stringify({ username: username.trim(), password }),
       });
       router.push("/");
-    } catch (err: any) {
-      setError(err.message || "Invalid credentials. Please verify your username and password.");
-    } finally {
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Check your username and password, then try again");
       setLoading(false);
     }
   };
 
-  const fillCredentials = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-  };
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8 rounded-lg border border-hairline bg-surface p-8 shadow-xl">
-        <div className="text-center">
-          <h1 className="text-3xl font-extrabold tracking-wider text-teal-accent">MATCH/INTEL</h1>
-          <p className="mt-2 text-sm text-muted">Tactical Intelligence for Esports — Single-Organization Release</p>
-        </div>
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <header className="flex h-topbar items-center px-6">
+        <span className="text-[15px] font-semibold text-fg">
+          MATCH<span className="text-signal">/</span>INTEL
+        </span>
+      </header>
 
-        {error && (
-          <div className="rounded-md border border-coral-alert/30 bg-coral-alert/10 p-3 text-sm text-coral-alert">
-            {error}
+      <main className="flex flex-1 items-center justify-center px-4 pb-24">
+        <div className="route-enter w-full max-w-[360px]">
+          <div>
+            <h1 className="text-title font-medium text-fg">Sign in</h1>
+            <p className="mt-1 text-[14px] text-fg-2">Player rankings, form, team comparisons and integrity alerts for esports matches</p>
           </div>
-        )}
 
-        <form className="mt-8 space-y-6" onSubmit={handleLogin}>
-          <div className="space-y-4 rounded-md">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
-                Username
-              </label>
+          <form className="mt-8 space-y-4" onSubmit={handleLogin}>
+            <label className="block">
+              <span className="text-[13px] text-fg-2">Username</span>
               <input
                 type="text"
                 required
+                autoComplete="username"
+                autoFocus
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="mt-1 block w-full rounded border border-hairline bg-background px-3 py-2 text-sm text-foreground focus:border-teal-accent focus:outline-none"
-                placeholder="Enter username"
+                className={field}
               />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
-                Password
-              </label>
+            </label>
+            <label className="block">
+              <span className="text-[13px] text-fg-2">Password</span>
               <input
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded border border-hairline bg-background px-3 py-2 text-sm text-foreground focus:border-teal-accent focus:outline-none"
-                placeholder="••••••••••••"
+                aria-describedby={error ? "login-error" : undefined}
+                className={field}
               />
+            </label>
+
+            {error && (
+              <p id="login-error" role="alert" className="text-[13px] text-neg">
+                {error}
+              </p>
+            )}
+
+            <button type="submit" disabled={loading} className={buttonClass("primary", "md", "!h-10 w-full !text-[14px]")}>
+              {loading ? "Signing in" : "Sign in"}
+            </button>
+          </form>
+
+          {/* Local demo only: these passwords are public, so never enable this on a live site */}
+          {process.env.NEXT_PUBLIC_SHOW_DEMO_LOGINS === "true" && (
+            <div className="mt-8 border-t border-line pt-6">
+              <p className="text-[13px] text-fg-3">Demo accounts</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {DEMO_ACCOUNTS.map((a) => (
+                  <button
+                    key={a.username}
+                    type="button"
+                    onClick={() => {
+                      setUsername(a.username);
+                      setPassword("DemoSecurePass2026!");
+                    }}
+                    className="rounded-control border border-line bg-raised px-3 py-2 text-left transition-colors duration-fast ease-standard hover:border-line-strong hover:bg-hover"
+                  >
+                    <span className="block text-[13px] text-fg">{a.role}</span>
+                    <span className="block text-[12px] text-fg-3">{a.username}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex w-full justify-center rounded bg-teal-accent px-4 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-teal-hover focus:outline-none disabled:opacity-50"
-          >
-            {loading ? "Authenticating..." : "Access Tactical Workstation"}
-          </button>
-        </form>
-
-        {/* Local demo only: these passwords are public, so never enable this on a live site */}
-        {process.env.NEXT_PUBLIC_SHOW_DEMO_LOGINS === "true" && (
-        <div className="border-t border-hairline pt-6">
-          <p className="text-xs font-medium text-muted mb-2">Test Environment Quick-Fill:</p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <button
-              onClick={() => fillCredentials("admin_demo", "DemoSecurePass2026!")}
-              className="rounded border border-hairline bg-background px-2 py-1.5 text-left text-muted hover:border-teal-accent hover:text-foreground transition-colors"
-            >
-              <span className="font-semibold text-teal-accent block">Administrator</span>
-              admin_demo
-            </button>
-            <button
-              onClick={() => fillCredentials("reviewer_demo", "DemoSecurePass2026!")}
-              className="rounded border border-hairline bg-background px-2 py-1.5 text-left text-muted hover:border-teal-accent hover:text-foreground transition-colors"
-            >
-              <span className="font-semibold text-amber-warning block">Reviewer</span>
-              reviewer_demo
-            </button>
-            <button
-              onClick={() => fillCredentials("analyst_demo", "DemoSecurePass2026!")}
-              className="rounded border border-hairline bg-background px-2 py-1.5 text-left text-muted hover:border-teal-accent hover:text-foreground transition-colors"
-            >
-              <span className="font-semibold text-foreground block">Analyst</span>
-              analyst_demo
-            </button>
-            <button
-              onClick={() => fillCredentials("viewer_demo", "DemoSecurePass2026!")}
-              className="rounded border border-hairline bg-background px-2 py-1.5 text-left text-muted hover:border-teal-accent hover:text-foreground transition-colors"
-            >
-              <span className="font-semibold text-muted block">Viewer</span>
-              viewer_demo
-            </button>
-          </div>
+          )}
         </div>
-        )}
-      </div>
+      </main>
     </div>
   );
 }
