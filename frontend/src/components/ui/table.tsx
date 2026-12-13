@@ -8,7 +8,8 @@ import { fmtInt } from "@/lib/format";
  * density setting shortens. Numbers align right in Barlow with tabular figures.
  */
 export const table = {
-  wrap: "overflow-x-auto",
+  // relative: keeps absolutely positioned sr-only labels inside the scroll area on narrow screens
+  wrap: "relative overflow-x-auto",
   table: "w-full border-collapse text-left text-[13px]",
   headRow: "border-b border-line",
   th: "h-9 whitespace-nowrap px-4 text-[12px] font-normal text-fg-3 first:pl-5 last:pr-5",
