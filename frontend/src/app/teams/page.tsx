@@ -1,133 +1,127 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import { apiFetch } from "@/lib/api";
-import { SearchIcon, ChevronRightIcon, ArrowRightIcon } from "@/components/icons";
+import { useApi } from "@/lib/useApi";
+import { fmtInt } from "@/lib/format";
+import { FilterBar, PageHeader, Panel } from "@/components/ui/layout";
+import { Select, TextInput, buttonClass } from "@/components/ui/controls";
+import { EmptyState, ErrorState } from "@/components/ui/states";
+import { table, TableSkeleton } from "@/components/ui/table";
+import { SearchIcon, SwapIcon } from "@/components/icons";
 
 interface TeamEntry {
   team_key: number;
   team_name: string;
-  country: string;
-  region: string;
-  founded_year: number;
+  country: string | null;
+  region: string | null;
+  founded_year: number | null;
 }
 
 export default function TeamsDirectoryPage() {
-  const [teams, setTeams] = useState<TeamEntry[]>([]);
-  const [search, setSearch] = useState<string>("");
-  const [regionFilter, setRegionFilter] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(true);
+  const teams = useApi<TeamEntry[]>("/teams");
+  const [search, setSearch] = useState("");
+  const [region, setRegion] = useState("");
 
-  useEffect(() => {
-    setLoading(true);
-    apiFetch<{ data: TeamEntry[] }>("/teams")
-      .then((res) => setTeams(res.data || []))
-      .catch((err) => console.error("Error loading teams:", err))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const filteredTeams = teams.filter((t) => {
-    const matchesSearch = t.team_name.toLowerCase().includes(search.toLowerCase()) ||
-      t.country?.toLowerCase().includes(search.toLowerCase());
-    const matchesRegion = !regionFilter || t.region === regionFilter;
-    return matchesSearch && matchesRegion;
-  });
-
-  const uniqueRegions = Array.from(new Set(teams.map((t) => t.region).filter(Boolean)));
+  const all = useMemo(() => teams.data ?? [], [teams.data]);
+  const regions = useMemo(() => Array.from(new Set(all.map((t) => t.region).filter(Boolean) as string[])).sort(), [all]);
+  const q = search.trim().toLowerCase();
+  const shown = all.filter(
+    (t) =>
+      (!q || t.team_name.toLowerCase().includes(q) || (t.country ?? "").toLowerCase().includes(q)) &&
+      (!region || t.region === region),
+  );
 
   return (
-    <AppLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Franchise &amp; Teams Directory</h1>
-            <p className="text-sm text-muted">
-              Professional esports organizations across conformed warehouse dimensions
-            </p>
-          </div>
-          <Link
-            href="/teams/compare"
-            className="flex items-center space-x-2 rounded bg-teal-accent px-4 py-2 text-xs font-bold text-canvas hover:bg-teal-accent/90 transition-colors self-start sm:self-auto"
-          >
-            <span>Tactical Head-to-Head Compare</span>
-            <ArrowRightIcon className="h-4 w-4" />
+    <div className="route-enter space-y-6">
+      <PageHeader
+        title="Teams"
+        description={teams.data ? `${fmtInt(all.length)} teams across ${fmtInt(regions.length)} regions` : "Every team in the dataset"}
+        actions={
+          <Link href="/teams/compare" className={buttonClass("primary")}>
+            <SwapIcon size={14} />
+            Compare teams
           </Link>
-        </div>
+        }
+      />
 
-        {/* Filter Bar */}
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-hairline bg-surface p-4">
-          <div className="relative flex-1 min-w-[200px]">
-            <SearchIcon className="absolute left-3 top-2.5 h-4 w-4 text-muted" />
-            <input
-              type="text"
-              placeholder="Search team or country..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded border border-hairline bg-background pl-9 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted focus:border-teal-accent focus:outline-none"
-            />
+      <FilterBar>
+        <TextInput
+          label="Search teams"
+          placeholder="Team or country"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          icon={<SearchIcon size={14} />}
+          className="w-full sm:w-72"
+        />
+        <Select label="Region" value={region} onChange={(e) => setRegion(e.target.value)} className="w-44">
+          <option value="">All regions</option>
+          {regions.map((r) => (
+            <option key={r} value={r}>
+              {r}
+            </option>
+          ))}
+        </Select>
+        {(search || region) && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setRegion("");
+            }}
+            className={buttonClass("ghost")}
+          >
+            Reset filters
+          </button>
+        )}
+      </FilterBar>
+
+      <Panel bodyClassName="p-0">
+        {teams.error && !teams.data ? (
+          <ErrorState what="teams" message={teams.error} onRetry={teams.retry} className="px-5" />
+        ) : teams.initialLoading ? (
+          <TableSkeleton rows={10} cols={5} />
+        ) : !shown.length ? (
+          <EmptyState title="No teams match these filters" className="px-5">
+            Try another name or country, or choose All regions.
+          </EmptyState>
+        ) : (
+          <div className={table.wrap}>
+            <table className={table.table}>
+              <thead>
+                <tr className={table.headRow}>
+                  <th className={table.th}>Team</th>
+                  <th className={table.th}>Region</th>
+                  <th className={table.th}>Country</th>
+                  <th className={table.thNum}>Founded</th>
+                  <th className={table.th}>
+                    <span className="sr-only">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((t) => (
+                  <tr key={t.team_key} className={table.row}>
+                    <td className={table.tdMain}>{t.team_name}</td>
+                    <td className={table.td}>{t.region ?? "—"}</td>
+                    <td className={table.td}>{t.country ?? "—"}</td>
+                    <td className={`${table.num} text-fg-2`}>{t.founded_year ?? "—"}</td>
+                    <td className={`${table.td} w-32 text-right`}>
+                      <Link
+                        href={`/teams/compare?team_a=${t.team_key}`}
+                        className={buttonClass("ghost", "sm")}
+                        aria-label={`Compare ${t.team_name} with another team`}
+                      >
+                        Compare
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-semibold text-muted">Region:</label>
-            <select
-              value={regionFilter}
-              onChange={(e) => setRegionFilter(e.target.value)}
-              className="rounded border border-hairline bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
-            >
-              <option value="">All Regions</option>
-              {uniqueRegions.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Teams Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {loading ? (
-            <div className="col-span-full py-12 text-center text-xs text-muted">
-              Loading teams...
-            </div>
-          ) : filteredTeams.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-xs text-muted">
-              No teams match your search criteria.
-            </div>
-          ) : (
-            filteredTeams.map((team) => (
-              <div
-                key={team.team_key}
-                className="rounded-lg border border-hairline bg-surface p-5 hover:border-hairlineStrong transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded bg-surfaceElevated border border-hairline px-2 py-0.5 text-[10px] font-mono text-muted uppercase">
-                      {team.region || "Global"}
-                    </span>
-                    <span className="text-[11px] font-mono text-muted">Est. {team.founded_year || "2020"}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground mt-2">{team.team_name}</h3>
-                  <p className="text-xs text-muted mt-0.5">Country: {team.country || "International"}</p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-hairline flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-teal-accent">#T-{String(team.team_key).padStart(3, "0")}</span>
-                  <Link
-                    href={`/teams/compare?team_a=${team.team_key}`}
-                    className="rounded border border-hairline bg-surfaceElevated px-3 py-1 text-xs font-semibold text-foreground hover:border-teal-accent hover:text-teal-accent transition-colors"
-                  >
-                    Compare →
-                  </Link>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-    </AppLayout>
+        )}
+      </Panel>
+    </div>
   );
 }
