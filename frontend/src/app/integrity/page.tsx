@@ -1,290 +1,415 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
 import { apiFetch, PaginatedResult } from "@/lib/api";
-import { AlertTriangleIcon, CheckCircleIcon, ShieldIcon } from "@/components/icons";
+import { useApi } from "@/lib/useApi";
+import { useGlobalScope } from "@/context/GlobalScopeContext";
+import { ALERTS_CHANGED_EVENT, hasRole, useSession } from "@/components/AppLayout";
+import { fmtDate, fmtDec, fmtInt, fmtPct } from "@/lib/format";
+import { FilterBar, PageHeader, Panel } from "@/components/ui/layout";
+import { Segmented } from "@/components/ui/Segmented";
+import { Tag, buttonClass } from "@/components/ui/controls";
+import { EmptyState, ErrorState } from "@/components/ui/states";
+import { Pagination, table, TableSkeleton } from "@/components/ui/table";
+import { useToast } from "@/components/ui/Toast";
+import { InfoIcon, XIcon } from "@/components/icons";
+
+interface Alert {
+  anomaly_id: number;
+  match_id: number;
+  player_key: number;
+  handle: string;
+  game_name?: string;
+  anomaly_type: string;
+  metric_value: number | string;
+  match_rating: number | string;
+  status: "PENDING" | "REVIEWED";
+  logged_at: string | null;
+  reviewer_notes: string | null;
+}
+
+type StatusFilter = "PENDING" | "REVIEWED" | "";
+
+const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: "PENDING", label: "Waiting" },
+  { value: "REVIEWED", label: "Reviewed" },
+  { value: "", label: "All" },
+];
+
+const SIGNALS: Record<string, string> = {
+  HIGH_HEADSHOT_RATE: "High headshot rate",
+  EXTREME_RATING: "Extreme rating",
+};
+
+/** "HIGH_HEADSHOT_RATE,EXTREME_RATING" -> "High headshot rate, extreme rating" */
+function signalLabel(code: string): string {
+  const parts = code.split(",").map((c) => SIGNALS[c.trim()] ?? c.trim().toLowerCase().replace(/_/g, " "));
+  const text = parts.join(", ").toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** The API sends the headshot ratio as a fraction of kills */
+const headshotPct = (v: number | string) => fmtPct(Number(v) * 100, 0);
 
 export default function IntegrityAlertsPage() {
-  const [alerts, setAlerts] = useState<any[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>("PENDING");
-  const [selectedAlert, setSelectedAlert] = useState<any | null>(null);
-  const [decision, setDecision] = useState<string>("REVIEWED_NO_CONCLUSION");
-  const [note, setNote] = useState<string>("");
-  const [submitting, setSubmitting] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [page, setPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const session = useSession();
+  const canReview = hasRole(session, "reviewer");
+  const { selectedGameId, availableGames } = useGlobalScope();
+  const { toast, showToast } = useToast();
 
-  const fetchAlerts = () => {
-    setLoading(true);
-    const query = `?page=${page}${statusFilter ? `&status=${statusFilter}` : ""}`;
-    apiFetch<{ data: PaginatedResult<any> }>(`/alerts${query}`)
-      .then((res) => {
-        setAlerts(res.data.items || []);
-        setTotalPages(Math.max(1, res.data.total_pages));
-        setPage((current) => Math.min(current, Math.max(1, res.data.total_pages)));
-      })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  };
+  const [status, setStatus] = useState<StatusFilter>("PENDING");
+  const [page, setPage] = useState(1);
+  const [reviewing, setReviewing] = useState<Alert | null>(null);
+
+  const alerts = useApi<PaginatedResult<Alert>>(
+    `/alerts?page=${page}&page_size=25${status ? `&status=${status}` : ""}${selectedGameId ? `&game_id=${selectedGameId}` : ""}`,
+  );
 
   useEffect(() => {
-    fetchAlerts();
-  }, [statusFilter, page]);
+    setPage(1);
+  }, [status, selectedGameId]);
 
-  const handleReviewSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedAlert) return;
-    setSubmitting(true);
+  const gameName = availableGames.find((g) => g.game_key === selectedGameId)?.game_name;
+  const total = alerts.data?.total;
+  const heading =
+    total === undefined
+      ? "Statistical signals from match data, waiting for a person to look at them"
+      : status === "PENDING"
+        ? `${fmtInt(total)} alerts waiting for review${gameName ? ` in ${gameName}` : ""}`
+        : status === "REVIEWED"
+          ? `${fmtInt(total)} reviewed alerts${gameName ? ` in ${gameName}` : ""}`
+          : `${fmtInt(total)} alerts${gameName ? ` in ${gameName}` : ""}`;
 
-    try {
-      await apiFetch(`/alerts/${selectedAlert.anomaly_id}/review`, {
-        method: "POST",
-        body: JSON.stringify({ decision, note }),
-      });
-      setSelectedAlert(null);
+  // The reviewed row leaves the Waiting list, so focus moves on to the next row's Review button
+  const tableRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef<{ index: number; stale: PaginatedResult<Alert> | undefined } | null>(null);
+  useEffect(() => {
+    const pending = refocus.current;
+    if (!pending || alerts.busy || alerts.data === pending.stale) return;
+    refocus.current = null;
+    const buttons = tableRef.current?.querySelectorAll<HTMLButtonElement>("tbody button");
+    if (buttons?.length) buttons[Math.min(pending.index, buttons.length - 1)].focus();
+  }, [alerts.data, alerts.busy]);
+
+  const onReviewed = (alert: Alert) => {
+    refocus.current = {
+      index: Math.max(0, alerts.data?.items.findIndex((a) => a.anomaly_id === alert.anomaly_id) ?? 0),
+      stale: alerts.data,
+    };
+    setReviewing(null);
+    showToast(`Review saved for ${alert.handle}`);
+    window.dispatchEvent(new Event(ALERTS_CHANGED_EVENT));
+    alerts.retry();
+  };
+
+  return (
+    <>
+      {toast}
+      <ReviewDialog alert={reviewing} onClose={() => setReviewing(null)} onSaved={onReviewed} />
+
+      <div className="route-enter space-y-6">
+        <PageHeader title="Integrity alerts" description={heading} />
+
+        <p className="flex max-w-[72ch] items-start gap-2 text-[13px] leading-5 text-fg-2">
+          <InfoIcon size={16} className="mt-0.5 shrink-0 text-fg-3" />
+          <span>
+            An alert is raised when a player lands more than 75% headshots over at least 15 kills, or a match rating above 2.50.
+            These are statistical signals that show where to look, not proof of cheating.
+          </span>
+        </p>
+
+        <FilterBar>
+          <Segmented label="Status" options={STATUS_OPTIONS} value={status} onChange={setStatus} />
+        </FilterBar>
+
+        <Panel bodyClassName="p-0">
+          {alerts.error && !alerts.data ? (
+            <ErrorState what="alerts" message={alerts.error} onRetry={alerts.retry} className="px-5" />
+          ) : alerts.initialLoading ? (
+            <TableSkeleton rows={10} cols={7} />
+          ) : !alerts.data?.items.length ? (
+            <EmptyState
+              title={status === "PENDING" ? "Nothing waiting for review" : "No alerts here"}
+              className="px-5"
+            >
+              {status === "PENDING" ? "New alerts appear here when match data crosses a threshold." : "Choose another status to see more."}
+            </EmptyState>
+          ) : (
+            <>
+              <div ref={tableRef} className={`${table.wrap} transition-opacity duration-base ease-standard ${alerts.busy ? "opacity-50" : ""}`}>
+                <table className={table.table}>
+                  <thead>
+                    <tr className={table.headRow}>
+                      <th className={table.th}>Detected</th>
+                      <th className={table.th}>Player</th>
+                      <th className={table.th}>Game</th>
+                      <th className={table.th}>Signal</th>
+                      <th className={table.thNum}>Headshots</th>
+                      <th className={table.thNum}>Rating</th>
+                      <th className={table.th}>Status</th>
+                      <th className={table.th}>
+                        <span className="sr-only">Review</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {alerts.data.items.map((a) => (
+                      <tr key={a.anomaly_id} className={table.row}>
+                        <td className={table.td}>{fmtDate(a.logged_at)}</td>
+                        <td className={table.tdMain}>
+                          <Link href={`/players/${a.player_key}`} className="transition-colors duration-fast ease-standard hover:text-accent-ink">
+                            {a.handle}
+                          </Link>
+                        </td>
+                        <td className={table.td}>{a.game_name ?? "—"}</td>
+                        <td className={table.td}>{signalLabel(a.anomaly_type)}</td>
+                        <td className={table.tdNum}>{headshotPct(a.metric_value)}</td>
+                        <td className={table.tdNum}>{fmtDec(a.match_rating)}</td>
+                        <td className={table.td}>
+                          <Tag tone={a.status === "PENDING" ? "warn" : "neutral"}>{a.status === "PENDING" ? "Waiting" : "Reviewed"}</Tag>
+                        </td>
+                        <td className={`${table.td} w-40 text-right`}>
+                          {a.status === "PENDING" ? (
+                            canReview ? (
+                              <button type="button" onClick={() => setReviewing(a)} className={buttonClass("secondary", "sm")}>
+                                Review
+                              </button>
+                            ) : null
+                          ) : (
+                            <span className="block max-w-[160px] truncate text-[12px] text-fg-3" title={a.reviewer_notes ?? undefined}>
+                              {a.reviewer_notes || "No note"}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <Pagination
+                page={alerts.data.page}
+                totalPages={alerts.data.total_pages}
+                total={alerts.data.total}
+                noun="alerts"
+                onChange={setPage}
+              />
+            </>
+          )}
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+const DECISIONS = [
+  { value: "REVIEWED_NO_CONCLUSION", label: "No conclusion", hint: "Nothing found either way. Clears the alert for now." },
+  { value: "REVIEWED_BENIGN", label: "Benign", hint: "Explained by skill, role or setup." },
+  { value: "ESCALATED", label: "Escalate", hint: "Sends it to the integrity committee for a closer look." },
+] as const;
+
+const CLOSE_MS = 150;
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Centered dialog: pops in, keeps focus inside, returns it to the Review button, and shows errors inline */
+function ReviewDialog({
+  alert,
+  onClose,
+  onSaved,
+}: {
+  alert: Alert | null;
+  onClose: () => void;
+  onSaved: (alert: Alert) => void;
+}) {
+  const [last, setLast] = useState<Alert | null>(alert);
+  const shown = alert ?? last;
+  const closing = !alert;
+  const [decision, setDecision] = useState<string>(DECISIONS[0].value);
+  const [note, setNote] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    if (alert) {
+      setLast(alert);
+      setDecision(DECISIONS[0].value);
       setNote("");
-      setToastMessage(`Anomaly #${selectedAlert.anomaly_id} reviewed successfully.`);
-      setTimeout(() => setToastMessage(null), 3000);
-      fetchAlerts();
-    } catch (err: any) {
-      alert(`Review submission failed: ${err.message}`);
+      setError(null);
+      return;
+    }
+    const t = setTimeout(() => setLast(null), CLOSE_MS);
+    return () => clearTimeout(t);
+  }, [alert]);
+
+  const open = alert !== null;
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    panelRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+      } else if (e.key === "Tab" && panelRef.current) {
+        const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+          (el) => !(el instanceof HTMLInputElement && el.type === "radio" && !el.checked),
+        );
+        if (!items.length) return;
+        const first = items[0];
+        const lastItem = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          lastItem.focus();
+        } else if (!e.shiftKey && document.activeElement === lastItem) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
+  }, [open]);
+
+  if (!shown) return null;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (note.trim().length < 3) {
+      setError("Add a note of at least 3 characters explaining the decision");
+      noteRef.current?.focus();
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      await apiFetch(`/alerts/${shown.anomaly_id}/review`, {
+        method: "POST",
+        body: JSON.stringify({ decision, note: note.trim() }),
+      });
+      onSaved(shown);
+    } catch (err) {
+      setError(err instanceof Error ? `Couldn't save the review: ${err.message}` : "Couldn't save the review. Try again.");
     } finally {
-      setSubmitting(false);
+      setSaving(false);
     }
   };
 
   return (
-    <AppLayout>
-      {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 flex items-center space-x-2 rounded border border-teal-accent/40 bg-surfaceElevated px-4 py-2.5 text-xs font-semibold text-teal-accent shadow-2xl animate-fade-in">
-          <CheckCircleIcon className="h-4 w-4" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`absolute inset-0 bg-canvas/70 ${closing ? "animate-fade-out" : "animate-fade-in"}`}
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="review-title"
+        className={`relative w-full max-w-[520px] rounded-sheet border border-line-strong bg-panel ${
+          closing ? "animate-fade-out" : "animate-pop-in"
+        }`}
+      >
+        <header className="flex items-start justify-between gap-4 px-5 pt-5">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Statistical Integrity Investigation</h1>
-            <p className="text-sm text-muted">
-              Trigger-identified anomalies and mathematical outliers awaiting human adjudicator review
+            <h2 id="review-title" className="text-[16px] font-medium text-fg">
+              Review alert
+            </h2>
+            <p className="mt-0.5 text-[13px] text-fg-2">
+              {shown.handle}, {fmtDate(shown.logged_at)}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-control text-fg-2 transition-colors duration-fast ease-standard hover:bg-hover hover:text-fg"
+          >
+            <XIcon size={16} />
+          </button>
+        </header>
 
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-semibold text-muted">Status:</label>
-            <select
-              value={statusFilter}
-              onChange={(e) => {
-                setStatusFilter(e.target.value);
-                setPage(1);
-              }}
-              className="rounded border border-hairline bg-surface px-3 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
-            >
-              <option value="">All Alerts</option>
-              <option value="PENDING">Pending Review</option>
-              <option value="REVIEWED">Reviewed</option>
-            </select>
+        <dl className="mx-5 mt-4 grid grid-cols-3 gap-4 rounded-control border border-line bg-raised px-4 py-3 text-[13px]">
+          <div className="col-span-3 sm:col-span-1">
+            <dt className="text-[12px] text-fg-3">Signal</dt>
+            <dd className="mt-0.5 text-fg">{signalLabel(shown.anomaly_type)}</dd>
           </div>
-        </div>
-
-        {/* Disclaimer Banner */}
-        <div className="rounded-lg border border-amber-warning/30 bg-amber-warning/10 p-4 text-xs text-amber-warning flex items-start space-x-3">
-          <ShieldIcon className="h-5 w-5 flex-shrink-0 mt-0.5" />
           <div>
-            <strong>Statistical Anomaly Protocol:</strong> Signals shown are derived strictly from database statistical triggers
-            (e.g., extreme headshot clusters or statistical rating spikes). They represent anomalies requiring human context,
-            not conclusive proof of illicit software or match-fixing.
+            <dt className="text-[12px] text-fg-3">Headshots</dt>
+            <dd className="mt-0.5 font-num text-[16px] text-fg">{headshotPct(shown.metric_value)}</dd>
           </div>
-        </div>
+          <div>
+            <dt className="text-[12px] text-fg-3">Rating</dt>
+            <dd className="mt-0.5 font-num text-[16px] text-fg">{fmtDec(shown.match_rating)}</dd>
+          </div>
+        </dl>
 
-        {/* Alerts Table */}
-        <div className="rounded-lg border border-hairline bg-surface p-5 space-y-4">
-          <div className="overflow-x-auto rounded border border-hairline">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-surfaceElevated border-b border-hairline text-muted font-medium">
-                <tr>
-                  <th className="py-2.5 px-3">Alert ID</th>
-                  <th className="py-2.5 px-3">Timestamp</th>
-                  <th className="py-2.5 px-3">Player</th>
-                  <th className="py-2.5 px-3">Signal Type</th>
-                  <th className="py-2.5 px-3 text-right">Headshot Ratio</th>
-                  <th className="py-2.5 px-3 text-right">Match Rating</th>
-                  <th className="py-2.5 px-3 text-center">Status</th>
-                  <th className="py-2.5 px-3 text-center">Adjudication</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-hairline">
-                {loading ? (
-                  <tr>
-                    <td colSpan={8} className="py-10 text-center text-xs text-muted">
-                      Loading integrity alerts...
-                    </td>
-                  </tr>
-                ) : alerts.length === 0 ? (
-                  <tr>
-                    <td colSpan={8} className="py-10 text-center text-xs text-muted">
-                      No alerts match the selected status filter.
-                    </td>
-                  </tr>
-                ) : (
-                  alerts.map((a) => (
-                    <tr key={a.anomaly_id} className="hover:bg-surfaceElevated/60 transition-colors">
-                      <td className="py-2.5 px-3 font-mono font-bold text-teal-accent">
-                        #A-{String(a.anomaly_id).padStart(4, "0")}
-                      </td>
-                      <td className="py-2.5 px-3 font-mono text-muted">
-                        {a.logged_at ? new Date(a.logged_at).toLocaleDateString() : "—"}
-                      </td>
-                      <td className="py-2.5 px-3 font-semibold text-foreground">
-                        {a.handle}
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <span className="rounded bg-surfaceElevated border border-hairline px-2 py-0.5 text-[10px] text-foreground">
-                          {a.anomaly_type}
-                        </span>
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-coral-alert">
-                        {a.metric_value}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-muted">
-                        {a.match_rating}
-                      </td>
-                      <td className="py-2.5 px-3 text-center">
-                        <span
-                          className={`rounded px-2 py-0.5 text-[10px] font-bold ${
-                            a.status === "PENDING"
-                              ? "bg-amber-warning/20 text-amber-warning border border-amber-warning/30"
-                              : "bg-emerald-success/20 text-emerald-success border border-emerald-success/30"
-                          }`}
-                        >
-                          {a.status}
-                        </span>
-                      </td>
-                      <td className="py-2.5 px-3 text-center">
-                        {a.status === "PENDING" ? (
-                          <button
-                            onClick={() => {
-                              setSelectedAlert(a);
-                              setDecision("REVIEWED_NO_CONCLUSION");
-                              setNote("");
-                            }}
-                            className="rounded bg-teal-accent px-2.5 py-1 text-[11px] font-bold text-canvas hover:bg-teal-accent/90 transition-colors"
-                          >
-                            Review →
-                          </button>
-                        ) : (
-                          <span className="text-[10px] text-muted">
-                            {a.reviewer_notes || "Resolved"}
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-          <div className="flex items-center justify-between text-xs text-muted">
-            <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded border border-hairline px-3 py-1.5 hover:text-foreground disabled:opacity-40">
-              Previous
-            </button>
-            <span className="font-mono">Page {page} of {totalPages}</span>
-            <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)} className="rounded border border-hairline px-3 py-1.5 hover:text-foreground disabled:opacity-40">
-              Next
-            </button>
-          </div>
-        </div>
-
-        {/* Review Modal Dialog */}
-        {selectedAlert && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 backdrop-blur-sm p-4">
-            <div className="w-full max-w-lg rounded-lg border border-hairline bg-surface p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-hairline pb-3">
-                <h3 className="text-base font-bold text-foreground">
-                  Adjudicate Anomaly #{selectedAlert.anomaly_id}
-                </h3>
-                <button
-                  onClick={() => setSelectedAlert(null)}
-                  className="text-muted hover:text-foreground text-sm font-bold"
+        <form onSubmit={submit} className="px-5 pb-5 pt-4">
+          <fieldset>
+            <legend className="text-[13px] text-fg-2">Decision</legend>
+            <div className="mt-2 space-y-1">
+              {DECISIONS.map((d) => (
+                <label
+                  key={d.value}
+                  className={`flex cursor-pointer items-start gap-3 rounded-control border px-3 py-2.5 transition-colors duration-fast ease-standard ${
+                    decision === d.value ? "border-accent bg-raised" : "border-transparent hover:bg-raised"
+                  }`}
                 >
-                  ✕
-                </button>
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-muted">Player:</span>
-                  <span className="font-semibold text-foreground">{selectedAlert.handle}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted">Signal Type:</span>
-                  <span className="font-mono text-teal-accent">{selectedAlert.anomaly_type}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted">Headshot Ratio / Match Rating:</span>
-                  <span className="font-mono font-bold text-coral-alert">
-                    {selectedAlert.metric_value} / {selectedAlert.match_rating}
-                  </span>
-                </div>
-              </div>
-
-              <form onSubmit={handleReviewSubmit} className="space-y-4 pt-2">
-                <div>
-                  <label className="text-xs font-semibold text-muted block mb-1.5">
-                    Adjudication Decision:
-                  </label>
-                  <select
-                    value={decision}
-                    onChange={(e) => setDecision(e.target.value)}
-                    className="w-full rounded border border-hairline bg-surfaceElevated px-3 py-2 text-xs text-foreground focus:border-teal-accent focus:outline-none"
-                  >
-                    <option value="REVIEWED_NO_CONCLUSION">Reviewed — Inconclusive (Clear for now)</option>
-                    <option value="REVIEWED_BENIGN">Reviewed — Benign Outlier (Skill / Hardware)</option>
-                    <option value="ESCALATED">Escalated — Forward to Anti-Cheat Committee</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-muted block mb-1.5">
-                    Reviewer Notes / Evidence Rationale:
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    placeholder="Provide justification and context for this determination..."
-                    required
-                    className="w-full rounded border border-hairline bg-background p-2.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
+                  <input
+                    type="radio"
+                    name="decision"
+                    value={d.value}
+                    checked={decision === d.value}
+                    onChange={() => setDecision(d.value)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-accent-bright"
                   />
-                </div>
-
-                <div className="flex items-center justify-end space-x-3 pt-3 border-t border-hairline">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedAlert(null)}
-                    className="rounded border border-hairline px-3 py-1.5 text-xs font-semibold text-muted hover:text-foreground"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="rounded bg-teal-accent px-4 py-1.5 text-xs font-bold text-canvas hover:bg-teal-accent/90 transition-colors disabled:opacity-50"
-                  >
-                    {submitting ? "Submitting..." : "Save Determination"}
-                  </button>
-                </div>
-              </form>
+                  <span>
+                    <span className="block text-[14px] text-fg">{d.label}</span>
+                    <span className="block text-[12px] text-fg-3">{d.hint}</span>
+                  </span>
+                </label>
+              ))}
             </div>
+          </fieldset>
+
+          <label className="mt-4 block">
+            <span className="text-[13px] text-fg-2">Note</span>
+            <textarea
+              ref={noteRef}
+              rows={3}
+              maxLength={500}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              aria-invalid={Boolean(error) && note.trim().length < 3}
+              aria-describedby="review-error"
+              placeholder="What you checked and why you decided this"
+              className="mt-1.5 block w-full resize-y rounded-control border border-line bg-raised px-3 py-2 text-[13px] text-fg placeholder:text-fg-3 transition-[border-color] duration-fast ease-standard hover:border-line-strong"
+            />
+          </label>
+          <p id="review-error" role="alert" className="mt-2 min-h-[20px] text-[13px] text-neg">
+            {error}
+          </p>
+
+          <div className="mt-2 flex justify-end gap-2">
+            <button type="button" onClick={onClose} className={buttonClass("ghost")}>
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className={buttonClass("primary")}>
+              {saving ? "Saving" : "Save review"}
+            </button>
           </div>
-        )}
+        </form>
       </div>
-    </AppLayout>
+    </div>
   );
 }
