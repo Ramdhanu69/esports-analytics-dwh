@@ -93,7 +93,6 @@ function canSee(item: NavItem, role: string | undefined): boolean {
   if (!item.minRole) return true;
   return (ROLE_RANK[role ?? ""] ?? -1) >= ROLE_RANK[item.minRole];
 }
-
 function originLabel(origin: string): string {
   if (!origin) return "";
   if (origin === "SYNTHETIC_DEMO") return "Synthetic demo data";
@@ -107,6 +106,17 @@ function roleLabel(role: string | undefined): string {
 }
 
 const InShell = createContext(false);
+const SessionContext = createContext<UserSession | null>(null);
+
+/** The signed-in user, loaded once by the shell. Null until it arrives. */
+export function useSession(): UserSession | null {
+  return useContext(SessionContext);
+}
+
+/** Role check matching the sidebar: viewer < analyst < reviewer < admin */
+export function hasRole(user: UserSession | null, minRole: "analyst" | "reviewer" | "admin"): boolean {
+  return (ROLE_RANK[user?.role ?? ""] ?? -1) >= ROLE_RANK[minRole];
+}
 
 /**
  * The app shell: sidebar, top bar and search. Rendered once from the root layout and kept
@@ -218,6 +228,7 @@ function Shell({ pathname, children }: { pathname: string; children: React.React
   };
 
   return (
+    <SessionContext.Provider value={user}>
     <div className="min-h-screen bg-canvas text-fg">
       <a
         href="#main-content"
@@ -307,6 +318,7 @@ function Shell({ pathname, children }: { pathname: string; children: React.React
 
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
+    </SessionContext.Provider>
   );
 }
 
