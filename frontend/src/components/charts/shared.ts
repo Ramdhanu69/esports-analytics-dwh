@@ -3,6 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/useCountUp";
 
+/**
+ * Fixed chart color per game_key (tailwind game.1-3), checked as a categorical set on the
+ * panel surface with the dataviz palette validator. Games past the third share a neutral.
+ */
+const GAME_COLORS = ["#3D7BFF", "#86AA00", "#D9609E"];
+
+export function gameColor(gameKey: number): string {
+  return GAME_COLORS[gameKey - 1] ?? "#7A8296";
+}
+
 /** The app's one easing curve, cubic-bezier(0.22, 1, 0.36, 1), as a function */
 export function easeOut(t: number): number {
   return 1 - Math.pow(1 - t, 5);
@@ -25,10 +35,9 @@ export function useElementWidth<T extends HTMLElement>() {
 /** A round axis top and step for values up to max, e.g. 2,412 -> top 2,500, step 500 */
 export function niceScale(max: number, tickCount = 4): { top: number; step: number; ticks: number[] } {
   if (!(max > 0)) return { top: 1, step: 1, ticks: [0, 1] };
-  const raw = max / tickCount;
-  const magnitude = Math.pow(10, Math.floor(Math.log10(raw)));
-  const residual = raw / magnitude;
-  const nice = residual <= 1 ? 1 : residual <= 2 ? 2 : residual <= 2.5 ? 2.5 : residual <= 5 ? 5 : 10;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(max / tickCount)));
+  // The smallest round step that needs at most tickCount + 1 intervals: 105 -> 0, 25 ... 125
+  const nice = [1, 2, 2.5, 5, 10].find((m) => Math.ceil(max / (m * magnitude)) <= tickCount + 1) ?? 10;
   const step = nice * magnitude;
   const top = Math.ceil(max / step) * step;
   const ticks: number[] = [];

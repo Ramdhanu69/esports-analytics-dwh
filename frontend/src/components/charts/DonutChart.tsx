@@ -13,8 +13,8 @@ export interface DonutSegment {
   color: string;
 }
 
-const SIZE = 184;
-const STROKE = 18;
+const SIZE = 168;
+const STROKE = 16;
 const R = (SIZE - STROKE) / 2;
 const C = 2 * Math.PI * R;
 const GAP = 3; // surface gap between segments, in px along the ring
@@ -69,7 +69,7 @@ export function DonutChart({
   });
 
   return (
-    <div className={`flex flex-col items-center gap-6 transition-opacity duration-base ease-standard sm:flex-row lg:flex-col xl:flex-row ${busy ? "opacity-50" : ""}`}>
+    <div className={`flex flex-col items-center gap-5 transition-opacity duration-base ease-standard sm:flex-row lg:flex-col ${busy ? "opacity-50" : ""}`}>
       <div className="relative shrink-0" style={{ width: SIZE, height: SIZE }}>
         <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="-rotate-90">
           <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke="var(--c-raised)" strokeWidth={STROKE} />
@@ -131,7 +131,7 @@ export function DonutChart({
                 onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(s.key)}
                 onBlur={() => setHovered(null)}
-                className={`flex h-9 w-full items-center gap-2.5 rounded-control px-2.5 text-left text-[13px] transition-colors duration-fast ease-standard ${
+                className={`flex h-8 w-full items-center gap-2.5 rounded-control px-2.5 text-left text-[13px] transition-colors duration-fast ease-standard ${
                   selected ? "bg-raised text-fg" : "text-fg-2 hover:bg-raised/60 hover:text-fg"
                 }`}
               >
