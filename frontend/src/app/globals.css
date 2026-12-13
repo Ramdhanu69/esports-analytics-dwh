@@ -4,69 +4,143 @@
 
 :root {
   color-scheme: dark;
-  --mi-canvas: #071017;
-  --mi-sidebar: #09131B;
-  --mi-surface: #101D28;
-  --mi-elevated: #162631;
-  --mi-hover: #1B303B;
-  --mi-border: #263946;
-  --mi-border-strong: #385463;
-  --mi-text: #F2F7F9;
-  --mi-text-secondary: #B4C6CD;
-  --mi-text-muted: #91A7B1;
-  --mi-accent: #23D8BE;
-  --mi-accent-strong: #12B39F;
-  --mi-positive: #4DDBA3;
-  --mi-negative: #FF727D;
-  --mi-caution: #E9BD69;
-  --mi-info: #72B7F2;
-  --mi-comparison: #A88AF0;
+  /* Same values as tailwind.config.js, for SVG charts and inline styles */
+  --c-canvas: #030407;
+  --c-panel: #0a0c11;
+  --c-raised: #12151c;
+  --c-hover: #191d26;
+  --c-line: rgb(238 241 247 / 0.08);
+  --c-line-strong: rgb(238 241 247 / 0.14);
+  --c-fg: #eef1f7;
+  --c-fg-2: #a3a9b8;
+  --c-fg-3: #7a8296;
+  --c-accent: #1558c9;
+  --c-accent-bright: #3d7bff;
+  --c-accent-ink: #7aa5ff;
+  --c-signal: #d4ff24;
+  --c-neg: #ff5c61;
+  --c-warn: #ff9f43;
 
-  --mi-rail: 238px;
-  --mi-rail-collapsed: 72px;
-  --mi-topbar: 58px;
-  --mi-radius-control: 8px;
-  --mi-radius-panel: 10px;
-  --mi-radius-hero: 12px;
-  --mi-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --row-h: 36px;
+}
+
+:root[data-density="compact"] {
+  --row-h: 32px;
+}
+
+html {
+  background-color: var(--c-canvas);
 }
 
 body {
-  background-color: var(--mi-canvas);
-  color: var(--mi-text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-feature-settings: "tnum" on, "lnum" on;
+  background-color: var(--c-canvas);
+  color: var(--c-fg);
+  font-family: var(--font-urbanist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "lnum" on;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tabular figures for telemetry tables and metric values */
+::selection {
+  background: var(--c-accent);
+  color: #ffffff;
+}
+
+/* Keyboard focus: bright cobalt ring, never removed */
+:focus-visible {
+  outline: 2px solid var(--c-accent-bright);
+  outline-offset: 2px;
+}
+
+/* Numbers that line up in columns */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Accessible focus ring */
-:focus-visible {
-  outline: 2px solid var(--mi-accent);
-  outline-offset: 2px;
-}
-
-/* Precision scrollbar matching technical terminal style */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--mi-canvas);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--mi-border);
-  border-radius: 3px;
+  background: var(--c-raised);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--mi-border-strong);
+  background: var(--c-hover);
 }
 
-/* Accessibility: Reduced motion media query */
+@layer components {
+  /* Loading placeholder: a tone shift inside one neutral, nothing else */
+  .skeleton {
+    background: linear-gradient(90deg, var(--c-raised) 0%, var(--c-hover) 50%, var(--c-raised) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: 6px;
+  }
+
+  /* One entrance per route: direct children fade and rise, at most six staggered */
+  .route-enter > * {
+    animation: enter 360ms var(--ease) both;
+  }
+  .route-enter > *:nth-child(2) { animation-delay: 50ms; }
+  .route-enter > *:nth-child(3) { animation-delay: 100ms; }
+  .route-enter > *:nth-child(4) { animation-delay: 150ms; }
+  .route-enter > *:nth-child(5) { animation-delay: 200ms; }
+  .route-enter > *:nth-child(n + 6) { animation-delay: 250ms; }
+
+  /* Refetch keeps the previous render, dimmed, instead of flashing a skeleton */
+  .is-busy {
+    opacity: 0.5;
+    transition: opacity 200ms var(--ease);
+  }
+
+  /* Chart marks */
+  .chart-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 360ms var(--ease), fill 150ms var(--ease), opacity 150ms var(--ease);
+  }
+  .chart-bar-enter {
+    animation: bar-rise 360ms var(--ease) both;
+  }
+  .chart-line-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: line-draw 600ms var(--ease) forwards;
+  }
+  .chart-fade {
+    animation: fade-in 360ms var(--ease) both;
+  }
+}
+
+/* Defined here as well as in tailwind.config.js, because Tailwind only emits
+   keyframes for animate-* classes it finds in the markup */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@keyframes bar-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Reduced motion: the OS setting, or the in-app setting from Settings */
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto !important;
@@ -75,8 +149,18 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

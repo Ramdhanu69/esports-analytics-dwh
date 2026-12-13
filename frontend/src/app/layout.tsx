@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
+import { Urbanist, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { GlobalScopeProvider } from "@/context/GlobalScopeContext";
 
+// Urbanist for all text; Barlow Semi Condensed for figures (it has tabular digits, Urbanist does not)
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist", display: "swap" });
+const barlow = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "MATCH/INTEL — Tactical Intelligence for Esports",
-  description: "Enterprise operational warehouse and tactical intelligence platform for esports match analytics.",
+  title: "MATCH/INTEL — Esports match analytics",
+  description: "Player rankings, form, team comparisons and integrity alerts for esports matches.",
 };
 
 export default function RootLayout({
@@ -13,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-canvas text-foreground min-h-screen antialiased selection:bg-teal selection:text-canvas">
+    <html lang="en" className={`dark ${urbanist.variable} ${barlow.variable}`}>
+      <body className="min-h-screen bg-canvas font-sans text-fg antialiased">
         <GlobalScopeProvider>{children}</GlobalScopeProvider>
       </body>
     </html>
