@@ -1,10 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import AppLayout from "@/components/AppLayout";
-import { apiFetch } from "@/lib/api";
 import { useGlobalScope } from "@/context/GlobalScopeContext";
+import { hasRole, useSession } from "@/components/AppLayout";
+import { useApi } from "@/lib/useApi";
+import { fmtBucketShort, fmtDec, fmtInt, fmtMonth, fmtSignedPct } from "@/lib/format";
+import { PageHeader, Panel } from "@/components/ui/layout";
+import { StatCard } from "@/components/ui/StatCard";
+import { Segmented } from "@/components/ui/Segmented";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/states";
+import { buttonClass } from "@/components/ui/controls";
+import { BarChart } from "@/components/charts/BarChart";
+import { DonutChart } from "@/components/charts/DonutChart";
+import { gameColor } from "@/components/charts/shared";
 
 interface OverviewData {
   total_matches: number;
@@ -13,177 +22,201 @@ interface OverviewData {
   total_tournaments: number;
   open_alerts: number;
   total_duration_hours: number;
-  top_winning_team?: {
-    team_name: string;
-    wins: number;
-  };
-  matches_by_game: Array<{
-    game_name: string;
-    match_count: number;
-  }>;
+  top_winning_team?: { team_name: string; wins: number } | null;
+  matches_by_game: { game_name: string; match_count: number }[];
 }
 
-export default function OverviewPage() {
-  const [data, setData] = useState<OverviewData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
-  const gameFilter = selectedGameId ? String(selectedGameId) : "";
-  const setGameFilter = (value: string) => setSelectedGameId(value ? Number(value) : null);
+interface MonthRow {
+  time_bucket: string;
+  total_matches: number;
+}
 
-  useEffect(() => {
-    setLoading(true);
-    const query = gameFilter ? `?game_id=${gameFilter}` : "";
-    apiFetch<{ data: OverviewData }>(`/overview${query}`)
-      .then((res) => setData(res.data))
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-  }, [gameFilter]);
+type Range = "6" | "12" | "all";
+const RANGES: { value: Range; label: string }[] = [
+  { value: "6", label: "6 months" },
+  { value: "12", label: "12 months" },
+  { value: "all", label: "All" },
+];
+
+export default function OverviewPage() {
+  const user = useSession();
+  const { selectedGameId, setSelectedGameId, availableGames } = useGlobalScope();
+  const [range, setRange] = useState<Range>("12");
+
+  const gameParam = selectedGameId ? `game_id=${selectedGameId}` : "";
+  const overview = useApi<OverviewData>(`/overview${gameParam ? `?${gameParam}` : ""}`);
+  const monthly = useApi<MonthRow[]>(`/time-analysis?bucket=month${gameParam ? `&${gameParam}` : ""}`);
+  // The donut always shows every game, so it needs the unfiltered figures while a game is selected
+  const unfilteredFetch = useApi<OverviewData>(selectedGameId ? "/overview" : null);
+  const unfiltered = selectedGameId ? unfilteredFetch.data : overview.data;
+  const lastUnfiltered = useRef<OverviewData | undefined>(undefined);
+  if (unfiltered) lastUnfiltered.current = unfiltered;
+  const donutData = unfiltered ?? lastUnfiltered.current;
+
+  const d = overview.data;
+  const gameName = availableGames.find((g) => g.game_key === selectedGameId)?.game_name ?? null;
+
+  // Monthly series, sliced on the client so switching range never refetches
+  const rows = monthly.data ?? [];
+  const visible = range === "all" ? rows : rows.slice(-Number(range));
+  const bars = visible.map((r) => ({
+    key: r.time_bucket,
+    label: fmtMonth(r.time_bucket, true),
+    short: fmtBucketShort(r.time_bucket, "month"),
+    value: Number(r.total_matches),
+  }));
+  const last = rows[rows.length - 1];
+  const prev = rows[rows.length - 2];
+  const monthChange =
+    last && prev && Number(prev.total_matches) > 0
+      ? ((Number(last.total_matches) - Number(prev.total_matches)) / Number(prev.total_matches)) * 100
+      : null;
+
+  const segments = (donutData?.matches_by_game ?? []).map((g, i) => {
+    const key = availableGames.find((x) => x.game_name === g.game_name)?.game_key ?? i + 1;
+    return { key, label: g.game_name, value: Number(g.match_count), color: gameColor(key) };
+  });
+
+  const avgMatchMinutes = d && d.total_matches > 0 ? (d.total_duration_hours * 60) / d.total_matches : null;
+  const gameCount = availableGames.length || d?.matches_by_game.length || 0;
+
+  const status = d ? (
+    <>
+      {fmtInt(d.total_matches)} matches {gameName ? `in ${gameName}` : `across ${fmtInt(gameCount)} games`},{" "}
+      {d.open_alerts === 0
+        ? "no alerts waiting for review"
+        : `${fmtInt(d.open_alerts)} ${d.open_alerts === 1 ? "alert" : "alerts"} waiting for review`}
+    </>
+  ) : overview.error ? (
+    "The summary figures could not be loaded"
+  ) : (
+    <span className="skeleton inline-block h-4 w-72 align-middle" aria-hidden="true" />
+  );
 
   return (
-    <AppLayout>
-      <div className="space-y-8">
-        {/* Page Title & Filter Bar */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Tactical Overview</h1>
-            <p className="text-sm text-muted">Core operational KPIs across conformed warehouse dimensions</p>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <label className="text-xs font-semibold text-muted">Game Filter:</label>
-            <select
-              value={gameFilter}
-              onChange={(e) => setGameFilter(e.target.value)}
-              className="rounded border border-hairline bg-surface px-3 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
-            >
-              <option value="">All Games</option>
-              {availableGames.map((g) => (
-                <option key={g.game_key} value={g.game_key}>{g.game_name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* KPI Strip */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Total Matches</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground">
-              {loading ? "..." : data?.total_matches.toLocaleString()}
-            </p>
-            <span className="text-[11px] text-teal-accent">Partitioned facts</span>
-          </div>
-
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Active Players</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground">
-              {loading ? "..." : data?.total_players.toLocaleString()}
-            </p>
-            <span className="text-[11px] text-muted">Conformed dim</span>
-          </div>
-
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Pro Teams</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground">
-              {loading ? "..." : data?.total_teams.toLocaleString()}
-            </p>
-            <span className="text-[11px] text-muted">Conformed dim</span>
-          </div>
-
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Tournaments</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground">
-              {loading ? "..." : data?.total_tournaments.toLocaleString()}
-            </p>
-            <span className="text-[11px] text-muted">Tier S / A / B</span>
-          </div>
-
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Open Alerts</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-amber-warning">
-              {loading ? "..." : data?.open_alerts.toLocaleString()}
-            </p>
-            <Link href="/alerts" className="text-[11px] text-amber-warning hover:underline">
-              Triage pending →
-            </Link>
-          </div>
-
-          <div className="rounded-lg border border-hairline bg-surface p-4">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Duration</span>
-            <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground">
-              {loading ? "..." : `${data?.total_duration_hours.toLocaleString()}h`}
-            </p>
-            <span className="text-[11px] text-muted">Telemetry logged</span>
-          </div>
-        </div>
-
-        {/* Two-Column Detail Blocks */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Matches by Game Distribution */}
-          <div className="rounded-lg border border-hairline bg-surface p-6">
-            <h2 className="text-base font-semibold text-foreground mb-4">Matches by Esports Title</h2>
-            <div className="space-y-4">
-              {loading ? (
-                <p className="text-sm text-muted">Loading game breakdown...</p>
-              ) : (
-                data?.matches_by_game.map((g) => {
-                  const pct = data.total_matches > 0 ? (g.match_count / data.total_matches) * 100 : 0;
-                  return (
-                    <div key={g.game_name} className="space-y-1">
-                      <div className="flex justify-between text-xs">
-                        <span className="font-medium text-foreground">{g.game_name}</span>
-                        <span className="font-mono text-muted tabular-nums">
-                          {g.match_count.toLocaleString()} ({pct.toFixed(1)}%)
-                        </span>
-                      </div>
-                      <div className="h-2 w-full rounded-full bg-background overflow-hidden border border-hairline">
-                        <div
-                          className="h-full bg-teal-accent rounded-full transition-all duration-300"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })
+    <div className="route-enter space-y-6">
+      <PageHeader
+        title="Overview"
+        description={status}
+        actions={
+          user && (
+            <>
+              {hasRole(user, "analyst") && (
+                <Link href="/exports" className={buttonClass("secondary")}>
+                  Export data
+                </Link>
               )}
-            </div>
-          </div>
-
-          {/* Tactical Highlights */}
-          <div className="rounded-lg border border-hairline bg-surface p-6 flex flex-col justify-between">
-            <div>
-              <h2 className="text-base font-semibold text-foreground mb-2">Tactical Summary</h2>
-              <p className="text-sm text-muted leading-relaxed mb-4">
-                The analytics cluster contains 6,000 matches partitioned across 24 monthly intervals. Materialized views
-                provide sub-millisecond query latency for high-frequency leaderboards and map win-rate analytics.
-              </p>
-              {data?.top_winning_team && (
-                <div className="rounded border border-hairline bg-background p-3 mb-4">
-                  <span className="text-xs text-muted block">Dominant Match Franchise:</span>
-                  <span className="text-sm font-bold text-teal-accent">
-                    {data.top_winning_team.team_name}
-                  </span>
-                  <span className="text-xs text-muted font-mono ml-2">
-                    ({data.top_winning_team.wins.toLocaleString()} match victories)
-                  </span>
-                </div>
+              {!hasRole(user, "analyst") && (
+                <Link href="/leaderboards" className={buttonClass("secondary")}>
+                  Leaderboards
+                </Link>
               )}
-            </div>
+              {hasRole(user, "reviewer") && (
+                <Link href="/integrity" className={buttonClass("primary")}>
+                  Review alerts
+                </Link>
+              )}
+            </>
+          )
+        }
+      />
 
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-hairline text-xs">
-              <Link href="/leaderboards" className="rounded border border-hairline px-3 py-1.5 text-muted hover:border-teal-accent hover:text-foreground">
-                View Leaderboards →
-              </Link>
-              <Link href="/teams" className="rounded border border-hairline px-3 py-1.5 text-muted hover:border-teal-accent hover:text-foreground">
-                Compare Teams →
-              </Link>
-              <Link href="/time-analysis" className="rounded border border-hairline px-3 py-1.5 text-muted hover:border-teal-accent hover:text-foreground">
-                Time Series →
-              </Link>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Panel
+          className="lg:col-span-2"
+          title="Matches per month"
+          description={gameName ?? "All games"}
+          actions={<Segmented label="Range" options={RANGES} value={range} onChange={setRange} size="sm" />}
+        >
+          {monthly.error && !monthly.data ? (
+            <ErrorState what="monthly matches" message={monthly.error} onRetry={monthly.retry} />
+          ) : monthly.initialLoading ? (
+            <Skeleton className="h-[272px] w-full" />
+          ) : bars.length === 0 ? (
+            <EmptyState title="No matches recorded yet">Monthly counts appear here once matches are imported.</EmptyState>
+          ) : (
+            <BarChart
+              data={bars}
+              unit="matches"
+              label={`Matches per month, ${gameName ?? "all games"}`}
+              busy={monthly.busy}
+            />
+          )}
+        </Panel>
+
+        <Panel title="Matches by game" description="Choose a game to filter this page">
+          {!donutData && (overview.error || unfilteredFetch.error) ? (
+            <ErrorState
+              what="matches by game"
+              message={overview.error || unfilteredFetch.error}
+              onRetry={selectedGameId ? unfilteredFetch.retry : overview.retry}
+            />
+          ) : !donutData ? (
+            <div className="flex flex-col items-center gap-5 sm:flex-row lg:flex-col">
+              <Skeleton className="h-[168px] w-[168px] rounded-full" />
+              <div className="w-full flex-1 space-y-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-4/6" />
+              </div>
             </div>
-          </div>
-        </div>
+          ) : (
+            <DonutChart segments={segments} selectedKey={selectedGameId} onSelect={setSelectedGameId} />
+          )}
+        </Panel>
       </div>
-    </AppLayout>
+
+      {overview.error && !d ? (
+        <Panel>
+          <ErrorState what="the summary figures" message={overview.error} onRetry={overview.retry} />
+        </Panel>
+      ) : (
+        <div
+          className={`grid grid-cols-1 gap-4 transition-opacity duration-base ease-standard sm:grid-cols-2 lg:grid-cols-4 ${
+            overview.busy ? "opacity-60" : ""
+          }`}
+        >
+          <StatCard
+            label="Matches"
+            value={d?.total_matches}
+            caption={gameName ? `In ${gameName}` : gameCount ? `Across ${fmtInt(gameCount)} games` : undefined}
+            loading={overview.initialLoading}
+          />
+          <StatCard label="Players" value={d?.total_players} loading={overview.initialLoading} />
+          <StatCard label="Teams" value={d?.total_teams} loading={overview.initialLoading} />
+          <StatCard label="Tournaments" value={d?.total_tournaments} loading={overview.initialLoading} />
+          <StatCard
+            label="Open alerts"
+            value={d?.open_alerts}
+            caption="Waiting for review"
+            tone={d && d.open_alerts > 0 ? "warn" : undefined}
+            href="/integrity"
+            loading={overview.initialLoading}
+          />
+          <StatCard
+            label="Hours played"
+            value={d?.total_duration_hours}
+            caption={avgMatchMinutes !== null ? `Average match ${fmtDec(avgMatchMinutes, 1)} min` : undefined}
+            loading={overview.initialLoading}
+          />
+          <StatCard
+            label={last ? `Matches in ${fmtMonth(last.time_bucket, true)}` : "Latest month"}
+            value={last ? Number(last.total_matches) : null}
+            change={
+              monthChange !== null && prev
+                ? { text: fmtSignedPct(monthChange), against: `vs ${fmtMonth(prev.time_bucket, true)}`, good: monthChange >= 0 }
+                : null
+            }
+            loading={monthly.initialLoading}
+          />
+          <StatCard
+            label="Most wins"
+            display={d ? d.top_winning_team?.team_name ?? "—" : null}
+            caption={d?.top_winning_team ? `${fmtInt(d.top_winning_team.wins)} wins` : undefined}
+            loading={overview.initialLoading}
+          />
+        </div>
+      )}
+    </div>
   );
 }
