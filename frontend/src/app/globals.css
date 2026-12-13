@@ -116,6 +116,19 @@ body {
   .chart-fade {
     animation: fade-in 360ms var(--ease) both;
   }
+
+  /* Thin inline meters: the fill grows from the left on first paint, then follows its value */
+  .meter-fill {
+    display: block;
+    height: 100%;
+    transform-origin: left center;
+    animation: grow-x 500ms var(--ease) both;
+    transition: transform 360ms var(--ease);
+  }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
 }
 
 /* Defined here as well as in tailwind.config.js, because Tailwind only emits
