@@ -65,3 +65,31 @@
 - Executed `scripts/audit_uiux_matrix.py` verifying all 252 criteria from `UIUX_ACCEPTANCE_MATRIX.csv`.
 - Results: **252 / 252 PASSED (100.0%)**, **66 / 66 P0 CRITICAL REQUIREMENTS PASSED (100.0%)**.
 - Status: **PASSED & CERTIFIED**
+
+---
+
+## 2026-12-13 — Redesign: cobalt and lime palette, persistent shell, animated charts
+
+Branch `ui/cobalt-lime-redesign`. Only `frontend/` changed; backend, SQL, scripts and tests are untouched.
+
+### Why
+- About 300 class names in 20 files (`border-hairline`, `bg-background`, `text-amber-warning`, `coral-alert`, `surfaceElevated` and others) were not defined in `tailwind.config.js` and rendered with no style: white outlines on cards and inputs, warnings in white, a login button at 1.7:1 contrast, drawers and dialogs without motion.
+- Bugs: leaderboard names opened the player directory instead of the player; the five player-profile tabs did nothing; Recent form changed when the match table was paged; Settings saved row density, reduced motion and time zone but never applied them; the bell dot was always lit.
+
+### What changed
+- Tokens and type (`tailwind.config.js`, `src/app/globals.css`, `src/app/layout.tsx`): canvas `#030407`, cobalt `#1558C9` for actions and selection, lime `#D4FF24` for the one figure that matters in each chart; neutral panels, hairlines and three text roles, each at least 4.5:1. Urbanist for text, Barlow Semi Condensed with tabular digits for figures. One easing curve and three durations. The old color names are removed.
+- Shell (`src/components/AppLayout.tsx`): rendered once from the root layout, so the sidebar and top bar no longer reload on every page change. Global game filter (in the nav drawer on phones), alert count refreshed every minute and after each review, Settings applied to `<html>`.
+- Shared pieces (`src/components/ui/`, `src/lib/useApi.ts`, `src/lib/format.ts`, `src/lib/useCountUp.ts`): page header, panel, stat card, segmented control, table kit, skeleton, error with Retry, empty state, toast, and the win/loss form strip on the player header.
+- Charts (`src/components/charts/`, `src/components/RatingHistoryChart.tsx`): monthly bars, the games donut and the rating line draw in on load and animate to new values on a range change; hover and arrow-key tooltips; a table view for each.
+- Pages: all routes restyled with plain-language copy. Database terms stay on Warehouse and Help. Tournaments is now a list that links to one page per tournament.
+- Corrections: Help said leaderboards need 50 matches; the page uses 1 and only the CSV export applies 50. Warehouse column lists now match `sql/01_dimensions.sql` and `sql/02_facts_partitioned.sql`.
+
+### Checks
+- `npx tsc --noEmit` passes after every commit; `npm run build` passes (21 static pages).
+- `frontend/src` has no old color names, emoji, uppercase tracked labels or `transition-all`.
+- Checked in Chrome against a local mock API with invented data, at 1440×900 and 390×844: no page is wider than the screen, no text is below 11px, reduced motion stops all animation, a failing endpoint shows Retry in its own block only, every control shows a focus ring, and the console is clean.
+- Not checked against the live database.
+
+### Follow-ups outside `frontend/`
+- `scripts/capture_product_screenshots.py` waits for the text "Tactical Overview" (lines 55 and 111); the page title is now "Overview".
+- `scripts/capture_uiux_matrix_screenshots.py:111` captures `/_design`. Next.js does not route folders that start with `_`, so that URL returned 404 before this change as well.
