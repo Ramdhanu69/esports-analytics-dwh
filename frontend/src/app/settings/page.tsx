@@ -1,154 +1,167 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import AppLayout from "@/components/AppLayout";
-import { apiFetch, UserSession } from "@/lib/api";
-import { CheckCircleIcon, ShieldIcon } from "@/components/icons";
+import { useSession } from "@/components/AppLayout";
+import { PREFERENCES_EVENT } from "@/lib/preferences";
+import { fmtDateTime } from "@/lib/format";
+import { PageHeader, Panel } from "@/components/ui/layout";
+import { Segmented } from "@/components/ui/Segmented";
+import { Select } from "@/components/ui/controls";
+
+type Density = "comfortable" | "compact";
+type Motion = "full" | "reduce";
+
+const DENSITY_OPTIONS: { value: Density; label: string }[] = [
+  { value: "comfortable", label: "Comfortable" },
+  { value: "compact", label: "Compact" },
+];
+
+const MOTION_OPTIONS: { value: Motion; label: string }[] = [
+  { value: "full", label: "Full" },
+  { value: "reduce", label: "Reduced" },
+];
+
+const TIMEZONES = [
+  { value: "UTC", label: "UTC" },
+  { value: "Asia/Kolkata", label: "India (IST)" },
+  { value: "Europe/Berlin", label: "Central Europe (CET)" },
+  { value: "America/New_York", label: "US Eastern (ET)" },
+];
+
+const ROLE_ACCESS: Record<string, string> = {
+  viewer: "Read analytics",
+  analyst: "Read analytics and download exports",
+  reviewer: "Read analytics, download exports and review integrity alerts",
+  admin: "Everything, including data imports and user accounts",
+};
+
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/** Save one preference and let the shell re-apply it right away */
+function save(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // Storage blocked: the choice lasts until the page reloads
+  }
+  window.dispatchEvent(new Event(PREFERENCES_EVENT));
+}
 
 export default function SettingsPage() {
-  const [session, setSession] = useState<UserSession | null>(null);
-  const [density, setDensity] = useState<string>("comfortable");
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [timezone, setTimezone] = useState<string>("UTC");
-  const [savedNotice, setSavedNotice] = useState<boolean>(false);
+  const session = useSession();
+  const [density, setDensity] = useState<Density>("comfortable");
+  const [motion, setMotion] = useState<Motion>("full");
+  const [timezone, setTimezone] = useState("");
+  const [systemReduced, setSystemReduced] = useState(false);
+  const [browserZone, setBrowserZone] = useState("");
+  const [now, setNow] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
 
+  // Preferences live in this browser, so read them after mount
   useEffect(() => {
-    apiFetch<{ data: UserSession }>("/auth/me")
-      .then((res) => setSession(res.data))
-      .catch(() => {});
-
-    try {
-      const storedDensity = localStorage.getItem("matchintel_density");
-      if (storedDensity) setDensity(storedDensity);
-
-      const storedMotion = localStorage.getItem("matchintel_reduced_motion");
-      if (storedMotion) setReducedMotion(storedMotion === "true");
-
-      const storedTz = localStorage.getItem("matchintel_tz");
-      if (storedTz) setTimezone(storedTz);
-    } catch {}
+    setDensity(read("matchintel_density") === "compact" ? "compact" : "comfortable");
+    setMotion(read("matchintel_reduced_motion") === "true" ? "reduce" : "full");
+    setTimezone(read("matchintel_tz") ?? "");
+    setSystemReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setBrowserZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    setNow(new Date().toISOString());
   }, []);
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      localStorage.setItem("matchintel_density", density);
-      localStorage.setItem("matchintel_reduced_motion", String(reducedMotion));
-      localStorage.setItem("matchintel_tz", timezone);
-      setSavedNotice(true);
-      setTimeout(() => setSavedNotice(false), 2500);
-    } catch {}
+  const changeDensity = (v: Density) => {
+    setDensity(v);
+    save("matchintel_density", v);
+    setSaved(v === "compact" ? "Compact rows saved" : "Comfortable rows saved");
+  };
+  const changeMotion = (v: Motion) => {
+    setMotion(v);
+    save("matchintel_reduced_motion", String(v === "reduce"));
+    setSaved(v === "reduce" ? "Reduced motion saved" : "Full motion saved");
+  };
+  const changeTimezone = (v: string) => {
+    setTimezone(v);
+    save("matchintel_tz", v || null);
+    setSaved("Time zone saved");
   };
 
+  const role = session?.role ?? "";
+
   return (
-    <AppLayout>
-      <div className="space-y-6 max-w-4xl">
-        {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">User Preferences &amp; Settings</h1>
-            <p className="text-sm text-muted">Manage your workstation display preferences, timezone, and active session</p>
-          </div>
-          {savedNotice && (
-            <div className="flex items-center space-x-1.5 rounded bg-emerald-success/10 border border-emerald-success/30 px-3 py-1.5 text-xs text-emerald-success font-semibold">
-              <CheckCircleIcon className="h-4 w-4" />
-              <span>Preferences Saved</span>
-            </div>
-          )}
-        </div>
+    <div className="route-enter max-w-[880px] space-y-6">
+      <PageHeader title="Settings" description="Your account, and how this browser shows tables, motion and dates" />
 
-        {/* User Account Info Card */}
-        <div className="rounded-lg border border-hairline bg-surface p-6 space-y-4">
-          <div className="flex items-center space-x-3 border-b border-hairline pb-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-accent/10 border border-teal-accent/30 text-teal-accent font-bold font-mono text-lg">
-              {session?.username ? session.username.slice(0, 2).toUpperCase() : "US"}
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-foreground">{session?.username || "Authenticated User"}</h2>
-              <p className="text-xs text-muted">Role: <strong className="text-teal-accent uppercase">{session?.role || "Viewer"}</strong></p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div>
-              <span className="text-muted block">Session Authentication:</span>
-              <span className="font-mono text-foreground">HttpOnly / Argon2id Cookie</span>
-            </div>
-            <div>
-              <span className="text-muted block">User ID:</span>
-              <span className="font-mono text-foreground">{session?.user_id || "Active Session"}</span>
-            </div>
+      <Panel title="Account">
+        <div className="flex items-center gap-4">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-raised text-[14px] font-medium text-fg-2">
+            {session?.username?.slice(0, 2).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[16px] font-medium text-fg">{session?.username ?? "Loading account"}</p>
+            {session?.email && <p className="truncate text-[13px] text-fg-3">{session.email}</p>}
           </div>
         </div>
+        <dl className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-[160px_1fr]">
+          <dt className="text-[13px] text-fg-3">Role</dt>
+          <dd className="text-[14px] text-fg">
+            {role ? role.charAt(0).toUpperCase() + role.slice(1) : "—"}
+            {ROLE_ACCESS[role] && <span className="mt-0.5 block text-[13px] text-fg-3">{ROLE_ACCESS[role]}</span>}
+          </dd>
+        </dl>
+      </Panel>
 
-        {/* Preferences Form */}
-        <form onSubmit={handleSave} className="rounded-lg border border-hairline bg-surface p-6 space-y-6">
-          <h2 className="text-sm font-bold uppercase text-foreground">Workstation Display Preferences</h2>
+      <Panel title="Display" description="Changes apply at once and are saved in this browser only">
+        <div className="divide-y divide-line">
+          <SettingRow
+            title="Table rows"
+            hint={density === "compact" ? "32px rows fit more players and matches on screen" : "36px rows, easier to scan"}
+          >
+            <Segmented label="Table rows" options={DENSITY_OPTIONS} value={density} onChange={changeDensity} />
+          </SettingRow>
 
-          {/* Table Density */}
-          <div>
-            <label className="text-xs font-semibold text-muted block mb-2">Table Row Density:</label>
-            <div className="flex space-x-4">
-              {["comfortable", "compact"].map((d) => (
-                <label key={d} className="flex items-center space-x-2 text-xs text-foreground cursor-pointer">
-                  <input
-                    type="radio"
-                    name="density"
-                    value={d}
-                    checked={density === d}
-                    onChange={(e) => setDensity(e.target.value)}
-                    className="accent-teal-accent"
-                  />
-                  <span className="capitalize">{d}</span>
-                </label>
+          <SettingRow
+            title="Motion"
+            hint={
+              systemReduced
+                ? "Your system already asks for reduced motion, so animation stays off either way"
+                : "Reduced turns off chart animations, number count-ups and page transitions"
+            }
+          >
+            <Segmented label="Motion" options={MOTION_OPTIONS} value={motion} onChange={changeMotion} />
+          </SettingRow>
+
+          <SettingRow title="Time zone" hint={now ? `Dates show as ${fmtDateTime(now)}` : "Used for every date and time"}>
+            <Select label="Time zone" value={timezone} onChange={(e) => changeTimezone(e.target.value)} className="w-56">
+              <option value="">Browser default{browserZone ? ` (${browserZone})` : ""}</option>
+              {TIMEZONES.map((tz) => (
+                <option key={tz.value} value={tz.value}>
+                  {tz.label}
+                </option>
               ))}
-            </div>
-            <p className="text-[11px] text-muted mt-1">
-              Compact density increases vertical information density for large analytical displays.
-            </p>
-          </div>
+            </Select>
+          </SettingRow>
+        </div>
+        <p role="status" className="mt-4 min-h-[20px] text-[13px] text-fg-3">
+          {saved}
+        </p>
+      </Panel>
+    </div>
+  );
+}
 
-          {/* Reduced Motion */}
-          <div>
-            <label className="flex items-center space-x-2 text-xs text-foreground cursor-pointer">
-              <input
-                type="checkbox"
-                checked={reducedMotion}
-                onChange={(e) => setReducedMotion(e.target.checked)}
-                className="accent-teal-accent"
-              />
-              <span className="font-semibold">Enable Reduced Motion Mode</span>
-            </label>
-            <p className="text-[11px] text-muted mt-1">
-              Suppresses decorative transitions, chart expansions, and non-essential CSS animations.
-            </p>
-          </div>
-
-          {/* Timezone */}
-          <div>
-            <label className="text-xs font-semibold text-muted block mb-1.5">Reporting Timezone:</label>
-            <select
-              value={timezone}
-              onChange={(e) => setTimezone(e.target.value)}
-              className="rounded border border-hairline bg-surfaceElevated px-3 py-1.5 text-xs text-foreground focus:border-teal-accent focus:outline-none"
-            >
-              <option value="UTC">UTC (Coordinated Universal Time)</option>
-              <option value="Asia/Kolkata">Asia/Kolkata (IST +05:30)</option>
-              <option value="America/New_York">America/New_York (EST / EDT)</option>
-              <option value="Europe/Berlin">Europe/Berlin (CET / CEST)</option>
-            </select>
-          </div>
-
-          <div className="pt-4 border-t border-hairline flex justify-end">
-            <button
-              type="submit"
-              className="rounded bg-teal-accent px-4 py-2 text-xs font-bold text-canvas hover:bg-teal-accent/90 transition-colors"
-            >
-              Save Preferences
-            </button>
-          </div>
-        </form>
+function SettingRow({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <p className="text-[14px] text-fg">{title}</p>
+        <p className="mt-0.5 text-[13px] text-fg-3">{hint}</p>
       </div>
-    </AppLayout>
+      <div className="shrink-0">{children}</div>
+    </div>
   );
 }
