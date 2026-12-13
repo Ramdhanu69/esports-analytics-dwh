@@ -63,7 +63,7 @@ export function StatCard({
           {change.against}
         </p>
       ) : caption ? (
-        <p className="mt-1 truncate text-[13px] text-fg-3">{caption}</p>
+        <p className="mt-1 text-[13px] text-fg-3">{caption}</p>
       ) : null}
     </>
   );
