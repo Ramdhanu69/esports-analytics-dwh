@@ -99,7 +99,9 @@ export function fmtBucketShort(bucket: string, kind: string): string {
   if (kind === "month") {
     const [y, m] = bucket.split("-").map(Number);
     if (!y || !m) return bucket;
-    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(LOCALE, { month: "short", timeZone: "UTC" });
+    const month = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(LOCALE, { month: "short", timeZone: "UTC" });
+    // January carries the year, so a run of months across two years stays readable
+    return m === 1 ? `${month} ’${String(y).slice(2)}` : month;
   }
   if (kind === "week") {
     const match = bucket.match(/^(\d{4})-W(\d{1,2})$/);
