@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Urbanist, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { GlobalScopeProvider } from "@/context/GlobalScopeContext";
+import { preferencesBootScript } from "@/lib/preferences";
 
 // Urbanist for all text; Barlow Semi Condensed for figures (it has tabular digits, Urbanist does not)
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist", display: "swap" });
@@ -23,7 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${urbanist.variable} ${barlow.variable}`}>
+    <html lang="en" className={`dark ${urbanist.variable} ${barlow.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preferencesBootScript }} />
+      </head>
       <body className="min-h-screen bg-canvas font-sans text-fg antialiased">
         <GlobalScopeProvider>{children}</GlobalScopeProvider>
       </body>
