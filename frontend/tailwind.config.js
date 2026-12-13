@@ -25,33 +25,6 @@ module.exports = {
         warn: "#FF9F43",
         // Fixed identity per game_key, validated as a categorical set on panel
         game: { 1: "#3D7BFF", 2: "#86AA00", 3: "#D9609E" },
-
-        // Legacy aliases, mapped onto the new palette while pages are migrated.
-        // Removed in the final migration step.
-        sidebar: "#030407",
-        surface: "#0A0C11",
-        elevated: "#12151C",
-        surfaceElevated: "#12151C",
-        "surface-hover": "#191D26",
-        background: "#030407",
-        border: "rgb(238 241 247 / 0.08)",
-        "border-strong": "rgb(238 241 247 / 0.14)",
-        hairline: "rgb(238 241 247 / 0.08)",
-        hairlineStrong: "rgb(238 241 247 / 0.14)",
-        foreground: "#EEF1F7",
-        "text-secondary": "#A3A9B8",
-        muted: "#7A8296",
-        teal: { DEFAULT: "#1558C9", accent: "#1558C9", strong: "#1558C9", hover: "#1E66E0", muted: "rgb(21 88 201 / 0.12)" },
-        positive: "#D4FF24",
-        negative: "#FF5C61",
-        caution: "#FF9F43",
-        info: "#7AA5FF",
-        comparison: "#D4FF24",
-        "emerald-success": "#D4FF24",
-        "coral-alert": "#FF5C61",
-        "amber-warning": "#FF9F43",
-        "info-blue": "#7AA5FF",
-        "comparison-purple": "#D4FF24",
       },
       fontFamily: {
         sans: ["var(--font-urbanist)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
@@ -68,9 +41,6 @@ module.exports = {
         control: "8px",
         card: "12px",
         sheet: "16px",
-        // legacy
-        panel: "12px",
-        hero: "12px",
       },
       spacing: {
         topbar: "56px",

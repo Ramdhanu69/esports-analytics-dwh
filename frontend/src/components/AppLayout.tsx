@@ -105,7 +105,6 @@ function roleLabel(role: string | undefined): string {
   return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
-const InShell = createContext(false);
 const SessionContext = createContext<UserSession | null>(null);
 
 /** The signed-in user, loaded once by the shell. Null until it arrives. */
@@ -120,18 +119,12 @@ export function hasRole(user: UserSession | null, minRole: "analyst" | "reviewer
 
 /**
  * The app shell: sidebar, top bar and search. Rendered once from the root layout and kept
- * while pages change. A page that still wraps itself in AppLayout gets its children back
- * untouched, and /login renders without the shell.
+ * while pages change. /login renders without the shell.
  */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const nested = useContext(InShell);
   const pathname = usePathname();
-  if (nested || pathname === "/login") return <>{children}</>;
-  return (
-    <InShell.Provider value={true}>
-      <Shell pathname={pathname}>{children}</Shell>
-    </InShell.Provider>
-  );
+  if (pathname === "/login") return <>{children}</>;
+  return <Shell pathname={pathname}>{children}</Shell>;
 }
 
 interface SearchResults {
