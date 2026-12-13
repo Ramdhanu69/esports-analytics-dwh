@@ -3,6 +3,7 @@ import { Urbanist, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { GlobalScopeProvider } from "@/context/GlobalScopeContext";
 import { preferencesBootScript } from "@/lib/preferences";
+import AppLayout from "@/components/AppLayout";
 
 // Urbanist for all text; Barlow Semi Condensed for figures (it has tabular digits, Urbanist does not)
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist", display: "swap" });
@@ -29,7 +30,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: preferencesBootScript }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-fg antialiased">
-        <GlobalScopeProvider>{children}</GlobalScopeProvider>
+        <GlobalScopeProvider>
+          <AppLayout>{children}</AppLayout>
+        </GlobalScopeProvider>
       </body>
     </html>
   );

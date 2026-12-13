@@ -117,6 +117,19 @@ export function SettingsIcon({ size = 16, className = "" }: IconProps) {
   );
 }
 
+export function SlidersIcon({ size = 16, className = "" }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="18" x2="20" y2="18" />
+      <circle cx="9" cy="6" r="2" fill="var(--c-canvas)" />
+      <circle cx="15" cy="12" r="2" fill="var(--c-canvas)" />
+      <circle cx="8" cy="18" r="2" fill="var(--c-canvas)" />
+    </svg>
+  );
+}
+
 export function HelpIcon({ size = 16, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
