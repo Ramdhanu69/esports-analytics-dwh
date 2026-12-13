@@ -16,6 +16,8 @@ export const table = {
   row: "border-b border-line last:border-b-0 transition-colors duration-fast ease-standard hover:bg-raised/60",
   td: "h-row whitespace-nowrap px-4 text-fg-2 first:pl-5 last:pr-5",
   tdNum: "h-row whitespace-nowrap px-4 text-right font-num tabular-nums text-fg first:pl-5 last:pr-5",
+  /** Numeric cell without a text color, for cells that set their own */
+  num: "h-row whitespace-nowrap px-4 text-right font-num tabular-nums first:pl-5 last:pr-5",
   tdMain: "h-row whitespace-nowrap px-4 text-fg first:pl-5 last:pr-5",
 };
 
