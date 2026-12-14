@@ -47,6 +47,9 @@ export default function PlayerDirectoryPage() {
   const players = useApi<PaginatedResult<PlayerSummary>>(`/players?${params.toString()}`);
 
   const items = players.data?.items ?? [];
+  // With no rows on screen, a reload or a failure must not read as "no results"
+  const loading = !items.length && players.loading;
+  const failed = !items.length && Boolean(players.error);
   const gameName = availableGames.find((g) => g.game_key === selectedGameId)?.game_name ?? "all games";
   const filtered = Boolean(search || role);
   const reset = () => {
@@ -58,7 +61,9 @@ export default function PlayerDirectoryPage() {
     <div className="route-enter space-y-6">
       <PageHeader
         title="Players"
-        description={players.data ? `${fmtInt(players.data.total)} players, ${gameName}` : `Players, ${gameName}`}
+        description={
+          players.data && !loading && !failed ? `${fmtInt(players.data.total)} players, ${gameName}` : `Players, ${gameName}`
+        }
       />
 
       <FilterBar>
@@ -88,9 +93,9 @@ export default function PlayerDirectoryPage() {
       </FilterBar>
 
       <Panel bodyClassName="p-0">
-        {players.error && !players.data ? (
+        {failed ? (
           <ErrorState what="players" message={players.error} onRetry={players.retry} className="px-5" />
-        ) : players.initialLoading ? (
+        ) : loading ? (
           <TableSkeleton rows={12} cols={6} />
         ) : items.length === 0 ? (
           <EmptyState
