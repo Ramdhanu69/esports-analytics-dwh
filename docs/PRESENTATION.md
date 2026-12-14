@@ -21,7 +21,7 @@ Everything here was checked against the code and a fresh load of the seed data. 
 | 2 | 0:40 | **Overview**: stat cards, matches per month, matches by game. Click a game in the donut. | Two fact tables: one row per match, and one row per player per match. The filter adds a `game_key` condition to the queries. |
 | 3 | 1:30 | **Warehouse**, Schema tab. Open `fact_player_performance`, then `dim_time`. | A galaxy schema. Time, tournament, game, map and team are shared by both facts; player joins only the performance fact. |
 | 4 | 2:20 | In `psql`, run the two statements under this table. | Only one monthly partition is scanned. `ROLLUP` returns month, quarter, year and grand totals in one query. |
-| 5 | 3:30 | **Leaderboards**: filter by role and tier, change the sort. | A live CTE over the performance fact, ranked with `ROW_NUMBER()`. |
+| 5 | 3:30 | **Leaderboards**: set role to Duelist and tier to Gold, then change the sort. Several other options return nothing (see Known limits). | A live CTE over the performance fact, ranked with `ROW_NUMBER()`. |
 | 6 | 4:10 | **Players**, search for `Nebula_Paul` (a flagged player). Show the rating chart, then **Maps and rank** and look up the rank on a past date. | The 5-match average is a window function. The date lookup calls `fn_player_rank_as_of()` on the rank history table. |
 | 7 | 5:10 | **Teams**, then **Compare teams**: pick two. | Head-to-head comes from `fact_match`; map win rates come from a materialized view. |
 | 8 | 5:50 | **Tournaments**: open one, filter by stage, open a match. | Drill-down: tournament, stage, match, then the ten player lines. |
@@ -150,6 +150,7 @@ Values are passed as query parameters. The few pieces of SQL built as text come 
 
 ## Known limits, if asked
 
+- The role and tier dropdowns do not match the data. Players have the roles Duelist, IGL, Sniper and Support, and the tiers Bronze to Immortal. On Leaderboards, only Duelist, IGL and Support and the tiers Silver to Diamond return rows. On Players, only Duelist and Support do.
 - The import validator checks that teams exist, not that they play the chosen game; `dim_team` has no game column.
 - `mv_monthly_player_stats` and `mv_tournament_summary` are refreshed but no page shows their data.
 - `sp_player_report` and `sp_archive_old_partitions` are only exercised by tests.
