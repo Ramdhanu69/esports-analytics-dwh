@@ -292,7 +292,9 @@ export default function PlayerProfilePage({ params }: { params: Promise<{ id: st
           </div>
 
           <Panel title="Playstyle" description="Career averages">
-            {!s ? (
+            {profile.error && !s ? (
+              <ErrorState what="career averages" message={profile.error} onRetry={profile.retry} />
+            ) : !s ? (
               <div className="space-y-5">
                 {Array.from({ length: 5 }, (_, i) => (
                   <Skeleton key={i} className="h-4 w-full" />
