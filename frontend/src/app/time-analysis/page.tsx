@@ -37,6 +37,9 @@ export default function TimeAnalysisPage() {
   const timeline = useApi<Row[]>(`/time-analysis?${params.toString()}`);
 
   const rows = timeline.data ?? [];
+  // With no rows on screen, a reload or a failure must not read as "no matches"
+  const loading = !rows.length && timeline.loading;
+  const failed = !rows.length && Boolean(timeline.error);
   const bars = rows.map((r) => ({
     key: r.time_bucket,
     label: fmtBucket(r.time_bucket, bucket),
@@ -54,9 +57,9 @@ export default function TimeAnalysisPage() {
       />
 
       <Panel title={`Matches per ${noun}`} description="The most recent period is highlighted">
-        {timeline.error && !timeline.data ? (
+        {failed ? (
           <ErrorState what="the timeline" message={timeline.error} onRetry={timeline.retry} />
-        ) : timeline.initialLoading ? (
+        ) : loading ? (
           <Skeleton className="h-[312px] w-full" />
         ) : bars.length === 0 ? (
           <EmptyState title="No matches in this period">Try another game in the top bar.</EmptyState>
@@ -72,7 +75,9 @@ export default function TimeAnalysisPage() {
       </Panel>
 
       <Panel title="By period" bodyClassName="px-0 pb-0 pt-3">
-        {timeline.initialLoading ? (
+        {failed ? (
+          <ErrorState what="the periods" message={timeline.error} onRetry={timeline.retry} className="px-5" />
+        ) : loading ? (
           <TableSkeleton cols={4} />
         ) : rows.length === 0 ? (
           <EmptyState title="Nothing to list" className="px-5" />
