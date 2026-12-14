@@ -71,6 +71,8 @@ export default function TeamComparisonPage() {
   };
 
   const data = valid ? compare.data : undefined;
+  // Map bars are labelled with the team names, so show them only once all three requests match the chosen pair
+  const mapsReady = !(compare.loading || mapsA.loading || mapsB.loading || mapsA.error || mapsB.error);
   // Replays the bar animations whenever the pair changes
   const pairKey = `${a}-${b}`;
 
@@ -120,19 +122,24 @@ export default function TeamComparisonPage() {
         <ErrorState what="the comparison" message={compare.error} onRetry={compare.retry} />
       ) : valid ? (
         <>
-          <div className={`grid grid-cols-1 gap-6 md:grid-cols-2 transition-opacity duration-base ease-standard ${compare.busy ? "opacity-50" : ""}`}>
-            <TeamPanel side="a" team={data?.team_a} />
-            <TeamPanel side="b" team={data?.team_b} />
-          </div>
+          {/* The page entrance animation holds opacity on direct children, so the dimming sits one level down */}
+          <div>
+            <div className={`space-y-6 transition-opacity duration-base ease-standard ${compare.busy ? "opacity-50" : ""}`}>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <TeamPanel side="a" team={data?.team_a} />
+                <TeamPanel side="b" team={data?.team_b} />
+              </div>
 
-          <HeadToHead data={data} pairKey={pairKey} />
+              <HeadToHead data={data} pairKey={pairKey} />
+            </div>
+          </div>
 
           <MapRates
             pairKey={pairKey}
             nameA={data?.team_a.info.team_name}
             nameB={data?.team_b.info.team_name}
-            mapsA={mapsA.data}
-            mapsB={mapsB.data}
+            mapsA={mapsReady ? mapsA.data : undefined}
+            mapsB={mapsReady ? mapsB.data : undefined}
             error={mapsA.error || mapsB.error}
             onRetry={() => {
               mapsA.retry();
@@ -140,6 +147,11 @@ export default function TeamComparisonPage() {
             }}
           />
         </>
+      ) : teams.initialLoading ? (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <TeamPanel side="a" />
+          <TeamPanel side="b" />
+        </div>
       ) : null}
     </div>
   );
