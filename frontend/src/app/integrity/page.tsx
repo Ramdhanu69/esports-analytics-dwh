@@ -71,7 +71,11 @@ export default function IntegrityAlertsPage() {
   }, [status, selectedGameId]);
 
   const gameName = availableGames.find((g) => g.game_key === selectedGameId)?.game_name;
-  const total = alerts.data?.total;
+  // With no rows on screen, a reload or a failure must not read as "no alerts"
+  const noRows = !alerts.data?.items.length;
+  const loading = noRows && alerts.loading;
+  const failed = noRows && Boolean(alerts.error);
+  const total = loading || failed ? undefined : alerts.data?.total;
   const heading =
     total === undefined
       ? "Statistical signals from match data, waiting for a person to look at them"
@@ -124,9 +128,9 @@ export default function IntegrityAlertsPage() {
         </FilterBar>
 
         <Panel bodyClassName="p-0">
-          {alerts.error && !alerts.data ? (
+          {failed ? (
             <ErrorState what="alerts" message={alerts.error} onRetry={alerts.retry} className="px-5" />
-          ) : alerts.initialLoading ? (
+          ) : loading ? (
             <TableSkeleton rows={10} cols={7} />
           ) : !alerts.data?.items.length ? (
             <EmptyState
