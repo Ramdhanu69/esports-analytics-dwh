@@ -10,7 +10,7 @@ import { Tag, Tone, buttonClass } from "@/components/ui/controls";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/states";
 import { Pagination, table, TableSkeleton } from "@/components/ui/table";
 import { useToast } from "@/components/ui/Toast";
-import { ImportsIcon, RefreshCwIcon, XIcon } from "@/components/icons";
+import { DownloadIcon, ImportsIcon, RefreshCwIcon, XIcon } from "@/components/icons";
 
 interface ImportJob {
   job_id: string;
@@ -36,6 +36,8 @@ interface ImportError {
 /** Matches UPLOAD_MAX_BYTES on the API */
 const MAX_BYTES = 4 * 1024 * 1024;
 const REQUIRED_COLUMNS = ["match_date", "game_key", "map_key", "team_a_key", "team_b_key", "team_a_score", "team_b_score"];
+/** Header row plus one example match; the keys exist in the demo dataset */
+const TEMPLATE_CSV = `${REQUIRED_COLUMNS.join(",")},duration_min\n2026-01-15,1,1,1,2,13,11,40\n`;
 
 const STATES: Record<string, { label: string; tone: Tone }> = {
   PENDING: { label: "Uploaded", tone: "neutral" },
@@ -294,7 +296,19 @@ function UploadPanel({ onUploaded }: { onUploaded: (job: ImportJob) => void }) {
   };
 
   return (
-    <Panel title="Upload match results">
+    <Panel
+      title="Upload match results"
+      actions={
+        <a
+          href={`data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE_CSV)}`}
+          download="match_import_template.csv"
+          className={buttonClass("secondary")}
+        >
+          <DownloadIcon size={14} />
+          Download CSV template
+        </a>
+      }
+    >
       <ol className="grid gap-4 sm:grid-cols-3">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
@@ -331,7 +345,7 @@ function UploadPanel({ onUploaded }: { onUploaded: (job: ImportJob) => void }) {
       <p id="upload-help" className="mt-3 max-w-[80ch] text-[13px] leading-5 text-fg-3">
         Columns: <span className="text-fg-2">{REQUIRED_COLUMNS.join(", ")}</span>. A{" "}
         <span className="text-fg-2">duration_min</span> column is optional and defaults to 40 minutes. The same file can only be
-        added once.
+        added once. Replace the example row in the template with your own matches.
       </p>
       <p id="upload-error" role="alert" className={`text-[13px] text-neg ${error ? "mt-2" : ""}`}>
         {error}
