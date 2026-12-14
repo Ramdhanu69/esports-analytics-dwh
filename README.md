@@ -78,3 +78,85 @@ The production web application (Next.js `frontend/` and FastAPI `backend/` confi
 
 - **Live URL:** [https://esports-analytics-dwh.vercel.app/](https://esports-analytics-dwh.vercel.app/)
 - **Deployment Guide:** See [`DEPLOY.md`](DEPLOY.md) for Vercel and Docker deployment details.
+
+---
+
+## 5. Run locally and deploy
+
+This covers the web app (Next.js `frontend/` and FastAPI `backend/`). The Streamlit terminal is in Quick Start above.
+
+You need PostgreSQL 18 or 19 with `createdb` on your `PATH`, Python 3.11 or newer, and Node.js 20.9 or newer.
+
+### Set up once
+Run from the repository root, in PowerShell:
+
+```powershell
+pip install -r requirements.txt
+npm --prefix frontend install
+Copy-Item .env.example .env
+```
+
+In `.env`, set these two lines to your local PostgreSQL password (URL-encode it in `DATABASE_URL` if it has symbols):
+
+```ini
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/esports_dwh
+DB_PASSWORD=YOUR_PASSWORD
+```
+
+The web API reads only `DATABASE_URL`; the test database is reached through the `DB_*` values. Git ignores `.env`; never commit it.
+
+Then create and fill the databases:
+
+```powershell
+createdb -h 127.0.0.1 -U postgres esports_dwh
+createdb -h 127.0.0.1 -U postgres esports_dwh_test
+python scripts/init_db.py       # schema, in both databases
+python scripts/load_data.py     # seed data: 6,000 matches, 60,000 performances
+python scripts/bootstrap_admin.py --password "CHOOSE_A_PASSWORD"   # at least 8 characters
+```
+
+### Run
+In two terminals:
+
+```powershell
+python -m uvicorn backend.main:app --port 8000   # API; check http://127.0.0.1:8000/health/ready
+```
+
+```powershell
+npm --prefix frontend run dev                    # web app at http://localhost:3000
+```
+
+Sign in as `admin` with the password you chose. `npm run dev` writes `frontend/AGENTS.md` and changes two lines of `frontend/next-env.d.ts`; leave both out of commits.
+
+For a production build, run `npm --prefix frontend run build` and then `npm --prefix frontend run start`. The API address (`BACKEND_URL`, default `http://127.0.0.1:8000`) is fixed at build time.
+
+### Test
+
+> **Warning:** most integration tests use the database in `DATABASE_URL`, not the test database, and some change it. They create user accounts, review alert 1, add an import, then delete the `Customer Imports` tournament and **all** customer-import source records. Never run them, or step 4 of Quick Start, while `DATABASE_URL` points at a hosted database.
+
+```powershell
+python -m pytest tests/unit     # no database needed
+
+# Everything else: needs the seed data as loaded, plus demo logins (local databases only)
+python scripts/bootstrap_admin.py --password "CHOOSE_A_PASSWORD" --sample-users
+$env:PYTHONPATH = "src"
+python -m pytest tests
+```
+
+`test_streamlit_server_alive` fails unless Streamlit is also running on port 8501.
+
+### Deploy to Vercel
+`vercel.json` runs both parts as one project. See [`DEPLOY.md`](DEPLOY.md).
+
+1. Push the repository to GitHub and import it into Vercel.
+2. Create a PostgreSQL database (for example Neon) in the same region as the Vercel functions.
+3. In the Vercel project, set `DATABASE_URL` to the pooled connection string, for Production and Preview.
+4. Load the database once from your computer: put the direct (unpooled) connection string in `.env` as `DATABASE_URL`, then run the commands below. The script asks you for the `admin` password.
+   ```powershell
+   pip install "psycopg[binary,pool]" pydantic-settings argon2-cffi
+   python scripts/setup_cloud_db.py
+   ```
+5. Point `DATABASE_URL` in `.env` back at your local database, so later scripts and tests do not touch the live one.
+6. Redeploy, then open `/health/ready`. It should report `"database": "connected"`.
+
+Never run `bootstrap_admin.py --sample-users` or set `NEXT_PUBLIC_SHOW_DEMO_LOGINS=true` against the live database: those passwords are in the source code.
