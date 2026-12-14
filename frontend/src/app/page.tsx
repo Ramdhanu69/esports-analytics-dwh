@@ -80,7 +80,8 @@ export default function OverviewPage() {
   const avgMatchMinutes = d && d.total_matches > 0 ? (d.total_duration_hours * 60) / d.total_matches : null;
   const gameCount = availableGames.length || d?.matches_by_game.length || 0;
 
-  const status = d ? (
+  // While another game loads, the old total must not be captioned with the new game's name
+  const status = d && !overview.busy ? (
     <>
       {fmtInt(d.total_matches)} matches {gameName ? `in ${gameName}` : `across ${fmtInt(gameCount)} games`},{" "}
       {d.open_alerts === 0
@@ -171,50 +172,53 @@ export default function OverviewPage() {
           <ErrorState what="the summary figures" message={overview.error} onRetry={overview.retry} />
         </Panel>
       ) : (
-        <div
-          className={`grid grid-cols-1 gap-4 transition-opacity duration-base ease-standard sm:grid-cols-2 lg:grid-cols-4 ${
-            overview.busy ? "opacity-60" : ""
-          }`}
-        >
-          <StatCard
-            label="Matches"
-            value={d?.total_matches}
-            caption={gameName ? `In ${gameName}` : gameCount ? `Across ${fmtInt(gameCount)} games` : undefined}
-            loading={overview.initialLoading}
-          />
-          <StatCard label="Players" value={d?.total_players} loading={overview.initialLoading} />
-          <StatCard label="Teams" value={d?.total_teams} loading={overview.initialLoading} />
-          <StatCard label="Tournaments" value={d?.total_tournaments} loading={overview.initialLoading} />
-          <StatCard
-            label="Open alerts"
-            value={d?.open_alerts}
-            caption="Waiting for review"
-            tone={d && d.open_alerts > 0 ? "warn" : undefined}
-            href="/integrity"
-            loading={overview.initialLoading}
-          />
-          <StatCard
-            label="Hours played"
-            value={d?.total_duration_hours}
-            caption={avgMatchMinutes !== null ? `Average match ${fmtDec(avgMatchMinutes, 1)} min` : undefined}
-            loading={overview.initialLoading}
-          />
-          <StatCard
-            label={last ? `Matches in ${fmtMonth(last.time_bucket, true)}` : "Latest month"}
-            value={last ? Number(last.total_matches) : null}
-            change={
-              monthChange !== null && prev
-                ? { text: fmtSignedPct(monthChange), against: `vs ${fmtMonth(prev.time_bucket, true)}`, good: monthChange >= 0 }
-                : null
-            }
-            loading={monthly.initialLoading}
-          />
-          <StatCard
-            label="Most wins"
-            display={d ? d.top_winning_team?.team_name ?? "—" : null}
-            caption={d?.top_winning_team ? `${fmtInt(d.top_winning_team.wins)} wins` : undefined}
-            loading={overview.initialLoading}
-          />
+        // The page entrance animation holds opacity on direct children, so the dimming sits one level down
+        <div>
+          <div
+            className={`grid grid-cols-1 gap-4 transition-opacity duration-base ease-standard sm:grid-cols-2 lg:grid-cols-4 ${
+              overview.busy ? "opacity-60" : ""
+            }`}
+          >
+            <StatCard
+              label="Matches"
+              value={d?.total_matches}
+              caption={gameName ? `In ${gameName}` : gameCount ? `Across ${fmtInt(gameCount)} games` : undefined}
+              loading={overview.initialLoading}
+            />
+            <StatCard label="Players" value={d?.total_players} loading={overview.initialLoading} />
+            <StatCard label="Teams" value={d?.total_teams} loading={overview.initialLoading} />
+            <StatCard label="Tournaments" value={d?.total_tournaments} loading={overview.initialLoading} />
+            <StatCard
+              label="Open alerts"
+              value={d?.open_alerts}
+              caption="Waiting for review"
+              tone={d && d.open_alerts > 0 ? "warn" : undefined}
+              href="/integrity"
+              loading={overview.initialLoading}
+            />
+            <StatCard
+              label="Hours played"
+              value={d?.total_duration_hours}
+              caption={avgMatchMinutes !== null ? `Average match ${fmtDec(avgMatchMinutes, 1)} min` : undefined}
+              loading={overview.initialLoading}
+            />
+            <StatCard
+              label={last ? `Matches in ${fmtMonth(last.time_bucket, true)}` : "Latest month"}
+              value={last ? Number(last.total_matches) : null}
+              change={
+                monthChange !== null && prev
+                  ? { text: fmtSignedPct(monthChange), against: `vs ${fmtMonth(prev.time_bucket, true)}`, good: monthChange >= 0 }
+                  : null
+              }
+              loading={monthly.initialLoading}
+            />
+            <StatCard
+              label="Most wins"
+              display={d ? d.top_winning_team?.team_name ?? "—" : null}
+              caption={d?.top_winning_team ? `${fmtInt(d.top_winning_team.wins)} wins` : undefined}
+              loading={overview.initialLoading}
+            />
+          </div>
         </div>
       )}
     </div>
