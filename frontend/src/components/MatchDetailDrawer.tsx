@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useApi } from "@/lib/useApi";
 import { fmtDate, fmtDec, fmtInt, fmtPct } from "@/lib/format";
 import { Tag } from "@/components/ui/controls";
-import { ErrorState, Skeleton } from "@/components/ui/states";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/states";
 import { table } from "@/components/ui/table";
 import { XIcon } from "@/components/icons";
 
@@ -114,8 +114,10 @@ export default function MatchDetailDrawer({ matchId, onClose }: { matchId: numbe
 
   if (shownId === null) return null;
 
-  const m = detail.data?.match;
-  const perfs = detail.data?.performances ?? [];
+  // The hook keeps the previous match while the next one loads, so only accept data for the match asked for
+  const data = detail.data?.match.match_id === shownId ? detail.data : undefined;
+  const m = data?.match;
+  const perfs = data?.performances ?? [];
   const sides = m
     ? [
         { key: m.team_a_key, name: m.team_a_name, score: m.team_a_score },
@@ -168,8 +170,8 @@ export default function MatchDetailDrawer({ matchId, onClose }: { matchId: numbe
           </button>
         </header>
 
-        <div className={`flex-1 overflow-y-auto transition-opacity duration-base ease-standard ${detail.busy ? "opacity-50" : ""}`}>
-          {detail.error && !detail.data ? (
+        <div className={`flex-1 overflow-y-auto transition-opacity duration-base ease-standard ${detail.busy && data ? "opacity-50" : ""}`}>
+          {detail.error && !data ? (
             <ErrorState what="this match" message={detail.error} onRetry={detail.retry} className="px-5" />
           ) : !m ? (
             <div className="space-y-6 px-5 py-6">
@@ -268,6 +270,12 @@ export default function MatchDetailDrawer({ matchId, onClose }: { matchId: numbe
                   </section>
                 );
               })}
+
+              {!perfs.length && (
+                <EmptyState title="No player statistics for this match" className="px-5">
+                  Only the team scores were recorded, as with matches added by CSV import.
+                </EmptyState>
+              )}
             </>
           )}
         </div>
