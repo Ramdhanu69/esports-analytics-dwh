@@ -53,6 +53,9 @@ export default function LeaderboardsPage() {
   const board = useApi<PaginatedResult<LeaderboardEntry>>(`/leaderboard?${params.toString()}`);
 
   const items = board.data?.items ?? [];
+  // With no rows on screen, a reload or a failure must not read as "no results"
+  const loading = !items.length && board.loading;
+  const failed = !items.length && Boolean(board.error);
   const gameName = availableGames.find((g) => g.game_key === selectedGameId)?.game_name ?? "all games";
   const sortLabel = SORTS.find((s) => s.value === sortBy)!.label.toLowerCase();
   const filtered = role || tier || sortBy !== "rank_points";
@@ -70,7 +73,7 @@ export default function LeaderboardsPage() {
       <PageHeader
         title="Leaderboards"
         description={
-          board.data
+          board.data && !loading && !failed
             ? `${fmtInt(board.data.total)} players ranked by ${sortLabel}, ${gameName}`
             : `Players ranked by ${sortLabel}, ${gameName}`
         }
@@ -122,9 +125,9 @@ export default function LeaderboardsPage() {
       </FilterBar>
 
       <Panel bodyClassName="p-0">
-        {board.error && !board.data ? (
+        {failed ? (
           <ErrorState what="the leaderboard" message={board.error} onRetry={board.retry} className="px-5" />
-        ) : board.initialLoading ? (
+        ) : loading ? (
           <TableSkeleton rows={12} cols={8} />
         ) : items.length === 0 ? (
           <EmptyState title="No players match these filters" className="px-5">
